@@ -5,8 +5,16 @@
     <link>https://healthviz.eu/</link>
     <description>A playground of interactive visualisations built on open European health data. Each assessment takes one question and the public data to answer it.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 16 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 23 Nov 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://healthviz.eu/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Who smokes and who drinks, and is it a poverty question?</title>
+      <link>https://healthviz.eu/smoking-drinking/</link>
+      <guid isPermaLink="true">https://healthviz.eu/smoking-drinking/</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <category>Habits</category>
+      <description>How often people in each European country smoke and drink, and how differently people at risk of poverty and people not at risk of poverty do both.</description>
+    </item>
     <item>
       <title>Who can&#x27;t get the care they need, and why?</title>
       <link>https://healthviz.eu/unmet-care/</link>

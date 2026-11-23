@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who smokes and who drinks, and is it a poverty question? · healthviz</title>
+<meta name="description" content="How often people smoke and drink in every EU country, from every day to never, and how it differs for people at risk of poverty: interactive charts with Eurostat data.">
+<link rel="canonical" href="https://healthviz.eu/smoking-drinking/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="healthviz">
+<link rel="alternate" type="application/rss+xml" title="healthviz: new assessments" href="https://healthviz.eu/feed.xml">
+<meta name="theme-color" content="#fbeee8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#030605" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem('hv-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="healthviz">
+<meta property="og:title" content="Who smokes and who drinks, and is it a poverty question? · healthviz">
+<meta property="og:description" content="How often people smoke and drink in every EU country, from every day to never, and how it differs for people at risk of poverty: interactive charts with Eurostat data.">
+<meta property="og:url" content="https://healthviz.eu/smoking-drinking/">
+<meta property="og:image" content="https://healthviz.eu/smoking-drinking/og.png?v=a110bfede9">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Who smokes and who drinks, and is it a poverty question? A healthviz chart of the data on a bedside monitor.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Dataset", "name": "Who smokes and who drinks, and is it a poverty question?", "description": "How often people smoke and drink in every EU country, from every day to never, and how it differs for people at risk of poverty: interactive charts with Eurostat data.", "url": "https://healthviz.eu/smoking-drinking/", "keywords": ["smoking", "tobacco", "alcohol", "drinking", "poverty", "social exclusion", "health inequality", "Europe", "EU", "EU-SILC", "Eurostat"], "variableMeasured": ["Frequency of tobacco or related products use by risk of poverty or social exclusion", "Frequency of alcohol consumption by risk of poverty or social exclusion"], "temporalCoverage": "2022/2025", "spatialCoverage": {"@type": "Place", "name": "Europe: EU-27 and other European countries"}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "datePublished": "2026-11-23", "dateModified": "2026-10-20", "isBasedOn": ["https://ec.europa.eu/eurostat/databrowser/view/ilc_hch22/default/table", "https://ec.europa.eu/eurostat/databrowser/view/ilc_hch23/default/table"], "creditText": "Eurostat (ilc_hch22, ilc_hch23)", "distribution": {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://healthviz.eu/smoking-drinking/data.csv"}, "sourceOrganization": {"@type": "Organization", "name": "Eurostat", "url": "https://ec.europa.eu/eurostat"}, "@id": "https://healthviz.eu/smoking-drinking/#dataset"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "healthviz", "item": "https://healthviz.eu/"}, {"@type": "ListItem", "position": 2, "name": "Who smokes and who drinks, and is it a poverty question?", "item": "https://healthviz.eu/smoking-drinking/"}]}]}</script>
+<style>
+/* Shared by every healthviz page. Pasted inline at build time.
+   Design: "the patient chart", tilted towards the EU's blue and gold. In light mode every
+   page is a printout on ECG paper (red millimetre grid, tractor-feed paper) written on in
+   blue ballpoint with a gold highlighter; in dark mode it is a bedside monitor (blue
+   phosphor on navy black, gold accents, scanlines). --ink is the room's accent (blue / gold);
+   --mark marks the selection inside charts (red in both, apart from the blue data). Data colours (--series-*, --seq-*)
+   are the validated palette and stay the same in both: only the room around them changes. */
+:root {
+  /* The lightbulb that marks opening sentences and insights (an SVG mask in the ink colour) */
+  --bulb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 30 30' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4a6 6 0 0 0-3.5 10.9c.7.5 1.1 1.3 1.1 2.1v.5h4.8V17c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 4z'/%3E%3Cpath d='M10 20.2h4M10.8 22.6h2.4M10.6 12.8l1.4-2 1.4 2'/%3E%3Cpath d='M12 .2v1.3M3.4 3.6l1 1M20.6 3.6l-1 1M.6 10.4h1.4M22 10.4h1.4'/%3E%3C/svg%3E");
+  color-scheme: light;
+  --page: #f9f0e9;
+  --surface: #fffdf7;
+  --text: #141a3a;
+  --text-2: #434865;
+  --muted: #68647e;
+  --grid: #f1d3cc;
+  --axis: #d6a79e;
+  --border: rgba(20, 26, 58, 0.16);
+  --land: #efe7e0;
+  --out: #ddd4cb;
+  --hatch: #c4b8ae;
+  --series-1: #2d58d0;
+  --series-2: #eb6834;
+  --series-3: #1baf7a; --series-4: #eda100; --series-5: #e87ba4;
+  --wash: rgba(29, 63, 154, 0.07);
+  --seq-1: #8aa5ee; --seq-2: #6688e6; --seq-3: #4a6dda;
+  --seq-4: #3456c4; --seq-5: #22409e; --seq-6: #142b70;
+  /* The room: ink, paper, grid */
+  --ink: #1d3f9a;
+  --ink-soft: rgba(29, 63, 154, 0.14);
+  --on-ink: #fff;
+  --hl: rgba(255, 204, 0, 0.5);
+  --mark: #d0283a; --mark-soft: rgba(208, 40, 58, 0.12); --alert: #d0283a; --on-mark: #fff;
+  --flip: #ffcc00; /* accent on an inverted (text-coloured) background */
+  --ecg-minor: rgba(222, 72, 72, 0.10);
+  --ecg-major: rgba(222, 72, 72, 0.22);
+  --hole: #f3ddd5;
+  --bar-paper: rgba(29, 63, 154, 0.06);
+  --glow: none;
+  --paper-shadow: 0 1px 0 rgba(27, 22, 38, .06), 0 14px 30px -18px rgba(90, 20, 30, .35);
+  /* The monitor strip (key figures) is a screen in both modes */
+  --screen: #020a12; --bezel: #16213f;
+  --ch-1: #6f9dff; --ch-2: #ffd23d; --ch-3: #3fd6ff; --ch-4: #ff6b86;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --serif: ui-serif, "New York", "Iowan Old Style", Charter, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: var(--serif); /* notes in the margin: always set in italic */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #02040b; --surface: #060d18; --text: #e2e9ff; --text-2: #a9bbef;
+    --muted: #7b8ab3; --grid: #0f1a30; --axis: #1e2d52; --border: rgba(111, 157, 255, 0.2);
+    --land: #0d1820; --out: #13212c; --hatch: #2a424c;
+    --series-1: #4a78ec; --series-2: #d95926; --wash: rgba(111, 157, 255, 0.08);
+    --series-3: #199e70; --series-4: #c98500; --series-5: #d55181;
+    --seq-1: #25439f; --seq-2: #3459c8; --seq-3: #4f75e2;
+    --seq-4: #7d9df0; --seq-5: #abc0f7; --seq-6: #d9e3fd;
+    --ink: #ffcc33; --ink-soft: rgba(255, 204, 51, 0.18); --on-ink: #0a1024; --hl: rgba(255, 204, 51, 0.24);
+    --mark: #ff4d61; --mark-soft: rgba(255, 77, 97, 0.16); --alert: #ff4d61; --on-mark: #0a1024; --flip: #1d3f9a;
+    --ecg-minor: rgba(111, 157, 255, 0.04); --ecg-major: rgba(111, 157, 255, 0.09);
+    --hole: #000; --bar-paper: rgba(111, 157, 255, 0.06);
+    --glow: 0 0 10px rgba(111, 157, 255, 0.45);
+    --paper-shadow: 0 0 0 1px rgba(111, 157, 255, .14), 0 0 28px -8px rgba(111, 157, 255, .2);
+    --screen: #01040c; --bezel: #101a36;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #02040b; --surface: #060d18; --text: #e2e9ff; --text-2: #a9bbef;
+  --muted: #7b8ab3; --grid: #0f1a30; --axis: #1e2d52; --border: rgba(111, 157, 255, 0.2);
+  --land: #0d1820; --out: #13212c; --hatch: #2a424c;
+  --series-1: #4a78ec; --series-2: #d95926; --wash: rgba(111, 157, 255, 0.08);
+  --series-3: #199e70; --series-4: #c98500; --series-5: #d55181;
+  --seq-1: #25439f; --seq-2: #3459c8; --seq-3: #4f75e2;
+  --seq-4: #7d9df0; --seq-5: #abc0f7; --seq-6: #d9e3fd;
+  --ink: #ffcc33; --ink-soft: rgba(255, 204, 51, 0.18); --on-ink: #0a1024; --hl: rgba(255, 204, 51, 0.24);
+  --mark: #ff4d61; --mark-soft: rgba(255, 77, 97, 0.16); --alert: #ff4d61; --on-mark: #0a1024; --flip: #1d3f9a;
+  --ecg-minor: rgba(111, 157, 255, 0.04); --ecg-major: rgba(111, 157, 255, 0.09);
+  --hole: #000; --bar-paper: rgba(111, 157, 255, 0.06);
+  --glow: 0 0 10px rgba(111, 157, 255, 0.45);
+  --paper-shadow: 0 0 0 1px rgba(111, 157, 255, .14), 0 0 28px -8px rgba(111, 157, 255, .2);
+  --screen: #01040c; --bezel: #101a36;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--text); background-color: var(--page);
+  /* ECG paper: 1 mm minor lines, 5 mm major lines */
+  background-image:
+    linear-gradient(var(--ecg-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ecg-major) 1px, transparent 1px),
+    linear-gradient(var(--ecg-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ecg-minor) 1px, transparent 1px);
+  background-size: 30px 30px, 30px 30px, 6px 6px, 6px 6px;
+  font: 15px/1.5 var(--sans);
+  overflow-x: clip;
+}
+::selection { background: var(--hl); color: var(--text); }
+main { max-width: 1440px; margin: 0 auto; padding: 8px 24px 48px; position: relative; }
+h1 {
+  font-family: var(--mono); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(30px, 5.4vw, 70px); line-height: .98; letter-spacing: -0.055em;
+  margin: 14px 0 22px; text-shadow: var(--glow); max-width: 17ch; text-wrap: balance;
+}
+/* An entry's introduction under its title: what it explores, in a sentence or three */
+/* On a slip of paper over the grid, so the ECG lines don't run through the text */
+.chart-head .intro { margin: -6px 0 8px; max-width: 64ch; padding: 10px 16px 11px; font: 18.5px/1.55 var(--serif); color: var(--text);
+  background: var(--surface); border-left: 3px solid var(--ink); border-radius: 2px; box-shadow: var(--paper-shadow); text-wrap: pretty; }
+.chart-head .intro::before { /* a small label, like a heading on a chart's notes */
+  content: "What's it about"; display: block; margin-bottom: 4px; font: 800 10.5px/1.3 var(--mono);
+  letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+@media (max-width: 600px) { .chart-head .intro { font-size: 17px; } }
+h1 .qm {
+  color: var(--ink); display: inline-block; font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: 1.5em; line-height: 0; transform: rotate(10deg) translateY(.06em); margin-left: .04em; letter-spacing: 0;
+}
+h2 { font-size: 16px; margin: 0; }
+.eyebrow {
+  margin: 0; display: inline-flex; gap: 0; font: 600 12.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .12em;
+  border: 1.5px solid var(--text); background: var(--surface);
+}
+.eyebrow a { background: var(--text); color: var(--page); padding: 6px 9px; text-decoration: none; margin-right: 9px; }
+@media (hover: hover) { .eyebrow a:hover { background: var(--ink); color: var(--on-ink); } }
+.eyebrow { padding-right: 10px; align-items: center; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.num { font-variant-numeric: tabular-nums; }
+a { color: inherit; text-decoration-color: var(--ink); text-underline-offset: 3px; }
+
+/* Site header: brand, nav, theme switch */
+.site-header {
+  max-width: 1440px; margin: 0 auto; padding: 18px 24px 0; position: relative;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand {
+  font: 800 19px/1 var(--mono); letter-spacing: -0.04em; text-decoration: none; text-transform: lowercase;
+  display: inline-flex; align-items: center; gap: 10px; text-shadow: var(--glow);
+}
+.brand::before {
+  content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--alert);
+  box-shadow: 0 0 0 3px var(--mark-soft); animation: hv-beat 1.1s infinite;
+}
+@keyframes hv-beat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.45); } 24% { transform: scale(.95); } 36% { transform: scale(1.2); } }
+.site-header nav { display: flex; gap: 6px; font: 600 13px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; align-items: center; }
+.site-header nav a { color: var(--text); text-decoration: none; padding: 7px 9px; border: 1.5px solid transparent; }
+.site-header nav a::before { content: "["; color: var(--ink); }
+.site-header nav a::after { content: "]"; color: var(--ink); }
+@media (hover: hover) { .site-header nav a:hover { border-color: var(--text); background: var(--surface); } }
+.theme-switch {
+  font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; cursor: pointer;
+  color: var(--text); background: var(--surface); border: 1.5px solid var(--text); padding: 6px 8px; margin-left: 6px;
+  box-shadow: 2px 2px 0 var(--text);
+}
+.theme-switch:active { transform: translate(2px, 2px); box-shadow: none; }
+.theme-switch .t-dark { display: none; }
+:root[data-theme="dark"] .theme-switch .t-dark { display: inline; }
+:root[data-theme="dark"] .theme-switch .t-light { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-switch .t-dark { display: inline; }
+  :root:not([data-theme="light"]) .theme-switch .t-light { display: none; }
+}
+/* Heart traces (the control monitor's): drawn by site.TRACE_JS, a 2px line with a red dot at its tip */
+.beat-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.beat-dot { fill: var(--alert); filter: drop-shadow(0 0 4px var(--alert)); }
+/* Reading progress: an IV line down the right edge, filling as you scroll */
+.drip { position: fixed; top: 0; right: 0; width: 5px; height: 100vh; z-index: 30; pointer-events: none;
+  background: var(--ink); transform-origin: top; transform: scaleY(0); animation: hv-drip linear both; animation-timeline: scroll(root); }
+@keyframes hv-drip { to { transform: scaleY(1); } }
+
+.site-footer {
+  max-width: 1440px; margin: 40px auto 0; padding: 26px 24px 56px; font: 13px/1.7 var(--mono); color: var(--text-2);
+  text-transform: uppercase; letter-spacing: .06em; position: relative;
+}
+.site-footer::before {
+  content: "— — — end of report — — —"; display: block; text-align: center; letter-spacing: .3em; color: var(--ink); margin-bottom: 22px;
+}
+.site-footer p { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+.site-footer .sig { font: italic 26px/1 var(--hand); text-transform: none; letter-spacing: 0; color: var(--ink); transform: rotate(-4deg);
+  display: inline-block; border-bottom: 1px solid var(--text-2); padding: 0 18px 4px 4px; margin-right: 10px; }
+
+/* Data snapshot: an admission-style sheet beside an entry's title (below it on narrow screens),
+   like the home page's admission sheet: a title bar, ruled rows, one big figure, a handwritten note. */
+.snapshot {
+  margin: 0; font: 13px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .05em; background: var(--surface);
+  border: 1.5px solid var(--text); box-shadow: 6px 6px 0 var(--text); transform: rotate(1.6deg);
+}
+.snapshot-k {
+  margin: 0; padding: 8px 12px; background: var(--text); color: var(--page); font-weight: 800; letter-spacing: .2em; text-align: center;
+}
+.snapshot dl { margin: 0; }
+.snapshot dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 14px; border-bottom: 1px dashed var(--border); }
+.snapshot dt { color: var(--text-2); flex: none; }
+.snapshot dd { margin: 0; font-weight: 800; text-align: right; }
+.snapshot dl div:first-child { align-items: center; }
+.snapshot dl div:first-child dt { flex: 0 1 auto; } /* the label may wrap; the big date never does */
+.snapshot dl div:first-child dd { flex: none; white-space: nowrap; }
+.snapshot dl div:first-child dd { font-size: 22px; line-height: 1.05; color: var(--ink); text-shadow: var(--glow); letter-spacing: -0.01em; }
+.snapshot-note {
+  margin: 0; padding: 12px 18px 14px; font: italic 18px/1.25 var(--hand); text-transform: none; letter-spacing: 0; color: var(--ink);
+  text-align: center; transform: rotate(-1.5deg);
+}
+.snapshot-note a { display: table; margin: 0 auto; font-size: 14.5px; white-space: nowrap; } /* centred */
+.sources { margin: 0 0 18px; padding: 0; list-style: none; counter-reset: rx; }
+.sources li { margin-bottom: 8px; padding-left: 46px; position: relative; counter-increment: rx; }
+.sources li:target { background: var(--hl); } /* reached from a chart's source credit */
+.sources li::before {
+  content: "Rx" counter(rx); position: absolute; left: 0; top: 1px; font: 700 13px/1 var(--mono); color: var(--ink);
+  border: 1.5px solid var(--ink); padding: 3px 4px; border-radius: 3px;
+}
+.sources code { font: 14px var(--mono); background: var(--wash); padding: 1px 4px; }
+
+/* Decorations every entry header may use */
+.chart-head {
+  position: relative; padding: 26px 0 8px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 320px; column-gap: 48px; align-items: start;
+}
+.chart-head > * { grid-column: 1; justify-self: start; }
+.chart-head > .snapshot { grid-column: 2; grid-row: 1 / span 5; justify-self: stretch; align-self: end; }
+
+@media (max-width: 960px) {
+  .chart-head { grid-template-columns: minmax(0, 1fr); }
+  .chart-head > .snapshot { grid-column: 1; grid-row: auto; justify-self: start; width: min(100%, 420px); margin: 28px 0 0 4px; transform: rotate(1deg); }
+}
+@media (max-width: 600px) {
+  .site-header, .site-footer { padding-left: 16px; padding-right: 16px; }
+  /* Header on one row: the theme switch shows its icon only (it keeps its label for screen readers),
+     the links drop their decorative brackets */
+  .site-header { gap: 8px; }
+  .site-header nav { gap: 0; letter-spacing: .06em; }
+  .site-header nav a { padding: 0 8px; }
+  .site-header nav a::before, .site-header nav a::after { content: none; }
+  .theme-switch .tw { display: none; }
+  .theme-switch { font-size: 17px; min-width: 40px; justify-content: center; margin-left: 4px; }
+  /* The tilted snapshot sheet and its shadow stay inside the screen */
+  .chart-head > .snapshot { width: calc(100% - 14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand::before { animation: none; }
+}
+/* Touch screens: every control is at least 44px tall (Apple's 44pt, close to Material's 48dp; WCAG 2.2
+   asks for 24px). Links inside running text keep their size. */
+@media (pointer: coarse) {
+  .brand { padding: 8px 0; }
+  .site-header nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; }
+  .theme-switch { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }
+  .eyebrow a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; }
+  .snapshot-note a { padding: 10px 6px; margin-top: 4px; }
+  .site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  a, button, summary, select, input { -webkit-tap-highlight-color: transparent; }
+}
+/* Monitor mode: scanlines over everything */
+:root[data-theme="dark"] body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 40;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 40;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px);
+  }
+}
+
+/* Components shared by entry pages: filters, tiles, cards, chart axes, table, tooltip, notes.
+   Pasted inline at build time, after shell.css. Filters are a control panel of physical keys,
+   key figures a bedside monitor, cards tractor-feed printouts, the table bluebar paper,
+   the tooltip embossed label tape, and the notes a lined case-notes sheet. */
+
+/* Filters: the bedside monitor, a dark screen in its bezel in both modes, above everything they scope.
+   Every control has the same height (--ctl-h) and type; on phones the toggles share one row that scrolls
+   sideways, the year slider gets its own row, and the text labels are kept for screen readers only. */
+.filters {
+  --ctl-h: 30px;
+  --scr-text: #d3ddff; --scr-dim: #8fa3d6; --scr-line: rgba(111, 157, 255, .45); --scr-key: #6f9dff; --scr-gold: #ffd23d;
+  position: sticky; top: 0; z-index: 5; color-scheme: dark; color: var(--scr-text);
+  display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+  /* Full width of the page: the controls line up with the content column (main: max 1440px, 24px padding) */
+  margin: 26px calc(50% - 50vw) 22px; padding: 10px max(24px, calc(50vw - 696px));
+  background: var(--screen); border: 8px solid var(--bezel); border-width: 8px 0; border-radius: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), 0 14px 26px -18px rgba(0, 0, 0, .7);
+}
+.filters::after { /* screen glare and scanlines */
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 6px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .06), transparent 40%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px);
+}
+.filters::before {
+  content: "CONTROLS"; font: 800 10px/1 var(--mono); letter-spacing: .22em; color: var(--screen); background: var(--scr-key);
+  padding: 4px 5px; writing-mode: vertical-rl; transform: rotate(180deg); align-self: stretch; text-align: center; margin: -2px 0;
+}
+.filter-row { display: contents; } /* one wrapping line with the year on desktop; its own row on phones */
+.filter { display: flex; align-items: center; gap: 7px; }
+.filter > .label { font: 700 11.5px/1 var(--mono); color: var(--scr-dim); text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; }
+.seg { display: inline-flex; gap: 4px; padding: 0; }
+.seg button {
+  height: var(--ctl-h, 30px); display: inline-flex; align-items: center; white-space: nowrap;
+  border: 1.5px solid var(--scr-line); background: transparent; color: var(--scr-text); font: 600 12.5px/1 var(--mono);
+  text-transform: uppercase; letter-spacing: .03em; padding: 0 9px; border-radius: 4px; cursor: pointer;
+  transition: background .1s, box-shadow .1s;
+}
+@media (hover: hover) { .seg button:hover { background: rgba(111, 157, 255, .14); } }
+.seg button[aria-pressed="true"] {
+  background: var(--scr-key); color: var(--screen); border-color: var(--scr-key); box-shadow: 0 0 12px rgba(111, 157, 255, .55);
+}
+select {
+  height: var(--ctl-h, 30px); max-width: 220px; text-overflow: ellipsis;
+  font: 700 12.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .03em; color: var(--scr-text); background: rgba(111, 157, 255, .1);
+  border: 1.5px solid var(--scr-line); border-radius: 4px; padding: 0 8px; cursor: pointer;
+}
+.year { flex: 1 1 240px; min-width: 200px; }
+.year input { flex: 1; accent-color: var(--scr-key); min-width: 100px; margin: 0; }
+.year output {
+  font: 800 16px/1 var(--mono); font-variant-numeric: tabular-nums; min-width: 2.8em; color: var(--scr-gold); text-shadow: 0 0 10px rgba(255, 210, 61, .45);
+}
+.icon-btn {
+  width: var(--ctl-h, 30px); height: var(--ctl-h, 30px); flex: none; display: grid; place-items: center; cursor: pointer;
+  border: 1.5px solid var(--scr-key); border-radius: 50%; background: var(--scr-key); color: var(--screen); box-shadow: 0 0 10px rgba(111, 157, 255, .45);
+}
+@media (hover: hover) { .icon-btn:hover { filter: brightness(1.1); } }
+.icon-btn:active { transform: translateY(1px); }
+.icon-btn svg { width: 11px; height: 11px; fill: currentColor; }
+button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.filters :focus-visible { outline-color: var(--scr-gold); }
+/* Decoration, not a control: a dim heart trace sweeping in the room right of the controls (as in the
+   header, with its red dot), behind a thin divider; no frame, no label, no pointer, hidden from screen
+   readers. Still for reduced motion. */
+.monitor-deco { flex: 1 1 160px; min-width: 120px; align-self: stretch; min-height: 30px; position: relative; overflow: hidden;
+  border-left: 1px solid rgba(111, 157, 255, .22); margin-left: 4px; opacity: .45; pointer-events: none; }
+.monitor-deco[hidden] { display: none; } /* no room left in the controls' row: see site.TRACE_JS */
+.monitor-deco svg { position: absolute; left: 6px; top: 2px; width: calc(100% - 6px); height: calc(100% - 4px); overflow: visible; }
+.mon-trace .beat-line { stroke: var(--scr-key); filter: drop-shadow(0 0 3px rgba(111, 157, 255, .6)); }
+.monitor-deco .beat-dot { fill: #ff4d61; filter: drop-shadow(0 0 5px #ff4d61); }
+
+/* Key figures: a patient wristband. One band with rounded ends, a snap button at the left and a barcode
+   at the right, the four readings side by side with dotted lines between them. */
+.tiles {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-bottom: 30px;
+  border-radius: 999px; padding: 4px 76px 4px 52px; background: var(--surface);
+  border: 1.5px solid var(--border); box-shadow: var(--paper-shadow); position: relative;
+}
+.tiles::before { /* the snap */
+  content: ""; position: absolute; left: 16px; top: 50%; width: 20px; height: 20px; margin-top: -10px;
+  border-radius: 50%; background: var(--ink); box-shadow: inset 0 0 0 5px var(--surface), 0 0 0 1.5px var(--ink);
+}
+.tiles::after { /* the barcode */
+  content: ""; position: absolute; right: 26px; top: 24%; bottom: 24%; width: 34px; opacity: .75;
+  background: repeating-linear-gradient(90deg, var(--text) 0 2px, transparent 2px 3px, var(--text) 3px 4px, transparent 4px 7px,
+    var(--text) 7px 10px, transparent 10px 12px);
+}
+.tile { background: transparent; padding: 14px 18px 12px; min-width: 0; color: var(--ink); position: relative; }
+.tile + .tile { border-left: 1.5px dotted var(--border); }
+/* Two readings per row on narrower screens: a band with softer ends, no barcode, dotted lines between the rows */
+@media (max-width: 960px) {
+  .tiles { border-radius: 30px; padding: 4px 16px 4px 46px; }
+  .tiles::after { display: none; }
+  .tile:nth-child(3) { border-left: 0; }
+  .tile:nth-child(n+3) { border-top: 1.5px dotted var(--border); }
+}
+.tile .k { font: 700 12px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .12em; margin: 0 0 4px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .v { font: 700 34px/1.15 var(--mono); letter-spacing: -0.04em; margin: 0; color: var(--text); font-variant-numeric: tabular-nums; }
+.tile .v small { font-size: 14px; font-weight: 500; opacity: .85; margin-left: 4px; letter-spacing: 0; }
+.tile .s { font: 13px/1.5 var(--mono); color: var(--text-2); margin: 4px 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Tiles are filled by the script: each line keeps its height from the start (no layout shift). */
+.tile .k, .tile .s { min-height: 1.5em; }
+.tile .v { min-height: 1.2em; }
+
+/* Insights under each chart, as lightbulb bullets. Whose number a sentence is about is highlighted in it:
+   the EU-27 (or Europe) on a blue tint, the selected country on the selection red's tint. The EU-27's bullets
+   come first, then the selected country's; two of each show, "Show more insights" opens the rest in place. */
+.insights { margin: 16px 0 0; padding-top: 14px; border-top: 1.5px dashed var(--border); }
+.ins-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.ins-list + .ins-list { margin-top: 14px; } /* the EU-27's bullets, then the selected country's */
+.ins-list li { position: relative; padding-left: 1.6em; font: 16.5px/1.55 var(--serif); color: var(--text); } /* the full width of the chart */
+.ins-list li::before {
+  content: ""; position: absolute; left: 0; top: .22em; width: 1.1em; height: 1.1em; background: var(--ink); transform: rotate(-14deg);
+  -webkit-mask: var(--bulb) center / contain no-repeat; mask: var(--bulb) center / contain no-repeat;
+}
+.ins-list li.extra { display: none; }
+.insights.open .ins-list li.extra { display: block; }
+.ins-list mark.hl { color: var(--text); font-weight: 700; padding: 0 .22em; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ins-list mark.eu { background: color-mix(in srgb, var(--series-1) 24%, transparent); }
+.ins-list mark.sel { background: color-mix(in srgb, var(--mark) 22%, transparent); }
+.ins-more { margin: 10px 0 0 1.6em; padding: 0; border: 0; background: none; cursor: pointer; color: var(--ink);
+  font: italic 15.5px var(--serif); text-decoration: underline; text-decoration-color: var(--ink); text-underline-offset: 3px; }
+.ins-more .c, .insights.open .ins-more .o { display: none; }
+.insights.open .ins-more .c { display: inline; }
+@media (pointer: coarse) { .ins-more { min-height: 44px; } }
+
+/* Hints inside a chart card (a term explained, e.g. "Pension or retirement?"): the full width of the chart,
+   on a wash with an ink bar at the left */
+.term-note { margin: 4px 0 14px; padding: 8px 12px; max-width: none; font: 14px/1.4 var(--serif); color: var(--text-2);
+  background: var(--wash); border-left: 4px solid var(--ink); }
+.term-note strong { font: 700 13px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink); }
+
+/* A chart's source credit, in its bottom-right corner: the sources it uses, numbered as in the sources
+   list at the bottom of the page (Rx1, Rx2, …), each a link to its item there */
+.chart-source { margin: 8px 0 0; text-align: right; font: 12px/1.6 var(--mono); color: var(--text-2); }
+.chart-source a { color: inherit; text-decoration: none; white-space: nowrap; }
+@media (hover: hover) { .chart-source a:hover { color: var(--ink); text-decoration: underline; } }
+.chart-source .rx { font-weight: 700; color: var(--ink); border: 1px solid var(--ink); border-radius: 3px; padding: 0 3px; }
+@media (pointer: coarse) { .chart-source a { display: inline-block; padding: 10px 0; } }
+
+/* Cards: continuous tractor-feed printouts, sprocket holes down both edges */
+.card {
+  background: var(--surface); padding: 22px 46px 22px; position: relative;
+  box-shadow: var(--paper-shadow);
+}
+.card::before, .card::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 30px; pointer-events: none;
+  background: radial-gradient(circle at 15px 15px, var(--hole) 0 5px, transparent 5.5px) 0 0 / 30px 30px repeat-y;
+}
+.card::before { left: 0; border-right: 1.5px dashed var(--border); }
+.card::after { right: 0; border-left: 1.5px dashed var(--border); }
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; margin-bottom: 14px; }
+.card-head h2, .card > h2 { font: 700 22px/1.2 var(--serif); letter-spacing: -0.01em; }
+.card-head > div:first-child { flex: 1 1 auto; min-width: 0; } /* titles use the width up to the tools: no early line breaks */
+.card-head h2::before { content: "§ "; color: var(--ink); font-style: italic; }
+.card-head p { margin: 6px 0 0; max-width: 92ch; }
+.card-head .small.muted { color: var(--text-2); font-size: 14.5px; }
+/* Chart info: an (i) at the right of the chart's title opens its description in a popup */
+.card-head:has(> .card-tools) { flex-wrap: nowrap; }
+.card-tools { display: flex; gap: 8px; flex: none; align-self: flex-start; }
+.info { position: relative; }
+.info summary {
+  list-style: none; cursor: pointer; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  border: 1.5px solid var(--text); background: var(--surface); color: var(--ink); box-shadow: 0 2px 0 var(--text);
+  font: italic 700 17px/1 var(--serif);
+}
+.info summary::-webkit-details-marker { display: none; }
+.info[open] summary { background: var(--ink); color: var(--on-ink); transform: translateY(2px); box-shadow: none; }
+.card-head .info-pop {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 6; width: min(400px, calc(100vw - 48px)); margin: 0;
+  padding: 12px 14px; background: var(--surface); border: 1.5px solid var(--text); box-shadow: 5px 5px 0 var(--text);
+  font: 14.5px/1.5 var(--sans); color: var(--text-2);
+}
+.grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 22px; margin-bottom: 22px; }
+
+/* Legend keys */
+.key { display: inline-flex; align-items: center; gap: 6px; font: 12.5px var(--mono); color: var(--text-2); text-transform: uppercase; letter-spacing: .03em; }
+.key i { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+.keys { font-family: var(--mono) !important; text-transform: uppercase; letter-spacing: .03em; font-size: 12.5px !important; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.find input {
+  width: 100%; font: 600 14px var(--mono); text-transform: uppercase; color: var(--text); background: var(--page);
+  border: 1.5px solid var(--text); border-radius: 0; padding: 8px 10px; box-shadow: inset 3px 3px 0 var(--wash);
+}
+.find input:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
+
+/* Small charts */
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 12.5px var(--mono); color: var(--text-2); text-transform: uppercase; }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend i { width: 14px; height: 2px; border-radius: 1px; display: inline-block; }
+svg text { font-family: var(--sans); }
+.tick { font: 11.5px var(--mono); fill: var(--muted); font-variant-numeric: tabular-nums; }
+.gridline { stroke: var(--grid); stroke-width: 1; stroke-dasharray: 2 3; }
+.baseline { stroke: var(--axis); stroke-width: 1; }
+.endlabel { font-size: 12.5px; fill: var(--text-2); }
+.endlabel tspan.v { fill: var(--text); font-weight: 600; }
+.col-head, .axis-title { font-family: var(--mono) !important; text-transform: uppercase; letter-spacing: .06em; }
+svg[role="img"] { cursor: crosshair; }
+
+/* Table view: bluebar printout (blue instead of green: the room stays EU blue) */
+details.card summary {
+  cursor: pointer; font: 800 14px/1 var(--mono); text-transform: uppercase; letter-spacing: .12em; list-style: none;
+  display: flex; align-items: center; gap: 12px;
+}
+details.card summary::-webkit-details-marker { display: none; }
+details.card summary::before {
+  content: "+"; display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid var(--text);
+  font-size: 16px; background: var(--page); transition: transform .15s;
+}
+details.card[open] summary::before { content: "−"; background: var(--ink); color: var(--on-ink); }
+details.card summary::after { content: "· print to screen"; color: var(--muted); font-weight: 500; letter-spacing: .06em; }
+.table-wrap { overflow-x: auto; margin-top: 16px; max-height: 560px; overflow-y: auto; border-top: 2px solid var(--text); }
+table { border-collapse: collapse; width: 100%; font: 13.5px var(--mono); }
+th, td { text-align: left; padding: 6px 10px; white-space: nowrap; }
+tbody tr:nth-child(4n+1) td, tbody tr:nth-child(4n+2) td { background: rgba(29, 63, 154, .07); }
+th { position: sticky; top: 0; background: var(--surface); color: var(--text); font-weight: 800; text-transform: uppercase;
+  letter-spacing: .06em; font-size: 12px; border-bottom: 1.5px solid var(--text); }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+tr.hl td { background: var(--mark) !important; color: var(--on-mark); }
+/* The table view's key: what the red rows mean */
+.table-key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 10px; font: 13px/1.5 var(--mono); color: var(--text-2); }
+.table-key span { display: inline-flex; align-items: center; gap: 7px; }
+.table-key i { width: 22px; height: 12px; flex: none; border-radius: 2px; }
+.table-key .tk-sel { background: var(--mark); }
+tr.hl td button { color: var(--on-mark); }
+td button { font: inherit; font-weight: 700; color: var(--text); background: none; border: 0; padding: 0; cursor: pointer; text-align: left;
+  text-decoration: underline; text-decoration-color: var(--ink); text-underline-offset: 3px; }
+@media (hover: hover) { td button:hover { color: var(--ink); } }
+
+/* Tooltip: embossed label tape */
+.tip {
+  position: fixed; z-index: 20; pointer-events: none; opacity: 0; transition: opacity .1s;
+  background: #1d3f9a; color: #f4f6ff; border-radius: 3px; transform: rotate(-1.2deg);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 -1px 0 rgba(0, 0, 0, .6) inset, 4px 6px 0 rgba(0, 0, 0, .18);
+  padding: 9px 12px 9px 16px; font: 600 12.5px/1.55 var(--mono); text-transform: uppercase; letter-spacing: .04em; max-width: 280px;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .8), 0 -1px 0 rgba(255, 255, 255, .25);
+  background-image: radial-gradient(circle at 6px 50%, #14306f 0 2px, transparent 2.5px);
+}
+:root[data-theme="dark"] .tip { background-color: #0c1a3d; color: #d3ddff; box-shadow: 0 0 0 1px #6f9dff, 0 0 18px rgba(111, 157, 255, .3); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tip { background-color: #0c1a3d; color: #d3ddff; box-shadow: 0 0 0 1px #6f9dff, 0 0 18px rgba(111, 157, 255, .3); } }
+.tip.on { opacity: 1; }
+.tip .tv { font-size: 15px; font-weight: 800; display: block; letter-spacing: 0; }
+.tip .tn { display: block; color: #ffd84d; }
+/* Every fact in a tooltip is its own bullet point */
+.tip .tm { display: block; opacity: .82; text-transform: none; font-weight: 500; position: relative; padding-left: 1em; }
+.tip .tm::before { content: "•"; position: absolute; left: 0; }
+.tip .row { display: flex; align-items: center; gap: 8px; }
+.tip .row i { width: 12px; height: 3px; border-radius: 1px; flex: none; }
+.tip .row b { font-variant-numeric: tabular-nums; min-width: 2.6em; }
+
+/* Notes: a lined case-notes sheet with a margin rule */
+.notes {
+  margin: 40px auto 0; color: var(--text-2); max-width: 96ch; position: relative;
+  background: var(--surface); box-shadow: var(--paper-shadow); padding: 34px 34px 26px 92px;
+  font: 16px/28px var(--serif);
+  background-image: linear-gradient(90deg, transparent 70px, var(--mark-soft) 70px, var(--mark-soft) 72px, transparent 72px),
+    repeating-linear-gradient(transparent 0 27px, rgba(60, 110, 200, .16) 27px 28px);
+  background-position: 0 0, 0 33px;
+  transform: rotate(-.35deg);
+}
+.notes::before {
+  content: "case notes"; position: absolute; left: 14px; top: 32px; font: italic 22px/1 var(--hand); color: var(--ink);
+  writing-mode: vertical-rl; transform: rotate(180deg);
+}
+.notes h2 { font: 800 14px/28px var(--mono); text-transform: uppercase; letter-spacing: .2em; color: var(--ink); margin: 0; }
+.notes p { margin: 0 0 28px; }
+.notes .sources { font-size: 15px; line-height: 1.6; margin-bottom: 28px; }
+
+@media (max-width: 960px) {
+  .grid { grid-template-columns: 1fr; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  main { padding: 20px 16px 40px; }
+  .filters { --ctl-h: 28px; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 6px; margin: 18px -16px 16px; padding: 8px 0; border-width: 6px 0; }
+  .monitor-deco { display: none; }
+  .filters::before { display: none; }
+  .filter-row {
+    display: flex; gap: 8px; overflow-x: auto; padding: 0 10px 2px; scrollbar-width: none; overscroll-behavior-x: contain;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+            mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+  }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .filter { flex: none; }
+  .filter > .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .year { flex: none; min-width: 0; padding: 0 10px; }
+  .seg button { padding: 0 8px; font-size: 12px; }
+  select { max-width: 150px; font-size: 12px; }
+  /* Filters scroll away with the page on phones: pinned, two rows of 44px keys took a sixth of the
+     screen. Charts have their own full-screen view for a closer look. */
+  .filters { position: relative; }
+  /* The (i) and full-screen buttons sit in their own row above the title, which keeps the full width */
+  .card-head:has(> .card-tools) { flex-wrap: wrap; }
+  .card-tools { order: -1; margin-left: auto; }
+  /* Key figures: labels and sublines wrap instead of being cut off (up to 2 and 3 lines, reserved
+     before the script fills them, so nothing shifts) */
+  .tile { padding: 12px 12px 10px; }
+  .tile .k, .tile .s { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+  .tile .k { min-height: 3em; }
+  .tile .s { min-height: 4.5em; font-size: 12px; }
+  .tile .v { font-size: 24px; }
+  .card { padding: 18px 22px; }
+  .card::before, .card::after { width: 16px; background-size: 16px 22px;
+    background-image: radial-gradient(circle at 8px 11px, var(--hole) 0 3.5px, transparent 4px); }
+  .notes { padding: 26px 18px 18px 30px; transform: none;
+    background-image: linear-gradient(90deg, transparent 18px, var(--mark-soft) 18px, var(--mark-soft) 20px, transparent 20px),
+      repeating-linear-gradient(transparent 0 27px, rgba(60, 110, 200, .16) 27px 28px); }
+  .notes::before { display: none; }
+}
+/* Full screen: the chart's card covers the browser window (an overlay, not the browser's own full
+   screen). The button says what it does: "Full screen", then "Exit full screen". The page's filters
+   move into the card under the title (site.PAGE_JS) and --full-ctl holds their height. */
+.full-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px 0 9px; cursor: pointer;
+  border-radius: 999px; white-space: nowrap; font: 700 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em;
+  border: 1.5px solid var(--text); background: var(--surface); color: var(--ink); box-shadow: 0 2px 0 var(--text);
+}
+.full-btn svg { width: 13px; height: 13px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.full-btn .i-close, .full-btn .l-close, .full-btn.on .i-open, .full-btn.on .l-open { display: none; }
+.full-btn.on .i-close, .full-btn.on .l-close { display: inline; }
+.full-btn.on { background: var(--ink); color: var(--on-ink); }
+.card.is-full {
+  position: fixed; inset: 0; z-index: 50; margin: 0 !important; width: auto; max-width: none; overflow: auto;
+  transform: none; border-radius: 0; background-color: var(--surface); overscroll-behavior: contain;
+  padding: max(16px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+}
+.card.is-full::before, .card.is-full::after { display: none; }
+html.has-full { overflow: hidden; }
+/* The filters in the card: the screen across the card's width, pinned to its top while it scrolls (not on phones,
+   where they would take too much of the screen, as on the page) */
+.card.is-full > .filters { margin: 0 0 12px; padding: 10px 16px; border-width: 8px; border-radius: 14px; }
+@media (min-width: 601px) { .card.is-full > .filters { position: sticky; top: 0; } }
+/* Heights use the small viewport (svh): with dvh, charts resized whenever the browser's bars slid in or
+   out, which happens constantly around a turn of the phone. The filters' height comes off too. */
+.card.is-full #scatter { height: calc(100vh - 202px - var(--full-ctl, 0px)); min-height: 320px; }
+/* The map: its frame (with the zoom button and credit) is as wide as fits the screen's height at the
+   map's proportions, and the map fills it at full width (an <svg> sized by height alone with width:
+   auto falls back to 300px). Room is left for the title, filters, legend and outermost regions; at
+   least 320px wide when a phone is held sideways (the card then scrolls). */
+.card.is-full .map-wrap { width: min(100%, max(calc((100vh - 252px - var(--full-ctl, 0px)) * var(--map-ratio)), 320px)); margin: 0 auto; }
+@supports (height: 100svh) {
+  .card.is-full #scatter { height: calc(100svh - 202px - var(--full-ctl, 0px)); }
+  .card.is-full .map-wrap { width: min(100%, max(calc((100svh - 252px - var(--full-ctl, 0px)) * var(--map-ratio)), 320px)); }
+}
+.card.is-full .tip { z-index: 60; }
+
+/* Touch screens: 44px controls (see shell.css), and 16px text in form fields so iOS Safari doesn't
+   zoom the page when one is tapped. Comes after the phone rules so it wins on small screens too. */
+@media (pointer: coarse) {
+  .filters { --ctl-h: 44px; }
+  .seg { gap: 6px; }
+  .seg button { min-width: 44px; justify-content: center; padding: 0 12px; }
+  select { font-size: 16px; }
+  .year input { height: var(--ctl-h); }
+  .icon-btn svg { width: 14px; height: 14px; }
+  .find input { font-size: 16px; min-height: 44px; }
+  details.card summary { min-height: 44px; }
+  .info summary { width: 44px; height: 44px; }
+  .full-btn { height: 44px; padding: 0 14px 0 12px; }
+  details.card summary::before { width: 32px; height: 32px; }
+  td button { padding: 12px 0; margin: -12px 0; }
+  .seg button:active, .icon-btn:active { transform: translateY(2px); box-shadow: 0 0 0 var(--text); }
+}
+@media (prefers-reduced-motion: reduce) { .seg button, details.card summary::before { transition: none; } }
+
+/* Below the fold: the browser skips rendering these until they come near the viewport. */
+.notes { content-visibility: auto; contain-intrinsic-size: auto 480px; }
+
+
+/* The two habits: tobacco amber (nicotine), alcohol blue. Four shades each, from every day (full) to less
+   than once a month (faint); "never" is the empty paper. */
+:root { --tob: var(--series-4); --alc: var(--series-1); }
+.h-tob { fill: var(--tob); } .h-alc { fill: var(--alc); }
+.f0 { fill-opacity: 1; } .f1 { fill-opacity: .68; } .f2 { fill-opacity: .42; } .f3 { fill-opacity: .2; }
+
+/* The sort buttons sit on the paper, outside the control monitor: paper colours, the pressed one inverted */
+.keys .seg button { color: var(--text); border-color: var(--border); box-shadow: none; }
+.keys .seg button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--surface); }
+.keys .seg button { height: 26px; font-size: 11.5px; }
+
+/* Key figures: the EU-27 (blue) and the selected country (red), as on unmet care */
+.tiles.pairs .tile.eu { --tc: var(--series-1); color: var(--tc); }
+.tiles.pairs .tile.sel { --tc: var(--mark); color: var(--tc); }
+.tiles.pairs .tile.sel:nth-child(3) { border-left: 2.5px solid var(--border); }
+/* The subline names both groups in full: it wraps to two lines instead of being cut off */
+.tiles.pairs .tile .s { white-space: normal; overflow: visible; min-height: 3em; }
+/* A little air between the big share and "vs …" (on phones "vs …" gets its own line, below) */
+.tiles.pairs .tile .v small { margin-left: 10px; }
+.tile .scope {
+  display: inline-block; max-width: 100%; margin: 0 0 8px; padding: 3px 7px; border-radius: 3px;
+  background: var(--tc); color: var(--surface); font: 800 10.5px/1.2 var(--mono); letter-spacing: .12em;
+  text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+@media (max-width: 960px) { .tiles.pairs .tile.sel:nth-child(3) { border-left: 0; } }
+
+.keys { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 6px 0 10px; font-size: 13.5px; color: var(--text-2); }
+.keys span { display: inline-flex; align-items: center; gap: 6px; }
+.keys .ramp { display: inline-flex; gap: 2px; }
+.keys .ramp i { display: block; width: 16px; height: 10px; border-radius: 2px; }
+.keys .ramp i.e { box-shadow: inset 0 0 0 1px var(--axis); }
+.row-label { font-size: 13.5px; fill: var(--text-2); font-family: var(--sans); }
+.row-label.hl { fill: var(--mark); font-weight: 800; }
+.row-label.eu { fill: var(--text); font-weight: 800; }
+.row-band { fill: var(--mark); opacity: .1; }
+.eu-band { fill: var(--grid); opacity: .7; }
+.row-rule { stroke: var(--grid); stroke-dasharray: 1 3; }
+.row-hit { fill: transparent; cursor: pointer; }
+.val { font: 600 11.5px var(--mono); fill: var(--text-2); font-variant-numeric: tabular-nums; }
+.val.hl { fill: var(--mark); font-weight: 800; }
+.val.eu { fill: var(--text); font-weight: 800; }
+.side-title { font: 800 13px var(--sans); }
+.side-title.tob { fill: var(--tob); } .side-title.alc { fill: var(--alc); }
+.mini { font: 600 11px var(--mono); fill: var(--muted); }
+/* Tooltip: each group's bullet lists its answers one per line */
+.tip .tm strong { display: block; }
+.tip .tm .tl { display: block; font-variant-numeric: tabular-nums; }
+.tip .tm + .tm { margin-top: 6px; }
+
+/* The mirror */
+#mirror { display: block; width: 100%; }
+/* Phones: the names move above the bars (see renderMirror); the build reserves that taller default height */
+@media (max-width: 600px) {
+  #mirror { height: 1448px; }
+  #mirror .val { font-size: 10.5px; }
+  #mirror .tick { font-size: 10.5px; }
+  .tiles.pairs .tile .v small { display: block; margin: 2px 0 0; }
+}
+.spine { stroke: var(--text); stroke-width: 1.5; }
+.bar-poor { stroke: var(--text); stroke-width: 1.2; }
+
+</style>
+</head>
+<body>
+<div class="drip" aria-hidden="true"></div><header class="site-header"><a class="brand" href="../">healthviz</a><nav aria-label="Site"><a href="../#assessments">Assessments</a><a href="../#about">About</a><button type="button" class="theme-switch" onclick="var r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=d?'light':'dark';try{localStorage.setItem('hv-theme',r.dataset.theme)}catch(e){}" aria-label="Switch between paper and monitor"><span class="t-light">◐<span class="tw"> Monitor</span></span><span class="t-dark">◑<span class="tw"> Paper</span></span></button></nav></header>
+<main>
+  <header class="chart-head">
+    <p class="eyebrow"><a href="../#assessments">← Assessments</a>Habits</p>
+    <h1>Who smokes and who drinks, and is it a poverty question<span class="qm">?</span></h1>
+    <p class="intro">How often people in Europe smoke and drink, from every day to never, and whether people at risk of poverty do either more often than people not at risk of poverty. The two habits turn out to point in opposite directions.</p>
+    <aside class="snapshot" aria-label="Data snapshot"><p class="snapshot-k">Data snapshot</p><dl><div><dt>Source last updated</dt><dd><time datetime="2026-10-20">20 Oct 2026</time></dd></div><div><dt>Source</dt><dd>Eurostat</dd></div><div><dt>Covers</dt><dd>2025 · 31 countries</dd></div></dl><p class="snapshot-note"><a href="#sources">Sources and notes</a></p></aside>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filters">
+    <div class="filter-row">
+      <div class="filter">
+        <label class="label" for="country">Country</label>
+        <select id="country"></select>
+      </div>
+      <div class="filter">
+        <span class="label" id="sex-label">Sex</span>
+        <div class="seg" id="sex" role="group" aria-labelledby="sex-label">
+          <button type="button" data-v="T">Everyone</button>
+          <button type="button" data-v="M">Men</button>
+          <button type="button" data-v="F">Women</button>
+        </div>
+      </div>
+      <div class="filter">
+        <span class="label" id="age-label">Age</span>
+        <div class="seg" id="age" role="group" aria-labelledby="age-label">
+          <button type="button" data-v="Y_GE16">16+</button>
+          <button type="button" data-v="Y16-24">16–24</button>
+          <button type="button" data-v="Y25-64">25–64</button>
+          <button type="button" data-v="Y_GE65">65+</button>
+        </div>
+      </div>
+      <div class="filter">
+        <span class="label" id="scope-label">Compare</span>
+        <div class="seg" id="scope" role="group" aria-labelledby="scope-label">
+          <button type="button" data-v="eu">EU-27</button>
+          <button type="button" data-v="all">All of Europe</button>
+        </div>
+      </div>
+    </div>
+    <div class="monitor-deco" aria-hidden="true"><svg class="mon-trace beat" aria-hidden="true"><defs><clipPath id="clip-mon-trace"><rect width="0" height="0"/></clipPath></defs><path class="beat-line" clip-path="url(#clip-mon-trace)"/><circle class="beat-dot" r="4" cx="-10" cy="-10"/></svg></div>
+  </div>
+
+  <section class="tiles pairs" aria-label="Key figures: the EU-27 and the selected country">
+    <div class="tile eu"><p class="scope">EU-27</p><p class="k">Use tobacco every day</p><p class="v" id="t1v"></p><p class="s" id="t1s"></p></div>
+    <div class="tile eu"><p class="scope">EU-27</p><p class="k">Drink every week or more</p><p class="v" id="t2v"></p><p class="s" id="t2s"></p></div>
+    <div class="tile sel"><p class="scope" id="t3sc">Germany</p><p class="k">Use tobacco every day</p><p class="v" id="t3v"></p><p class="s" id="t3s"></p></div>
+    <div class="tile sel"><p class="scope" id="t4sc">Germany</p><p class="k">Drink every week or more</p><p class="v" id="t4v"></p><p class="s" id="t4s"></p></div>
+  </section>
+
+  <!-- The mirror. Tobacco to the left, alcohol to the right of the country names; per country an upper bar
+       for people at risk of poverty and a lower one for people not at risk, from every day (at the spine) outwards. -->
+  <section class="card" aria-labelledby="mirror-title">
+    <div class="card-head">
+      <div><h2 id="mirror-title">How often people at risk of poverty and people not at risk of poverty used tobacco and drank alcohol in 2025</h2></div>
+      <div class="card-tools">
+        <details class="info">
+          <summary aria-label="About this chart"><span aria-hidden="true">i</span></summary>
+          <p class="info-pop" id="mirror-sub">The share of people who used tobacco or related products (left) and drank alcohol (right), from every day (next to the country's name) to less than once a month (furthest out); the remaining share never did, or not in the last 12 months. Upper bar (outlined): people at risk of poverty or social exclusion; lower bar: people not at risk of poverty. The percentage is daily tobacco use on the left and drinking at least once a week on the right. Hover over or tap either side of a row for its figures; tap or click a row to pick a country.</p>
+        </details>
+        <button type="button" class="full-btn"><svg viewBox="0 0 14 14" aria-hidden="true"><path class="i-open" d="M1 5V1h4M9 1h4v4M13 9v4H9M5 13H1V9"/><path class="i-close" d="M5 1v4H1M9 1v4h4M13 9H9v4M1 9h4v4"/></svg><span class="l-open">Full screen</span><span class="l-close">Exit full screen</span></button>
+      </div>
+    </div>
+    <div class="keys" aria-hidden="true">
+      <span><span class="ramp"><i class="k-tob" style="background:var(--tob)"></i><i style="background:var(--tob);opacity:.68"></i><i style="background:var(--tob);opacity:.42"></i><i style="background:var(--tob);opacity:.2"></i></span>Tobacco</span>
+      <span><span class="ramp"><i style="background:var(--alc)"></i><i style="background:var(--alc);opacity:.68"></i><i style="background:var(--alc);opacity:.42"></i><i style="background:var(--alc);opacity:.2"></i><i class="e"></i></span>Alcohol: every day · week · month · less · never</span>
+      <span><svg width="34" height="22" viewBox="0 0 34 22"><rect x="1" y="1" width="32" height="9" class="h-tob f0" stroke="var(--text)" stroke-width="1.2"/><rect x="1" y="12" width="22" height="9" class="h-tob f0"/></svg>Upper bar (outlined): people at risk of poverty · lower bar: people not at risk of poverty</span>
+      <span>Sort
+        <span class="seg" id="sort">
+          <button type="button" data-v="tob">Tobacco gap</button>
+          <button type="button" data-v="alc">Alcohol gap</button>
+          <button type="button" data-v="name">Name</button>
+        </span>
+      </span>
+    </div>
+    <svg id="mirror" role="img" aria-labelledby="mirror-title mirror-sub" height="1024"></svg>
+    <p class="chart-source">Source: <a href="#src-1"><span class="rx">Rx1</span> Eurostat · ilc_hch22</a>, <a href="#src-2"><span class="rx">Rx2</span> Eurostat · ilc_hch23</a></p>
+    <div class="insights" id="mirror-ins" aria-label="Insights from this chart"><ul class="ins-list"><li>In the <mark class="hl eu">EU-27</mark>, people at risk of poverty are more likely to use tobacco every day: <strong>19.9%</strong> versus 15.7% of those not at risk of poverty.</li><li>Alcohol is the other way round in the <mark class="hl eu">EU-27</mark>: people at risk of poverty are less likely to drink every week or more, <strong>17.1%</strong> versus 25.8% of those not at risk of poverty.</li><li class="extra">In <strong>19 of the 27</strong> countries of the <mark class="hl eu">EU-27</mark>, people at risk of poverty are more likely to use tobacco every day but less likely to drink every week or more.</li><li class="extra"><strong>Hungary</strong> has the widest gap in daily tobacco use across the <mark class="hl eu">EU-27</mark>: 29.4% of people at risk of poverty versus 16.6% of those not at risk of poverty.</li><li class="extra">Both habits are on the way down in the <mark class="hl eu">EU-27</mark>: daily tobacco use fell from 17.5% in 2022 to <strong>16.5%</strong>, weekly drinking from 28.5% to <strong>24.0%</strong>.</li></ul><ul class="ins-list"><li>In <mark class="hl sel">Germany</mark>, people at risk of poverty are more likely to use tobacco every day: <strong>19.2%</strong> versus 13.8% of those not at risk of poverty.</li><li>In <mark class="hl sel">Germany</mark>, people at risk of poverty are less likely to drink every week or more: <strong>13.4%</strong> versus 18.4% of those not at risk of poverty.</li></ul><button class="ins-more" type="button" aria-expanded="false"><span class="o">Show more insights</span><span class="c">Show fewer insights</span></button></div>
+  </section>
+
+  <details class="card" id="table-card" style="margin-top:16px">
+    <summary>Table view: all countries</summary>
+    <p class="table-key"><span><i class="tk-sel"></i>The selected country</span></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Country</th><th class="r">Daily tobacco, at risk of poverty</th><th class="r">Daily tobacco, not at risk of poverty</th><th class="r">Weekly alcohol, at risk of poverty</th><th class="r">Weekly alcohol, not at risk of poverty</th><th class="r">Never drink, at risk of poverty</th><th class="r">Never drink, not at risk of poverty</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <section class="notes" id="sources">
+    <h2>Sources</h2>
+    <ul class="sources"><li id="src-1"><a href="https://ec.europa.eu/eurostat/databrowser/view/ilc_hch22/default/table">Eurostat: Person distribution by frequency of tobacco or related products use, sex, age and risk of poverty or social exclusion situation</a> (<code>ilc_hch22</code>). CC BY 4.0, © European Union. <span class="muted">Last updated <time datetime="2026-10-20">20 Oct 2026</time>.</span></li><li id="src-2"><a href="https://ec.europa.eu/eurostat/databrowser/view/ilc_hch23/default/table">Eurostat: Person distribution by frequency of alcohol consumption, sex, age and risk of poverty or social exclusion situation</a> (<code>ilc_hch23</code>). CC BY 4.0, © European Union. <span class="muted">Last updated <time datetime="2026-10-20">20 Oct 2026</time>.</span></li><li>The data on this page: <a href="data.csv" download>CSV</a>, same licence and credit.</li></ul>
+    <h2>Notes</h2>
+    <p>The figures come from the health questions of the EU survey on income and living conditions (EU-SILC), asked in 2022 and 2025 to people aged 16+ in private households. People say how often they use tobacco or related products and how often they drink alcohol: every day, every week, every month, less than once a month, or never (or not in the last 12 months). The five answers add up to 100%, give or take rounding.</p>
+    <p>"Tobacco or related products" includes more than cigarettes: snus, nicotine pouches, heated tobacco and e-cigarettes count too. That is why Sweden and Norway, where snus is common and cigarettes are rare, rank high. "Every week or more" for alcohol adds up two published shares, every day and every week; Eurostat publishes no such total.</p>
+    <p>The survey counts how often, not how much: a glass of wine with dinner and a weekly binge look alike, and people tend to report less drinking than they do. Research on the "alcohol harm paradox" finds that better-off people drink more often, while people with less money suffer more harm from alcohol. At risk of poverty or social exclusion (AROPE) means low household income, severe material and social deprivation or a household where hardly anyone works; about one in five people in the EU are. The group is older and younger than average, so the age filter helps to compare like with like. Eurostat flags some 2025 values for everyone aged 16+: Czechia (low reliability), Lithuania (provisional), Poland (low reliability).</p>
+  </section>
+</main>
+<footer class="site-footer"><p><span class="sig" aria-hidden="true">healthviz</span><a href="../">healthviz.eu</a><span>A personal playground for open European health data</span><a href="../feed.xml">RSS feed</a></p></footer><script>addEventListener("pointerdown",e=>{for(const d of document.querySelectorAll("details.info[open]"))if(!d.contains(e.target))d.open=false});let hvSpot=null;const hvCtl=()=>{const c=document.querySelector(".card.is-full"),f=c&&c.querySelector(".filters");if(c)c.style.setProperty("--full-ctl",f?f.offsetHeight+"px":"0px")};const hvFull=(card,on)=>{const b=card.querySelector(".full-btn"),tip=document.getElementById("tip"),f=document.querySelector(".filters");if(tip)tip.classList.remove("on");if(on){card.scrollTop=0;card.hvTurn=0}if(f&&on){hvSpot=document.createComment("filters");f.before(hvSpot);b.closest(".card-head").after(f)}else if(f&&hvSpot){hvSpot.replaceWith(f);hvSpot=null}card.classList.toggle("is-full",on);document.documentElement.classList.toggle("has-full",on);b.classList.toggle("on",on);if(tip)(on?card:document.body).append(tip);if(on)hvCtl();else{card.style.removeProperty("--full-ctl");if(card.hvTurn)card.scrollIntoView({block:"center"})}};addEventListener("resize",hvCtl);addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".full-btn");if(b){const c=b.closest(".card");hvFull(c,!c.classList.contains("is-full"))}});window.matchMedia?.("(orientation: portrait)").addEventListener?.("change",()=>{const t=document.getElementById("tip");if(t)t.classList.remove("on");for(const c of document.querySelectorAll(".card.is-full")){c.scrollTop=0;c.hvTurn=1}});addEventListener("keydown",e=>{if(e.key!=="Escape")return;for(const d of document.querySelectorAll("details.info[open]")){d.open=false;d.querySelector("summary").focus()}for(const c of document.querySelectorAll(".card.is-full")){hvFull(c,false);c.querySelector(".full-btn").focus()}});(()=>{const BEAT=100,SPEED=BEAT*70/60;
+// The monitor's trace only shares the controls' row: where the controls fill the row, it would wrap
+// into a row of its own, so it is left out (checked again whenever the bar changes width).
+const decos=[...document.querySelectorAll(".monitor-deco")];
+const placeDeco=()=>{for(const d of decos){d.hidden=false;const f=d.parentElement.querySelector(".filter");if(f&&d.getBoundingClientRect().top>=f.getBoundingClientRect().bottom-2)d.hidden=true}};
+placeDeco();if(window.ResizeObserver){const ro=new ResizeObserver(placeDeco);for(const d of decos)ro.observe(d.parentElement)}else addEventListener("resize",placeDeco);
+// One beat, 100px wide: P wave (small bump), Q (short dip), R (tall spike), S (dip below the line), T wave
+// (rounder bump). Negative is up, as in SVG; 1 is the spike's height.
+const SHAPE=[[0,0],[30,0],[33,-.12],[36,-.2],[39,-.2],[42,-.12],[45,0],[54,0],[56,.12],[60,-1],[64,.28],[67,0],[76,0],[80,-.18],[84,-.3],[88,-.3],[92,-.18],[96,0]];
+const still=!!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+const T=[...document.querySelectorAll("svg.beat")].map(svg=>({svg,line:svg.querySelector(".beat-line"),dot:svg.querySelector(".beat-dot"),clip:svg.querySelector("clipPath rect"),pts:[],W:0,H:0}));
+const fit=t=>{const W=t.svg.clientWidth,H=t.svg.clientHeight;if(!W||!H||(W===t.W&&H===t.H))return;t.W=W;t.H=H;
+t.svg.setAttribute("viewBox",`0 0 ${W} ${H}`);const base=H*.68,A=H*.6,p=[];
+for(let x0=0;x0<W+BEAT;x0+=BEAT)for(const[x,v]of SHAPE)p.push([x0+x,base+v*A]);
+t.pts=p;t.line.setAttribute("d","M"+p.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join("L"));t.clip.setAttribute("height",H)};
+const yAt=(p,x)=>{for(let i=1;i<p.length;i++)if(p[i][0]>=x){const[a,b]=p[i-1],[c,d]=p[i];return b+(d-b)*(x-a)/((c-a)||1)}return p[p.length-1][1]};
+const draw=now=>{for(const t of T){fit(t);if(!t.W)continue;
+if(still||now==null){t.clip.setAttribute("x",0);t.clip.setAttribute("width",t.W);t.dot.style.opacity=0;continue}
+const D=t.W/SPEED*1000,ph=(now%(2*D))/D;
+if(ph<1){const x=ph*t.W;t.clip.setAttribute("x",0);t.clip.setAttribute("width",x);t.dot.setAttribute("cx",x);t.dot.setAttribute("cy",yAt(t.pts,x));t.dot.style.opacity=1}
+else{const x=(ph-1)*t.W;t.clip.setAttribute("x",x);t.clip.setAttribute("width",t.W-x);t.dot.style.opacity=0}}};
+if(still||!window.IntersectionObserver){draw(null);addEventListener("resize",()=>draw(null));return}let on=0,raf=0;const loop=now=>{draw(now);raf=on?requestAnimationFrame(loop):0};const io=new IntersectionObserver(es=>{for(const e of es)e.target.hvOn=e.isIntersecting;on=T.filter(t=>t.svg.hvOn).length;if(on&&!raf)raf=requestAnimationFrame(loop)});for(const t of T)io.observe(t.svg)})();;const HV=(()=>{const SHOWN=2;
+const r1=v=>(Math.round(v*10)/10).toFixed(1),r0=v=>String(Math.round(v));
+const signed1=v=>`${v>0?"+":v<0?"−":"±"}${r1(Math.abs(v))}`;
+const byName=(a,b)=>a<b?-1:a>b?1:0;
+const joinNames=ns=>ns.length>3?`${ns.slice(0,2).join(", ")} and ${ns.length-2} others`:ns.length>1?`${ns.slice(0,-1).join(", ")} and ${ns[ns.length-1]}`:ns[0];
+const B=t=>({b:t}),EU=t=>({eu:t}),SEL=t=>({sel:t}),ins=(eu,...parts)=>({eu,parts});
+const area=scope=>scope==="eu"?["the ",EU("EU-27")]:[EU("Europe")];
+const el=(tag,cls,text,parent)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;parent.appendChild(n);return n};
+function render(id,list){const box=document.getElementById(id);box.replaceChildren();
+const groups=[list.filter(it=>it.eu),list.filter(it=>!it.eu)].filter(g=>g.length);
+for(const group of groups){const ul=el("ul","ins-list",null,box);
+group.forEach((it,i)=>{const li=el("li",i>=SHOWN?"extra":"",null,ul);
+for(const p of it.parts){if(typeof p==="string")li.append(p);else if(p.b!=null)el("strong","",p.b,li);else el("mark",`hl ${p.eu!=null?"eu":"sel"}`,p.eu??p.sel,li)}})}
+if(groups.some(g=>g.length>SHOWN)){const bt=el("button","ins-more",null,box);bt.type="button";
+bt.setAttribute("aria-expanded",box.classList.contains("open"));el("span","o","Show more insights",bt);el("span","c","Show fewer insights",bt)}}
+document.addEventListener("click",e=>{const m=e.target.closest&&e.target.closest(".ins-more");if(!m)return;
+const box=m.closest(".insights"),open=box.classList.toggle("open");m.setAttribute("aria-expanded",open)});
+return{SHOWN,r1,r0,signed1,byName,joinNames,B,EU,SEL,ins,area,render}})();</script>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+const D = {"year":2025,"prev":2022,"areas":{"AL":{"name":"Albania","eu":false,"tob":{"v":{"T|Y_GE16":[[15.5,9.3,2.6,2.0,70.5],[14.5,6.1,2.8,1.9,74.7],[16.2,11.4,2.5,2.1,67.9]],"T|Y16-24":[[5.3,6.8,3.6,2.1,82.2],[4.4,4.3,3.8,1.6,85.8],[6.0,8.7,3.4,2.4,79.4]],"T|Y25-64":[[18.4,9.4,2.4,2.1,67.7],[16.9,6.2,2.5,1.9,72.4],[19.2,11.2,2.3,2.2,65.0]],"T|Y_GE65":[[13.5,10.3,2.6,1.7,71.8],[14.4,6.8,2.8,2.0,73.9],[12.8,13.0,2.5,1.5,70.2]],"M|Y_GE16":[[29.4,13.7,3.8,2.8,50.3],[28.6,9.4,4.2,3.0,54.8],[29.8,16.1,3.6,2.8,47.6]],"M|Y16-24":[[9.8,8.5,5.5,3.1,73.2],[8.5,6.7,5.3,2.5,76.9],[10.7,9.8,5.6,3.6,70.4]],"M|Y25-64":[[34.9,14.1,3.6,3.1,44.4],[33.1,9.8,4.0,3.2,49.9],[35.8,16.5,3.3,3.0,41.4]],"M|Y_GE65":[[25.8,15.0,3.7,2.2,53.3],[29.9,10.2,3.9,2.8,53.3],[23.1,18.2,3.5,1.9,53.3]],"F|Y_GE16":[[2.1,5.2,1.4,1.2,90.1],[2.0,3.2,1.6,1.0,92.3],[2.2,6.5,1.3,1.4,88.6]],"F|Y16-24":[[0.7,5.0,1.7,1.0,91.6],[0.5,2.0,2.3,0.7,94.5],[0.8,7.6,1.2,1.3,89.1]],"F|Y25-64":[[2.4,4.8,1.2,1.2,90.3],[2.2,2.9,1.2,0.7,93.0],[2.6,6.0,1.2,1.5,88.7]],"F|Y_GE65":[[2.0,6.0,1.6,1.3,89.1],[2.2,4.2,2.0,1.5,90.2],[1.8,7.5,1.4,1.2,88.2]]},"flags":{},"prev":{"T|Y_GE16":[15.1,6.5,4.4,4.0,70.1],"T|Y16-24":[5.6,3.4,4.4,3.7,82.9],"T|Y25-64":[17.4,7.3,4.3,4.0,67.0],"T|Y_GE65":[14.1,6.3,4.6,4.1,70.9],"M|Y_GE16":[29.0,11.3,6.4,4.8,48.5],"M|Y16-24":[10.2,5.9,7.4,4.7,71.8],"M|Y25-64":[33.4,12.5,6.0,4.8,43.3],"M|Y_GE65":[28.1,11.5,7.0,4.7,48.7],"F|Y_GE16":[1.5,1.9,2.4,3.2,91.0],"F|Y16-24":[1.1,1.1,1.5,2.7,93.6],"F|Y25-64":[1.7,2.2,2.6,3.2,90.4],"F|Y_GE65":[1.3,1.5,2.4,3.5,91.4]}},"alc":{"v":{"T|Y_GE16":[[5.3,10.2,12.2,12.1,60.2],[5.4,7.8,10.1,9.8,66.8],[5.2,11.7,13.5,13.6,56.0]],"T|Y16-24":[[2.1,4.2,8.5,11.4,73.9],[1.5,3.5,7.1,10.6,77.2],[2.5,4.6,9.5,12.0,71.3]],"T|Y25-64":[[6.3,10.6,14.1,13.0,55.9],[6.5,8.3,11.5,10.0,63.7],[6.2,11.9,15.6,14.7,51.5]],"T|Y_GE65":[[4.3,12.0,9.5,10.3,63.9],[5.3,8.9,8.8,9.0,68.0],[3.6,14.3,9.9,11.3,60.8]],"M|Y_GE16":[[9.9,17.7,20.0,13.6,38.8],[10.8,14.5,17.4,12.5,44.8],[9.4,19.5,21.5,14.3,35.3]],"M|Y16-24":[[3.2,6.4,12.9,14.3,63.2],[2.7,6.0,10.0,14.0,67.3],[3.6,6.8,15.0,14.5,60.1]],"M|Y25-64":[[12.0,18.6,23.1,14.0,32.3],[12.8,15.8,20.1,12.5,38.8],[11.5,20.1,24.8,14.8,28.8]],"M|Y_GE65":[[8.3,20.8,15.8,12.5,42.6],[10.9,16.2,15.8,11.6,45.5],[6.6,23.9,15.9,13.0,40.6]],"F|Y_GE16":[[0.8,3.0,4.7,10.6,80.9],[0.7,2.0,3.6,7.4,86.3],[0.9,3.7,5.4,12.8,77.2]],"F|Y16-24":[[0.9,1.8,3.9,8.4,84.9],[0.4,1.1,4.3,7.3,86.9],[1.4,2.3,3.6,9.4,83.3]],"F|Y25-64":[[0.8,2.9,5.4,12.1,78.8],[0.6,1.5,3.6,7.7,86.5],[1.0,3.7,6.4,14.6,74.3]],"F|Y_GE65":[[0.6,3.8,3.5,8.2,83.9],[0.8,3.2,3.3,6.9,85.7],[0.5,4.2,3.7,9.4,82.2]]},"flags":{},"prev":{"T|Y_GE16":[6.2,8.7,16.4,13.2,55.5],"T|Y16-24":[2.7,5.2,12.5,11.7,67.8],"T|Y25-64":[6.7,9.8,18.2,13.7,51.5],"T|Y_GE65":[6.9,7.7,13.4,12.5,59.6],"M|Y_GE16":[11.6,14.7,23.8,15.2,34.7],"M|Y16-24":[4.3,8.8,15.9,13.2,57.8],"M|Y25-64":[12.6,16.3,26.2,15.4,29.5],"M|Y_GE65":[13.5,13.9,21.6,16.1,35.0],"F|Y_GE16":[0.9,2.9,9.3,11.1,75.7],"F|Y16-24":[1.1,1.7,9.3,10.3,77.6],"F|Y25-64":[0.9,3.4,10.4,12.0,73.3],"F|Y_GE65":[0.8,2.0,5.8,9.1,82.2]}}},"AT":{"name":"Austria","eu":true,"tob":{"v":{"T|Y_GE16":[[19.6,2.9,2.3,3.2,72.0],[27.1,4.1,2.3,2.5,64.0],[18.0,2.7,2.3,3.4,73.7]],"T|Y16-24":[[11.3,5.9,4.6,6.4,71.8],[8.5,7.5,3.0,4.5,76.5],[12.1,5.5,5.0,6.9,70.5]],"T|Y25-64":[[23.9,3.1,2.5,3.6,66.9],[34.2,4.2,2.8,2.6,56.2],[21.8,2.9,2.4,3.8,69.2]],"T|Y_GE65":[[11.5,1.1,0.8,0.8,85.8],[17.3,1.8,0.6,0.9,79.3],[10.3,1.0,0.8,0.8,87.1]],"M|Y_GE16":[[22.9,3.4,2.9,3.8,67.0],[34.1,4.1,3.3,3.2,55.3],[20.8,3.2,2.9,3.9,69.2]],"M|Y16-24":[[15.0,7.3,4.9,5.3,67.5],[10.3,8.5,2.6,4.4,74.2],[16.0,7.0,5.4,5.5,66.1]],"M|Y25-64":[[27.8,3.4,3.2,4.4,61.1],[41.9,3.8,4.2,3.5,46.7],[25.0,3.3,3.0,4.6,64.1]],"M|Y_GE65":[[11.8,1.5,1.2,1.2,84.3],[18.8,2.9,0.0,1.2,77.1],[10.8,1.3,1.3,1.2,85.4]],"F|Y_GE16":[[16.5,2.5,1.6,2.7,76.7],[21.4,4.0,1.6,1.9,71.0],[15.3,2.1,1.6,2.8,78.1]],"F|Y16-24":[[7.6,4.5,4.3,7.4,76.1],[7.3,6.8,3.3,4.6,78.1],[7.7,3.8,4.6,8.4,75.5]],"F|Y25-64":[[20.0,2.8,1.7,2.8,72.7],[26.8,4.6,1.5,1.8,65.2],[18.5,2.5,1.7,3.0,74.3]],"F|Y_GE65":[[11.2,0.8,0.5,0.5,87.0],[16.5,1.2,0.9,0.8,80.6],[9.9,0.8,0.4,0.4,88.6]]},"flags":{},"prev":{"T|Y_GE16":[20.7,2.8,1.8,2.1,72.5],"T|Y16-24":[15.3,3.7,3.8,4.3,72.9],"T|Y25-64":[24.6,3.2,1.9,2.4,67.9],"T|Y_GE65":[11.3,1.3,0.4,0.3,86.8],"M|Y_GE16":[24.6,2.9,2.4,2.3,67.8],"M|Y16-24":[19.5,3.5,5.3,4.0,67.7],"M|Y25-64":[28.7,3.3,2.4,2.6,63.0],"M|Y_GE65":[12.8,1.4,0.7,0.4,84.6],"F|Y_GE16":[17.1,2.7,1.2,1.9,77.1],"F|Y16-24":[10.8,3.8,2.3,4.6,78.5],"F|Y25-64":[20.6,3.1,1.5,2.1,72.8],"F|Y_GE65":[10.0,1.2,0.1,0.2,88.5]}},"alc":{"v":{"T|Y_GE16":[[3.8,18.1,29.0,23.7,25.5],[2.9,14.2,21.9,21.6,39.4],[3.9,18.9,30.5,24.1,22.6]],"T|Y16-24":[[1.8,8.3,34.0,23.4,32.4],[0.0,5.7,20.8,18.2,55.3],[2.4,9.1,37.8,24.9,26.0]],"T|Y25-64":[[2.4,17.9,31.0,26.0,22.8],[2.5,14.3,22.6,23.6,37.1],[2.3,18.6,32.7,26.5,19.9]],"T|Y_GE65":[[8.3,22.9,21.4,17.6,29.9],[5.8,18.7,20.6,17.9,36.9],[8.8,23.7,21.5,17.5,28.5]],"M|Y_GE16":[[6.1,24.9,29.5,19.3,20.2],[5.0,20.8,23.1,18.0,33.1],[6.3,25.7,30.8,19.5,17.7]],"M|Y16-24":[[3.4,13.5,30.6,21.1,31.3],[0.0,6.8,16.9,16.5,59.8],[4.2,14.9,33.6,22.1,25.2]],"M|Y25-64":[[3.6,24.8,31.9,21.1,18.7],[3.6,20.4,24.7,20.2,31.1],[3.6,25.7,33.3,21.2,16.1]],"M|Y_GE65":[[14.7,30.7,22.0,12.9,19.7],[13.8,31.4,20.9,10.2,23.7],[14.9,30.6,22.2,13.3,19.1]],"F|Y_GE16":[[1.5,11.6,28.4,27.9,30.6],[1.2,8.8,21.0,24.5,44.4],[1.6,12.2,30.1,28.7,27.3]],"F|Y16-24":[[0.3,3.2,37.4,25.6,33.5],[0.0,5.0,23.4,19.3,52.3],[0.4,2.6,42.4,27.8,26.8]],"F|Y25-64":[[1.1,10.9,30.1,30.9,27.0],[1.5,8.4,20.7,26.7,42.7],[1.0,11.5,32.1,31.8,23.6]],"F|Y_GE65":[[3.1,16.5,20.8,21.4,38.3],[1.4,11.7,20.4,22.2,44.3],[3.5,17.6,20.9,21.2,36.8]]},"flags":{},"prev":{"T|Y_GE16":[4.2,20.5,27.0,20.8,27.4],"T|Y16-24":[0.5,12.8,30.7,20.0,36.1],"T|Y25-64":[3.1,21.5,29.1,22.1,24.2],"T|Y_GE65":[9.6,21.3,18.5,17.2,33.3],"M|Y_GE16":[7.0,27.5,27.2,16.8,21.6],"M|Y16-24":[0.9,17.9,30.4,17.1,33.7],"M|Y25-64":[5.3,28.3,29.3,17.8,19.3],"M|Y_GE65":[16.0,30.1,18.0,13.1,22.7],"F|Y_GE16":[1.6,14.0,26.8,24.7,33.0],"F|Y16-24":[0.0,7.3,30.9,23.1,38.6],"F|Y25-64":[0.9,14.8,28.9,26.4,29.0],"F|Y_GE65":[4.4,14.3,18.9,20.5,41.9]}}},"BE":{"name":"Belgium","eu":true,"tob":{"v":{"T|Y_GE16":[[13.6,1.6,0.7,0.7,83.4],[22.3,1.9,0.9,0.6,74.3],[12.0,1.5,0.6,0.7,85.2]],"T|Y16-24":[[7.5,2.3,1.3,0.5,88.4],[5.7,1.4,0.9,0.5,91.5],[7.9,2.5,1.4,0.5,87.7]],"T|Y25-64":[[16.5,1.7,0.7,0.8,80.3],[28.6,2.0,0.8,0.6,68.0],[14.0,1.7,0.7,0.8,82.8]],"T|Y_GE65":[[9.2,0.8,0.3,0.6,89.1],[11.8,2.1,1.0,0.9,84.3],[8.9,0.6,0.2,0.6,89.7]],"M|Y_GE16":[[16.5,1.8,1.0,1.0,79.8],[27.5,2.4,0.8,0.8,68.5],[14.5,1.7,1.0,1.0,81.9]],"M|Y16-24":[[9.3,3.5,1.5,0.7,85.0],[6.5,1.1,1.5,1.0,89.8],[9.9,3.9,1.5,0.6,84.0]],"M|Y25-64":[[19.8,2.0,1.0,1.0,76.2],[34.4,3.1,0.9,0.5,61.2],[16.9,1.8,1.1,1.1,79.1]],"M|Y_GE65":[[11.0,0.3,0.4,1.0,87.2],[16.7,0.6,0.0,2.0,80.7],[10.3,0.3,0.5,0.9,88.0]],"F|Y_GE16":[[10.9,1.4,0.4,0.4,86.9],[17.6,1.5,0.9,0.4,79.6],[9.5,1.3,0.3,0.4,88.4]],"F|Y16-24":[[5.6,1.1,1.1,0.2,91.9],[5.1,1.7,0.4,0.0,92.9],[5.7,1.0,1.3,0.3,91.7]],"F|Y25-64":[[13.2,1.5,0.3,0.6,84.4],[23.2,1.0,0.8,0.6,74.4],[11.1,1.6,0.2,0.6,86.5]],"F|Y_GE65":[[7.7,1.2,0.3,0.2,90.6],[7.9,3.3,1.8,0.0,87.0],[7.7,0.9,0.1,0.2,91.1]]},"flags":{},"prev":{"T|Y_GE16":[14.2,1.2,0.7,0.6,83.3],"T|Y16-24":[9.0,2.0,0.5,1.0,87.5],"T|Y25-64":[17.2,1.2,0.9,0.5,80.1],"T|Y_GE65":[8.6,0.9,0.3,0.4,89.9],"M|Y_GE16":[17.9,1.2,0.9,0.7,79.3],"M|Y16-24":[10.7,2.4,0.3,1.5,85.1],"M|Y25-64":[21.6,1.2,1.2,0.6,75.4],"M|Y_GE65":[10.9,0.7,0.2,0.4,87.9],"F|Y_GE16":[10.7,1.2,0.5,0.5,87.1],"F|Y16-24":[7.3,1.6,0.6,0.5,90.1],"F|Y25-64":[12.9,1.2,0.6,0.5,84.8],"F|Y_GE65":[6.7,1.0,0.3,0.4,91.6]}},"alc":{"v":{"T|Y_GE16":[[7.5,25.2,22.1,15.7,29.6],[6.3,14.3,14.6,14.1,50.8],[7.7,27.3,23.5,16.0,25.6]],"T|Y16-24":[[1.2,14.1,22.2,16.6,45.9],[0.1,7.1,9.1,11.1,72.6],[1.5,15.7,25.3,17.9,39.7]],"T|Y25-64":[[5.4,28.0,24.0,15.9,26.7],[7.0,15.2,15.8,14.4,47.6],[5.1,30.6,25.7,16.2,22.4]],"T|Y_GE65":[[16.0,23.6,16.8,14.6,29.0],[8.9,16.7,14.4,15.4,44.6],[17.0,24.5,17.2,14.5,26.9]],"M|Y_GE16":[[9.9,30.6,21.3,13.5,24.7],[8.6,16.9,17.8,11.6,45.1],[10.1,33.1,22.0,13.8,21.0]],"M|Y16-24":[[1.5,17.7,21.4,13.4,46.0],[0.3,8.4,9.6,6.5,75.2],[1.7,19.6,23.8,14.9,40.0]],"M|Y25-64":[[7.5,33.9,23.1,13.9,21.6],[9.5,17.6,19.8,11.6,41.5],[7.1,37.1,23.8,14.3,17.7]],"M|Y_GE65":[[21.5,28.6,16.1,12.4,21.3],[11.7,21.3,16.7,16.2,34.0],[22.8,29.6,16.0,11.9,19.7]],"F|Y_GE16":[[5.1,20.0,22.8,17.8,34.4],[4.3,11.9,11.7,16.3,55.8],[5.3,21.6,25.0,18.0,30.2]],"F|Y16-24":[[0.9,10.4,23.0,19.9,45.8],[0.0,6.0,8.6,15.0,70.4],[1.2,11.6,26.9,21.2,39.3]],"F|Y25-64":[[3.3,22.1,24.9,17.9,31.8],[4.6,13.0,12.1,17.1,53.2],[3.0,24.0,27.6,18.1,27.2]],"F|Y_GE65":[[11.4,19.3,17.4,16.5,35.4],[6.6,13.1,12.6,14.7,52.9],[12.0,20.1,18.1,16.7,33.0]]},"flags":{},"prev":{"T|Y_GE16":[9.2,28.5,21.0,13.6,27.6],"T|Y16-24":[1.7,21.0,24.1,12.1,41.0],"T|Y25-64":[7.8,31.1,22.4,13.6,25.1],"T|Y_GE65":[16.9,25.2,15.9,14.3,27.7],"M|Y_GE16":[12.6,33.5,20.2,11.6,22.1],"M|Y16-24":[2.5,26.0,22.9,10.9,37.6],"M|Y25-64":[10.8,35.7,21.4,11.4,20.7],"M|Y_GE65":[23.9,31.1,15.0,12.5,17.5],"F|Y_GE16":[6.0,23.8,21.8,15.5,32.9],"F|Y16-24":[0.9,15.7,25.4,13.3,44.6],"F|Y25-64":[4.9,26.6,23.3,15.8,29.5],"F|Y_GE65":[11.1,20.4,16.5,15.9,36.1]}}},"BG":{"name":"Bulgaria","eu":true,"tob":{"v":{"T|Y_GE16":[[26.3,5.1,1.8,1.7,65.1],[25.4,7.0,1.5,2.2,64.0],[26.7,4.3,1.9,1.6,65.6]],"T|Y16-24":[[14.2,5.9,2.4,1.5,76.1],[16.9,10.2,1.8,2.2,69.0],[12.9,3.8,2.6,1.2,79.5]],"T|Y25-64":[[34.9,6.0,2.0,2.2,54.9],[36.3,9.1,1.8,3.0,49.8],[34.4,5.0,2.1,1.9,56.6]],"T|Y_GE65":[[12.0,2.7,1.1,0.9,83.3],[11.4,2.8,0.9,1.0,83.9],[12.3,2.7,1.2,0.9,83.0]],"M|Y_GE16":[[34.7,5.9,2.3,2.4,54.7],[36.3,9.0,1.8,3.6,49.3],[34.1,4.8,2.5,1.9,56.7]],"M|Y16-24":[[16.9,7.4,2.9,2.0,70.8],[20.0,14.5,1.7,3.2,60.6],[15.6,4.4,3.4,1.5,75.1]],"M|Y25-64":[[42.8,6.3,2.4,2.7,45.7],[45.7,9.3,1.9,4.8,38.3],[41.9,5.3,2.6,2.1,48.2]],"M|Y_GE65":[[20.3,4.3,1.7,1.5,72.1],[22.4,6.1,1.5,1.3,68.8],[19.5,3.5,1.8,1.6,73.6]],"F|Y_GE16":[[18.7,4.3,1.3,1.2,74.6],[16.7,5.4,1.2,1.0,75.7],[19.5,3.8,1.4,1.3,74.0]],"F|Y16-24":[[11.2,4.1,1.8,0.9,81.9],[13.9,6.1,1.9,1.2,76.8],[9.8,3.1,1.7,0.8,84.6]],"F|Y25-64":[[26.7,5.8,1.7,1.6,64.3],[26.8,8.9,1.6,1.2,61.4],[26.7,4.7,1.7,1.7,65.2]],"F|Y_GE65":[[6.5,1.7,0.6,0.6,90.6],[5.7,1.1,0.6,0.8,91.8],[7.0,2.0,0.7,0.4,89.9]]},"flags":{},"prev":{"T|Y_GE16":[26.0,6.0,2.2,1.9,64.0],"T|Y16-24":[15.3,4.9,1.1,1.6,77.1],"T|Y25-64":[33.7,7.5,2.6,2.2,54.0],"T|Y_GE65":[10.8,2.5,1.4,1.3,84.0],"M|Y_GE16":[35.1,7.0,2.8,2.0,53.1],"M|Y16-24":[19.3,5.0,1.3,0.7,73.8],"M|Y25-64":[42.4,8.0,3.1,2.2,44.3],"M|Y_GE65":[19.6,4.6,2.8,2.1,70.9],"F|Y_GE16":[17.6,5.0,1.6,1.8,74.0],"F|Y16-24":[11.1,4.8,0.9,2.5,80.6],"F|Y25-64":[24.7,7.0,2.2,2.2,63.9],"F|Y_GE65":[4.9,1.1,0.5,0.8,92.7]}},"alc":{"v":{"T|Y_GE16":[[4.6,14.9,22.7,20.8,36.9],[4.7,15.0,17.8,17.4,45.2],[4.6,14.9,24.7,22.2,33.6]],"T|Y16-24":[[1.3,8.0,15.2,19.9,55.6],[1.1,9.0,15.8,17.4,56.6],[1.3,7.4,15.0,21.1,55.1]],"T|Y25-64":[[5.8,18.2,27.3,22.0,26.6],[6.3,19.6,22.1,18.7,33.4],[5.6,17.8,29.1,23.2,24.4]],"T|Y_GE65":[[3.3,10.2,15.3,18.6,52.7],[3.2,9.8,11.9,15.3,59.8],[3.3,10.4,17.2,20.4,48.8]],"M|Y_GE16":[[8.2,24.6,29.0,18.0,20.3],[8.9,27.4,24.6,15.2,23.9],[7.9,23.6,30.6,19.0,19.0]],"M|Y16-24":[[1.9,11.2,19.9,22.2,44.8],[2.0,14.0,20.0,20.4,43.6],[1.9,10.0,19.8,22.9,45.3]],"M|Y25-64":[[9.5,27.7,31.8,17.3,13.6],[10.5,31.1,26.8,14.0,17.6],[9.2,26.6,33.5,18.4,12.3]],"M|Y_GE65":[[7.2,21.8,25.1,18.0,27.9],[8.3,24.9,21.8,15.7,29.3],[6.7,20.5,26.6,18.9,27.3]],"F|Y_GE16":[[1.4,6.2,17.0,23.4,52.0],[1.3,5.1,12.3,19.1,62.2],[1.5,6.6,19.1,25.4,47.4]],"F|Y16-24":[[0.6,4.4,10.2,17.5,67.3],[0.4,4.4,11.7,14.6,68.9],[0.7,4.5,9.5,19.0,66.4]],"F|Y25-64":[[1.9,8.5,22.7,26.9,39.9],[2.1,8.0,17.4,23.4,49.1],[1.9,8.7,24.5,28.1,36.8]],"F|Y_GE65":[[0.7,2.5,8.9,19.0,68.9],[0.6,1.9,6.7,15.1,75.6],[0.8,2.8,10.2,21.4,64.7]]},"flags":{},"prev":{"T|Y_GE16":[4.5,17.1,23.2,18.4,36.8],"T|Y16-24":[1.9,9.5,18.3,15.2,55.1],"T|Y25-64":[5.6,20.4,27.4,18.7,27.9],"T|Y_GE65":[2.9,11.5,14.6,18.9,52.1],"M|Y_GE16":[7.9,26.9,28.6,15.6,21.0],"M|Y16-24":[3.1,13.8,20.1,17.4,45.6],"M|Y25-64":[9.2,29.5,31.6,15.0,14.7],"M|Y_GE65":[6.3,24.9,23.4,16.4,29.0],"F|Y_GE16":[1.4,8.0,18.2,21.0,51.4],"F|Y16-24":[0.6,4.8,16.5,12.8,65.3],"F|Y25-64":[1.9,11.1,23.1,22.4,41.4],"F|Y_GE65":[0.6,2.7,8.7,20.5,67.5]}}},"CY":{"name":"Cyprus","eu":true,"tob":{"v":{"T|Y_GE16":[[22.6,2.2,0.9,0.5,73.8],[19.6,2.2,0.3,0.3,77.6],[23.2,2.2,1.1,0.5,73.0]],"T|Y16-24":[[13.0,2.9,0.4,0.6,83.2],[10.9,4.6,0.5,0.0,84.0],[13.4,2.6,0.3,0.7,83.0]],"T|Y25-64":[[27.2,2.4,1.2,0.6,68.6],[27.8,2.2,0.2,0.4,69.3],[27.1,2.4,1.3,0.6,68.5]],"T|Y_GE65":[[12.8,1.3,0.4,0.3,85.3],[11.7,1.6,0.4,0.3,86.0],[13.3,1.1,0.4,0.2,85.0]],"M|Y_GE16":[[32.3,2.8,1.2,0.5,63.2],[32.0,2.5,0.5,0.3,64.7],[32.3,2.9,1.3,0.5,63.0]],"M|Y16-24":[[17.7,4.3,0.7,0.6,76.7],[14.8,5.5,1.1,0.0,78.6],[18.2,4.1,0.7,0.7,76.4]],"M|Y25-64":[[38.5,3.1,1.4,0.5,56.4],[43.3,2.9,0.3,0.2,53.2],[37.9,3.1,1.6,0.6,56.8]],"M|Y_GE65":[[20.0,1.2,0.7,0.3,77.8],[22.1,1.3,0.6,0.6,75.5],[19.1,1.2,0.7,0.2,78.8]],"F|Y_GE16":[[13.3,1.6,0.7,0.5,83.9],[10.2,1.9,0.1,0.3,87.3],[14.0,1.5,0.8,0.6,83.1]],"F|Y16-24":[[8.0,1.4,0.0,0.5,90.1],[7.1,3.6,0.0,0.0,89.2],[8.2,1.0,0.0,0.6,90.2]],"F|Y25-64":[[16.4,1.7,0.9,0.6,80.3],[15.9,1.7,0.1,0.5,81.8],[16.5,1.7,1.1,0.6,80.1]],"F|Y_GE65":[[6.4,1.3,0.2,0.2,91.9],[4.3,1.9,0.2,0.2,93.4],[7.6,1.0,0.1,0.2,91.0]]},"flags":{},"prev":{"T|Y_GE16":[23.3,2.1,0.5,0.4,73.7],"T|Y16-24":[16.7,2.3,1.3,0.4,79.3],"T|Y25-64":[27.8,2.4,0.4,0.5,68.9],"T|Y_GE65":[12.4,0.9,0.4,0.3,86.0],"M|Y_GE16":[34.0,2.7,0.7,0.5,62.1],"M|Y16-24":[24.8,2.5,1.8,0.8,70.0],"M|Y25-64":[39.3,3.2,0.6,0.5,56.5],"M|Y_GE65":[21.9,1.5,0.5,0.2,75.8],"F|Y_GE16":[13.4,1.5,0.3,0.4,84.4],"F|Y16-24":[7.9,2.0,0.7,0.0,89.4],"F|Y25-64":[17.2,1.8,0.2,0.5,80.3],"F|Y_GE65":[4.0,0.3,0.3,0.3,95.1]}},"alc":{"v":{"T|Y_GE16":[[1.9,16.1,22.1,17.1,42.9],[2.0,12.1,12.2,13.2,60.5],[1.8,16.9,24.3,17.9,39.1]],"T|Y16-24":[[0.3,12.8,21.3,15.6,49.9],[0.0,17.8,18.6,16.7,46.8],[0.4,11.9,21.8,15.4,50.5]],"T|Y25-64":[[1.7,17.5,24.8,18.2,37.8],[1.9,12.6,13.0,13.4,59.1],[1.7,18.3,26.6,18.9,34.6]],"T|Y_GE65":[[3.1,13.1,14.2,14.3,55.3],[2.6,10.2,9.8,12.2,65.1],[3.3,14.6,16.4,15.3,50.4]],"M|Y_GE16":[[3.3,23.8,28.2,16.0,28.7],[4.4,19.7,17.8,14.0,44.2],[3.1,24.5,30.1,16.4,25.9]],"M|Y16-24":[[0.6,17.2,26.6,12.3,43.2],[0.0,29.0,15.3,11.2,44.5],[0.7,15.3,28.4,12.5,43.0]],"M|Y25-64":[[2.9,25.4,30.8,16.7,24.2],[3.9,18.7,18.8,14.3,44.3],[2.7,26.3,32.3,17.0,21.6]],"M|Y_GE65":[[6.0,21.8,20.9,15.8,35.5],[6.1,18.6,17.0,14.4,43.9],[6.0,23.1,22.6,16.4,32.0]],"F|Y_GE16":[[0.5,8.7,16.3,18.1,56.5],[0.2,6.3,8.0,12.6,73.0],[0.6,9.3,18.3,19.4,52.4]],"F|Y16-24":[[0.0,8.1,15.7,19.1,57.2],[0.0,7.2,21.7,22.0,49.1],[0.0,8.2,14.5,18.6,58.7]],"F|Y25-64":[[0.6,9.9,19.1,19.6,50.8],[0.3,7.9,8.6,12.7,70.5],[0.6,10.3,20.9,20.8,47.4]],"F|Y_GE65":[[0.5,5.4,8.3,13.0,72.8],[0.1,4.2,4.7,10.7,80.2],[0.7,6.1,10.4,14.3,68.6]]},"flags":{},"prev":{"T|Y_GE16":[1.9,12.9,24.0,20.8,40.4],"T|Y16-24":[0.8,10.2,25.5,17.8,45.7],"T|Y25-64":[1.6,14.5,27.1,22.7,34.1],"T|Y_GE65":[3.4,8.8,13.2,16.4,58.2],"M|Y_GE16":[3.5,19.5,30.9,20.8,25.3],"M|Y16-24":[1.6,12.6,30.6,17.9,37.3],"M|Y25-64":[3.0,22.0,34.1,21.0,19.9],"M|Y_GE65":[6.3,15.5,20.7,21.7,35.9],"F|Y_GE16":[0.4,6.6,17.5,20.9,54.5],"F|Y16-24":[0.0,7.6,20.0,17.6,54.8],"F|Y25-64":[0.4,7.7,20.6,24.2,47.1],"F|Y_GE65":[0.8,2.9,6.4,11.8,78.1]}}},"CZ":{"name":"Czechia","eu":true,"tob":{"v":{"T|Y_GE16":[[18.0,2.5,1.5,1.7,76.3],[28.9,3.7,1.6,2.2,63.6],[16.6,2.3,1.4,1.7,78.0]],"T|Y16-24":[[11.9,3.5,2.3,2.3,80.0],[20.7,8.1,1.5,6.3,63.5],[10.0,2.5,2.5,1.5,83.5]],"T|Y25-64":[[20.8,2.7,1.5,2.0,73.0],[35.3,3.7,1.2,1.8,57.9],[19.0,2.6,1.6,2.0,74.9]],"T|Y_GE65":[[12.7,1.7,1.1,1.0,83.4],[15.9,2.1,2.6,1.8,77.6],[12.4,1.7,0.9,0.9,84.1]],"M|Y_GE16":[[21.7,3.0,1.9,2.0,71.5],[36.1,4.6,2.6,2.7,54.0],[20.2,2.8,1.8,1.9,73.2]],"M|Y16-24":[[15.7,3.7,1.6,3.9,75.2],[25.3,8.1,1.0,13.5,52.1],[13.8,2.8,1.7,2.1,79.6]],"M|Y25-64":[[24.6,3.1,2.1,2.0,68.1],[41.3,3.9,2.5,1.0,51.3],[22.8,3.1,2.1,2.1,69.9]],"M|Y_GE65":[[15.3,2.4,1.3,1.4,79.6],[21.1,5.7,4.2,2.3,66.8],[14.9,2.2,1.1,1.4,80.4]],"F|Y_GE16":[[15.0,2.0,1.1,1.5,80.3],[25.0,3.1,1.1,1.9,68.9],[13.5,1.9,1.1,1.4,82.1]],"F|Y16-24":[[8.0,3.2,3.1,0.7,85.0],[16.7,8.1,1.9,0,73.3],[5.9,2.0,3.4,0.8,87.8]],"F|Y25-64":[[17.5,2.3,1.0,1.9,77.1],[31.5,3.6,0.4,2.3,62.2],[15.5,2.1,1.1,1.9,79.4]],"F|Y_GE65":[[11.1,1.3,1.0,0.8,85.9],[14.4,1.0,2.1,1.6,80.9],[10.6,1.3,0.8,0.6,86.7]]},"flags":{"T|Y_GE16|0|0":"u","T|Y_GE16|0|1":"u","T|Y_GE16|0|2":"u","T|Y_GE16|0|3":"u","T|Y_GE16|0|4":"u","T|Y_GE16|1|0":"u","T|Y_GE16|1|1":"u","T|Y_GE16|1|2":"u","T|Y_GE16|1|3":"u","T|Y_GE16|1|4":"u","T|Y_GE16|2|0":"u","T|Y_GE16|2|1":"u","T|Y_GE16|2|2":"u","T|Y_GE16|2|3":"u","T|Y_GE16|2|4":"u","T|Y16-24|0|0":"u","T|Y16-24|0|1":"u","T|Y16-24|0|2":"u","T|Y16-24|0|3":"u","T|Y16-24|0|4":"u","T|Y16-24|1|0":"u","T|Y16-24|1|1":"u","T|Y16-24|1|2":"u","T|Y16-24|1|3":"u","T|Y16-24|1|4":"u","T|Y16-24|2|0":"u","T|Y16-24|2|1":"u","T|Y16-24|2|2":"u","T|Y16-24|2|3":"u","T|Y16-24|2|4":"u","T|Y25-64|0|0":"u","T|Y25-64|0|1":"u","T|Y25-64|0|2":"u","T|Y25-64|0|3":"u","T|Y25-64|0|4":"u","T|Y25-64|1|0":"u","T|Y25-64|1|1":"u","T|Y25-64|1|2":"u","T|Y25-64|1|3":"u","T|Y25-64|1|4":"u","T|Y25-64|2|0":"u","T|Y25-64|2|1":"u","T|Y25-64|2|2":"u","T|Y25-64|2|3":"u","T|Y25-64|2|4":"u","T|Y_GE65|0|0":"u","T|Y_GE65|0|1":"u","T|Y_GE65|0|2":"u","T|Y_GE65|0|3":"u","T|Y_GE65|0|4":"u","T|Y_GE65|1|0":"u","T|Y_GE65|1|1":"u","T|Y_GE65|1|2":"u","T|Y_GE65|1|3":"u","T|Y_GE65|1|4":"u","T|Y_GE65|2|0":"u","T|Y_GE65|2|1":"u","T|Y_GE65|2|2":"u","T|Y_GE65|2|3":"u","T|Y_GE65|2|4":"u","M|Y_GE16|0|0":"u","M|Y_GE16|0|1":"u","M|Y_GE16|0|2":"u","M|Y_GE16|0|3":"u","M|Y_GE16|0|4":"u","M|Y_GE16|1|0":"u","M|Y_GE16|1|1":"u","M|Y_GE16|1|2":"u","M|Y_GE16|1|3":"u","M|Y_GE16|1|4":"u","M|Y_GE16|2|0":"u","M|Y_GE16|2|1":"u","M|Y_GE16|2|2":"u","M|Y_GE16|2|3":"u","M|Y_GE16|2|4":"u","M|Y16-24|0|0":"u","M|Y16-24|0|1":"u","M|Y16-24|0|2":"u","M|Y16-24|0|3":"u","M|Y16-24|0|4":"u","M|Y16-24|1|0":"u","M|Y16-24|1|1":"u","M|Y16-24|1|2":"u","M|Y16-24|1|3":"u","M|Y16-24|1|4":"u","M|Y16-24|2|0":"u","M|Y16-24|2|1":"u","M|Y16-24|2|2":"u","M|Y16-24|2|3":"u","M|Y16-24|2|4":"u","M|Y25-64|0|0":"u","M|Y25-64|0|1":"u","M|Y25-64|0|2":"u","M|Y25-64|0|3":"u","M|Y25-64|0|4":"u","M|Y25-64|1|0":"u","M|Y25-64|1|1":"u","M|Y25-64|1|2":"u","M|Y25-64|1|3":"u","M|Y25-64|1|4":"u","M|Y25-64|2|0":"u","M|Y25-64|2|1":"u","M|Y25-64|2|2":"u","M|Y25-64|2|3":"u","M|Y25-64|2|4":"u","M|Y_GE65|0|0":"u","M|Y_GE65|0|1":"u","M|Y_GE65|0|2":"u","M|Y_GE65|0|3":"u","M|Y_GE65|0|4":"u","M|Y_GE65|1|0":"u","M|Y_GE65|1|1":"u","M|Y_GE65|1|2":"u","M|Y_GE65|1|3":"u","M|Y_GE65|1|4":"u","M|Y_GE65|2|0":"u","M|Y_GE65|2|1":"u","M|Y_GE65|2|2":"u","M|Y_GE65|2|3":"u","M|Y_GE65|2|4":"u","F|Y_GE16|0|0":"u","F|Y_GE16|0|1":"u","F|Y_GE16|0|2":"u","F|Y_GE16|0|3":"u","F|Y_GE16|0|4":"u","F|Y_GE16|1|0":"u","F|Y_GE16|1|1":"u","F|Y_GE16|1|2":"u","F|Y_GE16|1|3":"u","F|Y_GE16|1|4":"u","F|Y_GE16|2|0":"u","F|Y_GE16|2|1":"u","F|Y_GE16|2|2":"u","F|Y_GE16|2|3":"u","F|Y_GE16|2|4":"u","F|Y16-24|0|0":"u","F|Y16-24|0|1":"u","F|Y16-24|0|2":"u","F|Y16-24|0|3":"u","F|Y16-24|0|4":"u","F|Y16-24|1|0":"u","F|Y16-24|1|1":"u","F|Y16-24|1|2":"u","F|Y16-24|1|3":"u","F|Y16-24|1|4":"u","F|Y16-24|2|0":"u","F|Y16-24|2|1":"u","F|Y16-24|2|2":"u","F|Y16-24|2|3":"u","F|Y16-24|2|4":"u","F|Y25-64|0|0":"u","F|Y25-64|0|1":"u","F|Y25-64|0|2":"u","F|Y25-64|0|3":"u","F|Y25-64|0|4":"u","F|Y25-64|1|0":"u","F|Y25-64|1|1":"u","F|Y25-64|1|2":"u","F|Y25-64|1|3":"u","F|Y25-64|1|4":"u","F|Y25-64|2|0":"u","F|Y25-64|2|1":"u","F|Y25-64|2|2":"u","F|Y25-64|2|3":"u","F|Y25-64|2|4":"u","F|Y_GE65|0|0":"u","F|Y_GE65|0|1":"u","F|Y_GE65|0|2":"u","F|Y_GE65|0|3":"u","F|Y_GE65|0|4":"u","F|Y_GE65|1|0":"u","F|Y_GE65|1|1":"u","F|Y_GE65|1|2":"u","F|Y_GE65|1|3":"u","F|Y_GE65|1|4":"u","F|Y_GE65|2|0":"u","F|Y_GE65|2|1":"u","F|Y_GE65|2|2":"u","F|Y_GE65|2|3":"u","F|Y_GE65|2|4":"u"},"prev":{"T|Y_GE16":[18.6,2.3,1.5,2.0,75.7],"T|Y16-24":[11.3,2.1,1.5,2.5,82.7],"T|Y25-64":[22.0,2.6,1.6,2.3,71.5],"T|Y_GE65":[12.6,1.7,1.0,1.2,83.6],"M|Y_GE16":[23.9,2.6,1.7,2.6,69.2],"M|Y16-24":[13.5,2.8,2.0,2.2,79.5],"M|Y25-64":[27.9,2.7,1.9,2.8,64.8],"M|Y_GE65":[17.0,2.4,1.2,2.1,77.4],"F|Y_GE16":[13.7,2.0,1.2,1.5,81.6],"F|Y16-24":[8.7,1.1,0.8,2.8,86.6],"F|Y25-64":[16.4,2.5,1.4,1.8,78.0],"F|Y_GE65":[9.2,1.1,0.9,0.5,88.3]}},"alc":{"v":{"T|Y_GE16":[[3.4,13.5,30.1,30.2,22.7],[3.4,9.5,23.6,27.8,35.7],[3.4,14.0,30.9,30.6,21.0]],"T|Y16-24":[[0.4,6.4,25.6,25.3,42.2],[0.6,4.6,30.8,24.6,39.3],[0.4,6.8,24.5,25.5,42.8]],"T|Y25-64":[[3.0,15.4,34.7,29.9,17.0],[4.1,12.0,26.3,28.2,29.5],[2.9,15.8,35.8,30.2,15.4]],"T|Y_GE65":[[5.0,10.7,20.4,31.9,31.9],[2.8,4.9,14.6,27.9,49.9],[5.3,11.4,21.1,32.4,29.8]],"M|Y_GE16":[[6.0,21.1,34.1,23.7,15.1],[7.9,18.8,29.9,21.0,22.4],[5.8,21.3,34.5,24.0,14.4]],"M|Y16-24":[[0.6,9.7,27.7,22.3,39.8],[1.4,8.0,38.9,17.9,33.8],[0.4,10.0,25.5,23.1,40.9]],"M|Y25-64":[[5.2,23.0,37.5,22.9,11.5],[8.7,21.7,28.7,20.7,20.3],[4.8,23.1,38.4,23.1,10.6]],"M|Y_GE65":[[9.7,19.0,26.4,26.5,18.4],[9.2,13.7,28.9,24.3,23.9],[9.7,19.3,26.3,26.6,18.1]],"F|Y_GE16":[[1.4,7.3,26.9,35.5,28.9],[1.0,4.4,20.1,31.6,43.0],[1.4,7.8,27.9,36.1,26.7]],"F|Y16-24":[[0.3,3.0,23.5,28.5,44.7],[0.0,1.7,23.8,30.5,44.1],[0.4,3.3,23.4,28.0,44.9]],"F|Y25-64":[[1.2,8.7,32.2,36.1,21.8],[1.1,5.8,24.7,33.0,35.4],[1.2,9.1,33.3,36.6,19.8]],"F|Y_GE65":[[2.0,5.3,16.5,35.4,40.7],[0.9,2.3,10.3,28.9,57.5],[2.1,5.8,17.5,36.4,38.1]]},"flags":{"T|Y_GE16|0|0":"u","T|Y_GE16|0|1":"u","T|Y_GE16|0|2":"u","T|Y_GE16|0|3":"u","T|Y_GE16|0|4":"u","T|Y_GE16|1|0":"u","T|Y_GE16|1|1":"u","T|Y_GE16|1|2":"u","T|Y_GE16|1|3":"u","T|Y_GE16|1|4":"u","T|Y_GE16|2|0":"u","T|Y_GE16|2|1":"u","T|Y_GE16|2|2":"u","T|Y_GE16|2|3":"u","T|Y_GE16|2|4":"u","T|Y16-24|0|0":"u","T|Y16-24|0|1":"u","T|Y16-24|0|2":"u","T|Y16-24|0|3":"u","T|Y16-24|0|4":"u","T|Y16-24|1|0":"u","T|Y16-24|1|1":"u","T|Y16-24|1|2":"u","T|Y16-24|1|3":"u","T|Y16-24|1|4":"u","T|Y16-24|2|0":"u","T|Y16-24|2|1":"u","T|Y16-24|2|2":"u","T|Y16-24|2|3":"u","T|Y16-24|2|4":"u","T|Y25-64|0|0":"u","T|Y25-64|0|1":"u","T|Y25-64|0|2":"u","T|Y25-64|0|3":"u","T|Y25-64|0|4":"u","T|Y25-64|1|0":"u","T|Y25-64|1|1":"u","T|Y25-64|1|2":"u","T|Y25-64|1|3":"u","T|Y25-64|1|4":"u","T|Y25-64|2|0":"u","T|Y25-64|2|1":"u","T|Y25-64|2|2":"u","T|Y25-64|2|3":"u","T|Y25-64|2|4":"u","T|Y_GE65|0|0":"u","T|Y_GE65|0|1":"u","T|Y_GE65|0|2":"u","T|Y_GE65|0|3":"u","T|Y_GE65|0|4":"u","T|Y_GE65|1|0":"u","T|Y_GE65|1|1":"u","T|Y_GE65|1|2":"u","T|Y_GE65|1|3":"u","T|Y_GE65|1|4":"u","T|Y_GE65|2|0":"u","T|Y_GE65|2|1":"u","T|Y_GE65|2|2":"u","T|Y_GE65|2|3":"u","T|Y_GE65|2|4":"u","M|Y_GE16|0|0":"u","M|Y_GE16|0|1":"u","M|Y_GE16|0|2":"u","M|Y_GE16|0|3":"u","M|Y_GE16|0|4":"u","M|Y_GE16|1|0":"u","M|Y_GE16|1|1":"u","M|Y_GE16|1|2":"u","M|Y_GE16|1|3":"u","M|Y_GE16|1|4":"u","M|Y_GE16|2|0":"u","M|Y_GE16|2|1":"u","M|Y_GE16|2|2":"u","M|Y_GE16|2|3":"u","M|Y_GE16|2|4":"u","M|Y16-24|0|0":"u","M|Y16-24|0|1":"u","M|Y16-24|0|2":"u","M|Y16-24|0|3":"u","M|Y16-24|0|4":"u","M|Y16-24|1|0":"u","M|Y16-24|1|1":"u","M|Y16-24|1|2":"u","M|Y16-24|1|3":"u","M|Y16-24|1|4":"u","M|Y16-24|2|0":"u","M|Y16-24|2|1":"u","M|Y16-24|2|2":"u","M|Y16-24|2|3":"u","M|Y16-24|2|4":"u","M|Y25-64|0|0":"u","M|Y25-64|0|1":"u","M|Y25-64|0|2":"u","M|Y25-64|0|3":"u","M|Y25-64|0|4":"u","M|Y25-64|1|0":"u","M|Y25-64|1|1":"u","M|Y25-64|1|2":"u","M|Y25-64|1|3":"u","M|Y25-64|1|4":"u","M|Y25-64|2|0":"u","M|Y25-64|2|1":"u","M|Y25-64|2|2":"u","M|Y25-64|2|3":"u","M|Y25-64|2|4":"u","M|Y_GE65|0|0":"u","M|Y_GE65|0|1":"u","M|Y_GE65|0|2":"u","M|Y_GE65|0|3":"u","M|Y_GE65|0|4":"u","M|Y_GE65|1|0":"u","M|Y_GE65|1|1":"u","M|Y_GE65|1|2":"u","M|Y_GE65|1|3":"u","M|Y_GE65|1|4":"u","M|Y_GE65|2|0":"u","M|Y_GE65|2|1":"u","M|Y_GE65|2|2":"u","M|Y_GE65|2|3":"u","M|Y_GE65|2|4":"u","F|Y_GE16|0|0":"u","F|Y_GE16|0|1":"u","F|Y_GE16|0|2":"u","F|Y_GE16|0|3":"u","F|Y_GE16|0|4":"u","F|Y_GE16|1|0":"u","F|Y_GE16|1|1":"u","F|Y_GE16|1|2":"u","F|Y_GE16|1|3":"u","F|Y_GE16|1|4":"u","F|Y_GE16|2|0":"u","F|Y_GE16|2|1":"u","F|Y_GE16|2|2":"u","F|Y_GE16|2|3":"u","F|Y_GE16|2|4":"u","F|Y16-24|0|0":"u","F|Y16-24|0|1":"u","F|Y16-24|0|2":"u","F|Y16-24|0|3":"u","F|Y16-24|0|4":"u","F|Y16-24|1|0":"u","F|Y16-24|1|1":"u","F|Y16-24|1|2":"u","F|Y16-24|1|3":"u","F|Y16-24|1|4":"u","F|Y16-24|2|0":"u","F|Y16-24|2|1":"u","F|Y16-24|2|2":"u","F|Y16-24|2|3":"u","F|Y16-24|2|4":"u","F|Y25-64|0|0":"u","F|Y25-64|0|1":"u","F|Y25-64|0|2":"u","F|Y25-64|0|3":"u","F|Y25-64|0|4":"u","F|Y25-64|1|0":"u","F|Y25-64|1|1":"u","F|Y25-64|1|2":"u","F|Y25-64|1|3":"u","F|Y25-64|1|4":"u","F|Y25-64|2|0":"u","F|Y25-64|2|1":"u","F|Y25-64|2|2":"u","F|Y25-64|2|3":"u","F|Y25-64|2|4":"u","F|Y_GE65|0|0":"u","F|Y_GE65|0|1":"u","F|Y_GE65|0|2":"u","F|Y_GE65|0|3":"u","F|Y_GE65|0|4":"u","F|Y_GE65|1|0":"u","F|Y_GE65|1|1":"u","F|Y_GE65|1|2":"u","F|Y_GE65|1|3":"u","F|Y_GE65|1|4":"u","F|Y_GE65|2|0":"u","F|Y_GE65|2|1":"u","F|Y_GE65|2|2":"u","F|Y_GE65|2|3":"u","F|Y_GE65|2|4":"u"},"prev":{"T|Y_GE16":[4.3,14.9,29.9,28.4,22.5],"T|Y16-24":[1.6,8.8,26.3,23.1,40.2],"T|Y25-64":[4.1,17.1,34.5,28.9,15.5],"T|Y_GE65":[5.8,11.3,19.5,29.2,34.1],"M|Y_GE16":[7.0,22.2,32.3,23.2,15.3],"M|Y16-24":[2.1,11.0,29.2,20.6,37.2],"M|Y25-64":[6.6,24.7,35.1,23.2,10.4],"M|Y_GE65":[10.5,20.0,25.5,24.4,19.6],"F|Y_GE16":[1.7,8.1,27.7,33.3,29.2],"F|Y16-24":[1.0,6.0,22.6,26.3,44.0],"F|Y25-64":[1.6,9.8,33.9,34.3,20.4],"F|Y_GE65":[2.2,4.8,15.1,32.9,45.1]}}},"DE":{"name":"Germany","eu":true,"tob":{"v":{"T|Y_GE16":[[14.9,2.4,1.6,2.4,78.8],[19.2,2.9,1.9,2.4,73.6],[13.8,2.3,1.5,2.3,80.1]],"T|Y16-24":[[13.9,3.6,2.7,4.2,75.6],[16.3,4.0,3.2,4.8,71.6],[12.9,3.4,2.5,4.0,77.2]],"T|Y25-64":[[18.0,2.7,1.8,2.7,74.8],[23.9,3.1,2.1,2.6,68.3],[16.6,2.6,1.7,2.7,76.4]],"T|Y_GE65":[[8.0,1.1,0.6,0.8,89.5],[10.5,1.8,0.7,0.7,86.3],[7.3,1.0,0.6,0.8,90.4]],"M|Y_GE16":[[17.8,2.8,1.8,2.9,74.6],[24.5,3.3,2.1,3.2,66.8],[16.2,2.7,1.7,2.9,76.6]],"M|Y16-24":[[15.6,3.9,3.0,4.8,72.7],[18.8,4.3,3.6,5.4,67.9],[14.4,3.8,2.8,4.5,74.4]],"M|Y25-64":[[21.4,3.2,2.0,3.3,70.1],[29.9,3.5,2.2,3.6,60.8],[19.4,3.2,1.9,3.3,72.2]],"M|Y_GE65":[[9.1,1.3,0.7,1.0,87.9],[13.3,2.2,1.0,0.8,82.7],[8.2,1.0,0.6,1.0,89.1]],"F|Y_GE16":[[12.2,2.0,1.3,1.8,82.7],[14.7,2.5,1.7,1.8,79.4],[11.5,1.8,1.2,1.8,83.6]],"F|Y16-24":[[12.1,3.2,2.4,3.6,78.7],[14.1,3.8,2.9,4.2,75.0],[11.2,3.0,2.2,3.3,80.3]],"F|Y25-64":[[14.5,2.2,1.5,2.1,79.6],[18.0,2.7,2.0,1.8,75.5],[13.7,2.1,1.4,2.2,80.6]],"F|Y_GE65":[[7.0,1.1,0.5,0.6,90.8],[8.6,1.5,0.5,0.7,88.8],[6.6,0.9,0.5,0.6,91.4]]},"flags":{},"prev":{}},"alc":{"v":{"T|Y_GE16":[[3.3,14.1,25.3,24.7,32.7],[3.1,10.3,19.0,23.1,44.5],[3.3,15.1,27.0,25.1,29.6]],"T|Y16-24":[[0.8,8.6,25.6,25.2,39.8],[0.8,7.4,24.1,24.7,43.0],[0.8,9.1,26.2,25.3,38.6]],"T|Y25-64":[[2.8,14.7,27.6,25.7,29.2],[3.1,11.1,19.6,23.9,42.3],[2.8,15.6,29.5,26.1,26.1]],"T|Y_GE65":[[5.3,14.7,19.7,22.0,38.2],[4.5,10.1,14.9,20.2,50.2],[5.6,15.9,21.0,22.5,35.0]],"M|Y_GE16":[[4.8,18.9,27.2,21.6,27.4],[4.9,14.7,21.1,20.6,38.6],[4.8,20.0,28.7,21.8,24.7]],"M|Y16-24":[[1.3,12.0,24.2,22.8,39.7],[1.6,10.0,22.6,21.0,44.8],[1.2,12.7,24.7,23.5,37.9]],"M|Y25-64":[[4.2,19.6,29.5,22.2,24.5],[4.9,15.5,21.7,20.9,37.0],[4.1,20.5,31.4,22.5,21.5]],"M|Y_GE65":[[8.0,20.4,22.4,19.3,29.9],[7.2,15.7,18.6,19.5,39.0],[8.2,21.5,23.3,19.2,27.8]],"F|Y_GE16":[[1.8,9.4,23.5,27.6,37.7],[1.5,6.5,17.2,25.2,49.6],[1.9,10.2,25.2,28.3,34.4]],"F|Y16-24":[[0.3,5.0,27.1,27.6,40.0],[0.1,5.0,25.5,28.1,41.3],[0.3,5.0,27.8,27.4,39.4]],"F|Y25-64":[[1.4,9.8,25.6,29.1,34.0],[1.3,6.9,17.6,26.8,47.4],[1.4,10.6,27.6,29.7,30.7]],"F|Y_GE65":[[3.1,10.0,17.6,24.3,45.0],[2.6,6.4,12.5,20.7,57.7],[3.3,11.1,19.1,25.3,41.2]]},"flags":{},"prev":{}}},"DK":{"name":"Denmark","eu":true,"tob":{"v":{"T|Y_GE16":[[16.6,3.3,3.1,5.4,71.6],[23.2,5.2,3.0,6.7,62.0],[15.1,2.9,3.1,5.0,73.8]],"T|Y16-24":[[15.8,6.3,8.6,11.6,57.7],[19.2,12.0,6.7,10.0,52.1],[14.4,3.8,9.4,12.3,60.1]],"T|Y25-64":[[18.6,3.5,3.0,6.0,68.9],[26.3,4.1,2.7,7.4,59.5],[16.9,3.3,3.1,5.7,71.1]],"T|Y_GE65":[[11.9,1.6,0.9,0.9,84.7],[16.5,1.4,0.3,0.8,81.0],[11.3,1.6,0.9,0.9,85.3]],"M|Y_GE16":[[17.9,4.1,3.1,6.0,68.9],[26.4,6.8,2.8,6.8,57.1],[16.2,3.5,3.1,5.8,71.3]],"M|Y16-24":[[18.0,7.2,7.1,9.5,58.4],[21.0,17.6,4.7,10.1,46.6],[16.6,2.6,8.1,9.2,63.5]],"M|Y25-64":[[19.7,4.4,3.1,7.3,65.4],[30.2,4.3,2.8,7.4,55.3],[17.8,4.4,3.2,7.3,67.3]],"M|Y_GE65":[[13.0,1.8,0.9,0.7,83.6],[20.9,1.5,0.7,0.9,76.1],[11.9,1.8,1.0,0.7,84.7]],"F|Y_GE16":[[15.3,2.6,3.1,4.7,74.3],[20.6,3.8,3.1,6.6,65.9],[14.0,2.2,3.1,4.3,76.4]],"F|Y16-24":[[13.6,5.3,10.2,13.8,57.0],[17.3,5.9,8.8,9.9,58.1],[12.0,5.1,10.8,15.5,56.6]],"F|Y25-64":[[17.5,2.6,2.9,4.6,72.4],[23.5,4.0,2.6,7.3,62.6],[15.8,2.2,3.0,3.9,75.1]],"F|Y_GE65":[[11.0,1.4,0.8,1.1,85.7],[12.9,1.3,0.0,0.8,85.0],[10.7,1.4,0.9,1.1,85.9]]},"flags":{},"prev":{"T|Y_GE16":[17.0,3.1,3.2,5.6,71.2],"T|Y16-24":[17.1,5.2,8.5,13.6,55.6],"T|Y25-64":[18.4,3.3,3.1,5.8,69.4],"T|Y_GE65":[13.4,1.5,1.0,1.1,83.0],"M|Y_GE16":[19.3,3.9,3.4,6.7,66.6],"M|Y16-24":[19.9,5.7,6.0,15.5,52.9],"M|Y25-64":[20.6,4.4,3.7,6.9,64.4],"M|Y_GE65":[15.4,1.6,1.3,1.6,80.2],"F|Y_GE16":[14.7,2.2,3.0,4.5,75.6],"F|Y16-24":[14.0,4.6,11.2,11.5,58.6],"F|Y25-64":[16.2,2.1,2.5,4.8,74.4],"F|Y_GE65":[11.7,1.5,0.7,0.7,85.5]}},"alc":{"v":{"T|Y_GE16":[[7.5,28.0,34.3,19.5,10.7],[6.2,19.1,31.8,25.6,17.3],[7.8,30.1,34.8,18.1,9.2]],"T|Y16-24":[[0.8,17.5,53.4,21.9,6.5],[2.6,17.8,50.0,23.5,6.1],[0.0,17.3,54.9,21.2,6.6]],"T|Y25-64":[[4.1,26.4,35.2,22.6,11.7],[3.3,15.5,28.7,30.9,21.7],[4.3,28.8,36.7,20.7,9.4]],"T|Y_GE65":[[18.9,37.1,22.9,10.7,10.4],[20.3,33.0,23.1,9.3,14.2],[18.7,37.7,22.9,10.9,9.8]],"M|Y_GE16":[[9.6,33.5,33.7,14.7,8.4],[8.8,23.9,32.2,19.4,15.6],[9.8,35.4,34.0,13.8,7.0]],"M|Y16-24":[[1.5,22.8,52.6,17.0,6.2],[4.9,27.3,49.5,13.6,4.8],[0.0,20.8,53.9,18.5,6.8]],"M|Y25-64":[[5.7,32.0,36.1,17.2,8.9],[4.7,18.1,31.1,25.8,20.3],[5.8,34.6,37.0,15.7,6.9]],"M|Y_GE65":[[24.3,42.8,17.7,7.1,8.2],[27.1,38.7,14.3,6.0,13.9],[23.8,43.4,18.2,7.2,7.3]],"F|Y_GE16":[[5.4,22.7,34.8,24.1,13.0],[4.1,15.2,31.4,30.6,18.7],[5.7,24.6,35.6,22.5,11.5]],"F|Y16-24":[[0.0,12.0,54.3,26.9,6.8],[0.0,7.4,50.6,34.4,7.6],[0.0,13.8,55.8,23.9,6.4]],"F|Y25-64":[[2.6,20.6,34.3,28.0,14.4],[2.2,13.6,26.9,34.7,22.7],[2.7,22.6,36.3,26.2,12.2]],"F|Y_GE65":[[14.2,32.1,27.4,13.9,12.3],[14.8,28.5,30.3,12.0,14.4],[14.1,32.7,27.0,14.2,12.0]]},"flags":{},"prev":{"T|Y_GE16":[9.4,32.9,32.2,17.1,8.4],"T|Y16-24":[0.9,24.9,47.1,19.3,7.8],"T|Y25-64":[5.5,32.9,33.5,19.4,8.6],"T|Y_GE65":[23.2,36.7,21.6,10.3,8.2],"M|Y_GE16":[11.8,37.8,30.2,13.1,7.1],"M|Y16-24":[1.8,28.7,45.4,17.2,6.9],"M|Y25-64":[7.4,39.0,31.7,14.8,7.1],"M|Y_GE65":[29.1,39.6,18.0,6.4,6.9],"F|Y_GE16":[7.1,28.1,34.0,21.1,9.8],"F|Y16-24":[0.0,20.7,48.9,21.7,8.7],"F|Y25-64":[3.6,26.8,35.3,24.1,10.1],"F|Y_GE65":[18.1,34.2,24.7,13.7,9.3]}}},"EE":{"name":"Estonia","eu":true,"tob":{"v":{"T|Y_GE16":[[19.1,2.9,1.6,1.9,74.5],[22.8,3.0,1.4,1.3,71.5],[18.0,2.9,1.7,2.0,75.4]],"T|Y16-24":[[12.6,3.2,3.8,4.2,76.1],[14.5,2.9,3.2,6.3,73.1],[12.1,3.3,4.0,3.6,77.0]],"T|Y25-64":[[22.7,3.7,1.8,2.0,69.7],[30.9,4.9,2.0,1.2,61.0],[20.8,3.4,1.8,2.2,71.8]],"T|Y_GE65":[[13.2,1.0,0.3,0.5,85.1],[14.5,0.6,0.4,0.2,84.3],[12.5,1.1,0.3,0.7,85.5]],"M|Y_GE16":[[26.0,3.8,2.2,2.0,66.0],[33.1,4.1,2.7,2.3,57.8],[24.0,3.7,2.0,2.0,68.3]],"M|Y16-24":[[11.8,3.8,4.2,4.8,75.4],[14.0,4.4,3.7,7.2,70.6],[11.0,3.6,4.4,4.0,77.0]],"M|Y25-64":[[30.0,4.7,2.3,2.1,61.0],[39.0,5.2,3.2,2.1,50.6],[27.8,4.5,2.0,2.1,63.5]],"M|Y_GE65":[[20.4,0.9,0.7,0.2,77.8],[28.5,1.2,0.9,0.0,69.4],[17.7,0.8,0.6,0.3,80.7]],"F|Y_GE16":[[13.3,2.1,1.2,1.7,81.7],[15.4,2.2,0.5,0.6,81.3],[12.7,2.1,1.4,2.1,81.8]],"F|Y16-24":[[13.5,2.7,3.3,3.6,76.9],[15.3,0.7,2.4,5.0,76.6],[13.1,3.1,3.6,3.2,77.0]],"F|Y25-64":[[15.5,2.6,1.4,2.0,78.4],[22.3,4.6,0.7,0.3,72.2],[14.1,2.2,1.6,2.4,79.8]],"F|Y_GE65":[[9.3,1.0,0.1,0.7,88.9],[9.8,0.4,0.2,0.3,89.3],[9.0,1.4,0.1,0.9,88.7]]},"flags":{},"prev":{"T|Y_GE16":[19.2,2.5,1.4,1.8,75.1],"T|Y16-24":[11.9,4.0,3.0,3.8,77.2],"T|Y25-64":[23.1,3.0,1.6,2.0,70.4],"T|Y_GE65":[11.9,1.0,0.3,0.5,86.2],"M|Y_GE16":[26.5,3.3,1.8,2.0,66.4],"M|Y16-24":[15.4,6.1,3.3,4.9,70.3],"M|Y25-64":[30.0,3.5,2.0,2.0,62.6],"M|Y_GE65":[19.4,1.4,0.2,0.9,78.1],"F|Y_GE16":[12.9,1.9,1.1,1.6,82.6],"F|Y16-24":[8.5,2.0,2.7,2.8,84.1],"F|Y25-64":[16.1,2.4,1.2,2.1,78.2],"F|Y_GE65":[8.0,0.8,0.4,0.3,90.6]}},"alc":{"v":{"T|Y_GE16":[[1.1,14.0,28.7,27.8,28.4],[0.8,10.3,19.9,27.4,41.6],[1.3,15.1,31.3,27.9,24.3]],"T|Y16-24":[[0.3,6.2,28.1,22.2,43.2],[0.4,6.1,30.2,18.7,44.6],[0.3,6.3,27.5,23.1,42.8]],"T|Y25-64":[[1.2,18.0,34.0,26.6,20.2],[1.1,15.8,24.7,25.8,32.6],[1.2,18.6,36.1,26.8,17.3]],"T|Y_GE65":[[1.4,7.5,16.3,32.8,42.0],[0.5,4.5,11.3,31.5,52.2],[1.9,9.2,19.0,33.5,36.4]],"M|Y_GE16":[[2.1,22.0,32.2,20.5,23.2],[1.7,19.7,24.2,20.4,34.0],[2.2,22.6,34.4,20.5,20.3]],"M|Y16-24":[[0.2,7.8,28.6,20.1,43.4],[0.7,8.1,27.9,19.5,43.8],[0.0,7.7,28.9,20.2,43.2]],"M|Y25-64":[[2.1,26.0,35.3,19.1,17.5],[2.1,24.4,24.8,18.9,29.9],[2.1,26.4,37.9,19.1,14.5]],"M|Y_GE65":[[3.5,16.3,23.6,25.7,30.9],[1.5,13.8,20.5,25.1,39.2],[4.2,17.2,24.7,25.9,28.1]],"F|Y_GE16":[[0.3,7.2,25.7,34.0,32.8],[0.1,3.6,16.8,32.4,47.1],[0.4,8.5,28.7,34.5,28.0]],"F|Y16-24":[[0.5,4.7,27.5,24.4,43.0],[0.0,3.3,33.5,17.5,45.7],[0.6,5.0,26.1,25.9,42.4]],"F|Y25-64":[[0.3,10.1,32.6,34.1,22.9],[0.0,6.4,24.7,33.3,35.6],[0.4,10.9,34.4,34.3,20.1]],"F|Y_GE65":[[0.3,2.8,12.4,36.6,47.9],[0.2,1.3,8.2,33.7,56.5],[0.3,3.8,15.3,38.6,42.0]]},"flags":{},"prev":{"T|Y_GE16":[1.3,13.8,28.6,30.3,26.0],"T|Y16-24":[0.2,5.6,27.3,32.3,34.6],"T|Y25-64":[1.5,18.0,33.8,28.3,18.4],"T|Y_GE65":[1.2,6.2,16.1,34.6,41.8],"M|Y_GE16":[2.4,20.9,33.2,24.2,19.3],"M|Y16-24":[0.0,7.4,30.3,29.9,32.3],"M|Y25-64":[2.5,24.9,36.1,21.5,15.0],"M|Y_GE65":[3.0,13.0,24.4,31.2,28.4],"F|Y_GE16":[0.3,7.8,24.6,35.5,31.7],"F|Y16-24":[0.4,3.7,24.3,34.7,36.8],"F|Y25-64":[0.4,11.1,31.5,35.1,21.9],"F|Y_GE65":[0.3,2.6,11.7,36.3,49.0]}}},"EL":{"name":"Greece","eu":true,"tob":{"v":{"T|Y_GE16":[[22.6,1.7,1.7,1.2,72.8],[22.4,2.0,1.6,1.3,72.7],[22.6,1.7,1.7,1.2,72.8]],"T|Y16-24":[[16.3,0.4,1.2,1.8,80.3],[15.6,0.3,1.9,2.3,79.9],[16.6,0.5,0.8,1.6,80.5]],"T|Y25-64":[[27.9,1.5,1.9,0.7,68.0],[28.3,1.7,1.5,0.7,67.8],[27.8,1.4,2.1,0.7,68.0]],"T|Y_GE65":[[13.3,2.8,1.3,2.1,80.4],[13.7,3.1,1.8,2.1,79.2],[13.2,2.6,1.1,2.1,80.9]],"M|Y_GE16":[[29.6,2.1,2.1,1.4,64.7],[30.2,2.2,2.2,1.5,63.9],[29.4,2.0,2.1,1.4,65.0]],"M|Y16-24":[[19.7,0.3,0.8,1.7,77.4],[20.4,0.2,1.6,3.0,74.8],[19.4,0.4,0.5,1.1,78.7]],"M|Y25-64":[[36.0,1.8,2.4,0.7,59.1],[36.6,2.1,1.7,0.6,59.0],[35.8,1.7,2.6,0.7,59.2]],"M|Y_GE65":[[18.4,3.5,2.1,3.1,73.0],[19.6,3.6,3.6,2.9,70.3],[18.0,3.5,1.6,3.1,73.8]],"F|Y_GE16":[[15.9,1.4,1.3,1.0,80.4],[16.1,1.7,1.2,1.2,79.9],[15.8,1.3,1.3,1.0,80.6]],"F|Y16-24":[[12.6,0.6,1.6,1.9,83.4],[11.1,0.4,2.2,1.6,84.8],[13.4,0.7,1.3,2.1,82.6]],"F|Y25-64":[[19.8,1.2,1.5,0.7,76.8],[20.7,1.4,1.2,0.8,76.0],[19.5,1.1,1.6,0.7,77.1]],"F|Y_GE65":[[9.3,2.2,0.7,1.3,86.5],[10.1,2.9,0.7,1.6,84.7],[8.9,1.9,0.7,1.2,87.3]]},"flags":{},"prev":{"T|Y_GE16":[24.2,1.9,1.5,1.1,71.3],"T|Y16-24":[16.8,2.3,1.5,0.4,78.9],"T|Y25-64":[32.0,1.7,1.7,1.0,63.8],"T|Y_GE65":[9.2,2.4,1.1,1.8,85.6],"M|Y_GE16":[30.4,2.8,2.1,1.4,63.3],"M|Y16-24":[10.5,4.4,1.6,0.8,82.7],"M|Y25-64":[39.5,2.2,2.4,1.2,54.7],"M|Y_GE65":[15.5,3.6,1.7,2.1,77.0],"F|Y_GE16":[18.4,1.1,0.9,0.9,78.7],"F|Y16-24":[23.5,0.2,1.4,0.1,74.8],"F|Y25-64":[24.6,1.1,1.0,0.7,72.6],"F|Y_GE65":[4.1,1.4,0.5,1.6,92.4]}},"alc":{"v":{"T|Y_GE16":[[3.8,17.8,25.9,18.3,34.3],[3.0,16.8,22.9,18.5,38.7],[4.1,18.1,26.9,18.2,32.6]],"T|Y16-24":[[3.7,15.7,22.3,17.0,41.3],[3.4,16.4,18.0,18.6,43.7],[3.9,15.3,24.5,16.1,40.2]],"T|Y25-64":[[4.4,21.0,29.1,18.2,27.3],[3.1,19.7,26.6,19.6,31.0],[4.8,21.4,30.0,17.7,26.0]],"T|Y_GE65":[[2.6,11.6,20.1,19.0,46.7],[2.7,11.3,17.8,16.4,51.9],[2.6,11.8,20.9,20.0,44.7]],"M|Y_GE16":[[5.0,24.2,28.1,15.8,26.9],[4.0,24.4,25.4,15.9,30.3],[5.3,24.1,29.0,15.8,25.8]],"M|Y16-24":[[4.0,17.8,23.0,15.6,39.6],[4.3,18.3,18.4,18.3,40.6],[3.9,17.5,25.2,14.3,39.2]],"M|Y25-64":[[5.6,28.2,29.7,14.0,22.4],[3.9,28.0,26.7,15.3,26.1],[6.2,28.2,30.7,13.6,21.3]],"M|Y_GE65":[[3.7,17.2,26.3,20.3,32.5],[4.1,18.6,26.0,16.1,35.1],[3.6,16.7,26.4,21.6,31.7]],"F|Y_GE16":[[2.7,11.7,23.7,20.6,41.2],[2.2,10.6,20.9,20.7,45.6],[2.9,12.2,24.9,20.6,39.4]],"F|Y16-24":[[3.5,13.4,21.5,18.5,43.1],[2.5,14.5,17.6,18.9,46.5],[4.0,12.8,23.6,18.2,41.3]],"F|Y25-64":[[3.1,13.8,28.6,22.4,32.1],[2.4,12.1,26.5,23.5,35.5],[3.4,14.5,29.3,21.9,30.9]],"F|Y_GE65":[[1.7,7.1,15.1,17.9,58.2],[1.8,6.7,12.7,16.5,62.2],[1.7,7.3,16.1,18.5,56.4]]},"flags":{},"prev":{"T|Y_GE16":[3.8,18.7,24.9,17.4,35.3],"T|Y16-24":[1.7,20.3,25.1,15.5,37.5],"T|Y25-64":[4.2,21.5,28.8,17.6,28.0],"T|Y_GE65":[3.6,11.8,16.0,17.8,50.8],"M|Y_GE16":[5.7,28.5,28.2,14.0,23.6],"M|Y16-24":[2.8,25.8,26.9,13.1,31.3],"M|Y25-64":[5.7,31.6,29.9,13.4,19.4],"M|Y_GE65":[6.8,21.9,24.3,15.8,31.2],"F|Y_GE16":[2.0,9.5,21.8,20.6,46.1],"F|Y16-24":[0.6,14.4,23.1,18.0,43.9],"F|Y25-64":[2.6,11.6,27.6,21.7,36.5],"F|Y_GE65":[1.0,3.8,9.5,19.3,66.4]}}},"ES":{"name":"Spain","eu":true,"tob":{"v":{"T|Y_GE16":[[15.0,3.2,1.5,1.9,78.4],[16.8,3.4,1.3,1.6,76.9],[14.4,3.1,1.5,2.0,78.9]],"T|Y16-24":[[9.1,4.0,2.1,2.4,82.4],[7.9,3.4,2.2,2.4,84.2],[9.6,4.2,2.0,2.4,81.7]],"T|Y25-64":[[18.7,3.7,1.7,2.3,73.6],[20.9,3.9,1.5,1.7,72.0],[18.0,3.6,1.8,2.5,74.1]],"T|Y_GE65":[[7.9,1.4,0.5,0.7,89.5],[8.5,1.5,0.3,0.5,89.2],[7.7,1.4,0.6,0.7,89.6]],"M|Y_GE16":[[18.0,3.7,1.7,2.3,74.3],[21.7,4.1,1.5,2.2,70.5],[16.9,3.5,1.8,2.3,75.4]],"M|Y16-24":[[10.8,5.3,2.5,2.9,78.6],[8.3,4.8,2.7,4.0,80.2],[11.8,5.5,2.4,2.5,78.0]],"M|Y25-64":[[21.8,4.0,1.9,2.7,69.6],[26.3,4.3,1.5,2.2,65.7],[20.4,3.9,2.0,2.9,70.8]],"M|Y_GE65":[[10.5,1.8,0.7,0.7,86.2],[12.9,2.4,0.5,0.6,83.5],[10.1,1.7,0.8,0.7,86.7]],"F|Y_GE16":[[12.2,2.7,1.2,1.6,82.4],[12.6,2.8,1.1,1.1,82.3],[12.0,2.7,1.2,1.7,82.4]],"F|Y16-24":[[7.3,2.6,1.7,1.9,86.4],[7.4,1.9,1.6,0.8,88.2],[7.3,2.9,1.7,2.4,85.7]],"F|Y25-64":[[15.7,3.4,1.5,1.9,77.6],[15.9,3.6,1.4,1.3,77.7],[15.6,3.3,1.5,2.1,77.5]],"F|Y_GE65":[[5.8,1.1,0.4,0.6,92.1],[5.8,0.9,0.1,0.5,92.7],[5.8,1.2,0.4,0.6,91.9]]},"flags":{},"prev":{"T|Y_GE16":[17.1,3.2,1.3,1.8,76.6],"T|Y16-24":[11.0,4.2,1.8,3.1,79.9],"T|Y25-64":[21.3,3.7,1.6,2.0,71.5],"T|Y_GE65":[8.3,1.3,0.4,0.8,89.2],"M|Y_GE16":[20.4,3.5,1.7,2.2,72.3],"M|Y16-24":[13.3,4.8,1.8,3.2,76.9],"M|Y25-64":[24.4,3.9,2.0,2.4,67.4],"M|Y_GE65":[11.7,1.6,0.6,1.0,85.1],"F|Y_GE16":[14.0,2.9,1.0,1.5,80.6],"F|Y16-24":[8.4,3.6,1.9,2.9,83.1],"F|Y25-64":[18.2,3.5,1.1,1.7,75.5],"F|Y_GE65":[5.6,1.0,0.2,0.6,92.4]}},"alc":{"v":{"T|Y_GE16":[[5.6,24.1,19.8,16.6,33.9],[4.5,14.6,15.0,16.1,49.8],[6.0,27.1,21.3,16.7,28.9]],"T|Y16-24":[[0.4,15.5,22.0,17.8,44.2],[0.3,9.7,15.3,14.6,60.0],[0.4,17.7,24.6,19.1,38.2]],"T|Y25-64":[[4.0,27.1,22.2,17.6,29.0],[4.0,15.9,16.5,17.3,46.3],[4.0,31.0,24.2,17.7,23.1]],"T|Y_GE65":[[12.2,19.9,12.4,13.3,42.2],[9.4,13.2,9.7,12.7,55.0],[12.9,21.5,13.0,13.4,39.2]],"M|Y_GE16":[[8.8,30.4,20.6,14.3,25.9],[7.2,20.1,16.5,14.6,41.6],[9.2,33.5,21.8,14.2,21.3]],"M|Y16-24":[[0.5,18.3,23.1,16.3,41.8],[0.2,12.8,17.3,12.7,57.0],[0.6,20.4,25.3,17.6,36.1]],"M|Y25-64":[[6.3,33.7,22.5,14.9,22.6],[6.6,21.1,17.7,15.3,39.3],[6.2,37.8,24.1,14.7,17.1]],"M|Y_GE65":[[20.4,27.1,13.5,11.4,27.6],[16.0,22.0,10.9,13.2,37.9],[21.3,28.1,14.0,11.0,25.5]],"F|Y_GE16":[[2.7,18.0,19.0,18.8,41.5],[2.3,9.9,13.7,17.4,56.8],[2.8,20.8,20.8,19.2,36.3]],"F|Y16-24":[[0.3,12.5,20.9,19.5,46.8],[0.4,6.6,13.4,16.6,63.0],[0.3,14.8,23.9,20.6,40.4]],"F|Y25-64":[[1.7,20.6,21.9,20.3,35.5],[1.5,11.1,15.4,19.2,52.8],[1.8,24.0,24.3,20.7,29.2]],"F|Y_GE65":[[5.8,14.2,11.5,14.8,53.7],[5.4,7.9,8.9,12.4,65.4],[6.0,15.9,12.2,15.4,50.5]]},"flags":{},"prev":{"T|Y_GE16":[7.5,27.2,19.8,14.2,31.3],"T|Y16-24":[0.7,20.9,24.2,16.6,37.6],"T|Y25-64":[6.0,31.2,22.3,14.8,25.8],"T|Y_GE65":[14.8,19.0,11.0,11.7,43.6],"M|Y_GE16":[11.7,33.8,19.7,12.1,22.7],"M|Y16-24":[1.3,22.7,23.0,15.3,37.7],"M|Y25-64":[9.2,38.0,21.7,12.3,18.8],"M|Y_GE65":[24.8,26.8,11.5,9.7,27.2],"F|Y_GE16":[3.5,20.9,20.0,16.3,39.3],"F|Y16-24":[0.1,19.0,25.6,17.9,37.4],"F|Y25-64":[2.7,24.4,22.9,17.2,32.7],"F|Y_GE65":[6.9,12.9,10.5,13.2,56.5]}}},"FI":{"name":"Finland","eu":true,"tob":{"v":{"T|Y_GE16":[[15.6,2.9,2.4,3.9,75.2],[23.0,2.7,3.2,4.0,67.0],[14.0,2.9,2.3,3.9,76.9]],"T|Y16-24":[[13.4,6.2,4.3,8.3,67.8],[17.5,3.3,5.4,7.8,66.0],[11.2,7.8,3.7,8.6,68.7]],"T|Y25-64":[[19.1,3.4,2.9,4.5,70.2],[28.4,3.0,3.4,3.5,61.8],[17.2,3.5,2.8,4.7,71.9]],"T|Y_GE65":[[8.9,0.5,0.8,0.9,88.9],[11.8,0.9,0.0,0.7,86.6],[8.5,0.5,0.9,0.9,89.2]],"M|Y_GE16":[[19.6,3.2,2.9,4.3,70.0],[30.9,2.5,3.6,3.6,59.4],[17.2,3.3,2.7,4.5,72.3]],"M|Y16-24":[[14.9,6.1,4.6,9.5,64.9],[20.3,3.3,5.4,5.9,65.1],[12.4,7.4,4.2,11.1,64.8]],"M|Y25-64":[[24.6,3.7,3.3,4.6,63.8],[36.6,2.4,3.6,3.3,54.1],[21.8,3.9,3.3,4.9,66.0]],"M|Y_GE65":[[9.6,0.7,1.0,1.3,87.4],[15.4,1.6,0.0,1.1,81.9],[9.2,0.6,1.1,1.3,87.8]],"F|Y_GE16":[[11.4,2.6,2.0,3.5,80.5],[14.8,2.8,2.9,4.5,75.0],[10.6,2.6,1.8,3.3,81.7]],"F|Y16-24":[[11.9,6.2,4.0,7.1,70.8],[15.2,3.2,5.4,9.4,66.8],[9.8,8.2,3.0,5.6,73.4]],"F|Y25-64":[[12.9,3.1,2.3,4.4,77.3],[16.8,3.7,3.0,3.9,72.6],[12.2,2.9,2.2,4.5,78.2]],"F|Y_GE65":[[8.2,0.4,0.6,0.6,90.2],[10.2,0.6,0.0,0.5,88.8],[7.9,0.4,0.7,0.6,90.4]]},"flags":{},"prev":{"T|Y_GE16":[14.2,2.7,2.8,3.7,76.6],"T|Y16-24":[10.4,6.6,6.4,7.1,69.5],"T|Y25-64":[17.3,2.9,3.1,4.5,72.1],"T|Y_GE65":[8.9,0.8,0.5,0.6,89.2],"M|Y_GE16":[17.8,3.6,3.3,4.2,71.1],"M|Y16-24":[12.9,7.6,6.2,6.1,67.1],"M|Y25-64":[21.7,3.9,3.8,5.2,65.4],"M|Y_GE65":[10.1,0.9,0.7,0.9,87.4],"F|Y_GE16":[10.6,1.8,2.2,3.2,82.1],"F|Y16-24":[7.7,5.5,6.6,8.2,72.1],"F|Y25-64":[12.6,1.8,2.4,3.8,79.4],"F|Y_GE65":[7.9,0.7,0.4,0.4,90.6]}},"alc":{"v":{"T|Y_GE16":[[1.1,13.5,33.1,27.1,25.2],[1.4,10.1,25.6,27.7,35.3],[1.0,14.2,34.7,27.0,23.0]],"T|Y16-24":[[0.0,6.4,34.1,33.5,25.9],[0.0,6.8,38.8,28.1,26.4],[0.0,6.2,31.6,36.5,25.7]],"T|Y25-64":[[0.9,14.2,37.0,28.8,19.1],[1.8,12.3,22.8,28.5,34.7],[0.7,14.6,40.0,28.9,15.8]],"T|Y_GE65":[[1.9,14.7,24.5,21.0,37.9],[2.0,6.7,17.6,24.2,49.5],[1.9,15.7,25.3,20.6,36.5]],"M|Y_GE16":[[1.5,18.6,37.1,21.3,21.5],[1.6,15.3,28.7,22.3,32.0],[1.5,19.3,38.9,21.1,19.2]],"M|Y16-24":[[0.0,8.5,36.1,27.8,27.6],[0.0,10.5,36.8,26.4,26.3],[0.0,7.6,35.8,28.4,28.2]],"M|Y25-64":[[1.3,19.5,41.1,21.7,16.4],[2.1,17.0,27.6,22.1,31.3],[1.1,20.1,44.3,21.6,12.8]],"M|Y_GE65":[[2.7,20.9,27.9,17.5,31.0],[1.6,14.5,20.6,16.2,47.2],[2.8,21.4,28.5,17.6,29.7]],"F|Y_GE16":[[0.6,8.1,29.0,33.2,29.0],[1.2,4.6,22.3,33.1,38.8],[0.5,8.9,30.4,33.2,27.0]],"F|Y16-24":[[0.0,4.2,32.1,39.5,24.2],[0.0,3.6,40.4,29.5,26.4],[0.0,4.6,26.6,46.0,22.8]],"F|Y25-64":[[0.5,8.3,32.4,36.8,22.1],[1.3,5.8,16.1,37.4,39.4],[0.3,8.8,35.3,36.7,18.9]],"F|Y_GE65":[[1.2,9.2,21.4,24.1,44.0],[2.2,3.0,16.2,28.0,50.7],[1.1,10.2,22.3,23.5,42.9]]},"flags":{},"prev":{"T|Y_GE16":[1.5,15.1,34.6,24.8,24.0],"T|Y16-24":[0.0,6.5,34.6,31.7,27.2],"T|Y25-64":[1.3,17.8,39.0,25.4,16.6],"T|Y_GE65":[2.4,12.8,25.2,20.6,39.0],"M|Y_GE16":[2.3,20.7,36.9,20.0,20.1],"M|Y16-24":[0.0,7.5,33.5,27.5,31.5],"M|Y25-64":[2.0,24.1,40.3,19.5,14.1],"M|Y_GE65":[4.0,18.3,29.8,17.8,30.0],"F|Y_GE16":[0.7,9.5,32.4,29.5,27.9],"F|Y16-24":[0.0,5.4,35.7,36.3,22.6],"F|Y25-64":[0.6,11.0,37.5,31.8,19.2],"F|Y_GE65":[1.0,8.3,21.5,22.9,46.3]}}},"FR":{"name":"France","eu":true,"tob":{"v":{"T|Y_GE16":[[19.0,2.1,1.1,1.0,76.8],[25.3,2.7,1.0,0.8,70.2],[17.5,2.0,1.1,1.1,78.4]],"T|Y16-24":[[15.1,3.0,1.7,1.0,79.2],[16.2,2.6,0.9,0.9,79.4],[14.7,3.2,2.0,1.0,79.1]],"T|Y25-64":[[24.6,2.4,1.3,1.2,70.5],[31.6,3.4,1.2,0.7,63.1],[22.8,2.2,1.3,1.3,72.3]],"T|Y_GE65":[[8.2,0.9,0.3,0.6,90.1],[13.5,0.9,0.6,1.0,84.1],[7.3,0.9,0.3,0.5,91.1]],"M|Y_GE16":[[22.5,2.5,1.2,1.1,72.7],[31.2,3.3,1.2,1.0,63.3],[20.6,2.4,1.2,1.1,74.8]],"M|Y16-24":[[18.5,3.6,1.4,0.6,75.9],[19.3,3.1,0.8,1.1,75.7],[18.2,3.8,1.6,0.5,76.0]],"M|Y25-64":[[28.6,2.9,1.4,1.4,65.8],[39.1,4.0,1.3,0.9,54.6],[26.3,2.6,1.4,1.5,68.2]],"M|Y_GE65":[[9.1,1.1,0.5,0.7,88.6],[14.6,0.6,1.3,0.9,82.5],[8.4,1.2,0.4,0.7,89.3]],"F|Y_GE16":[[15.8,1.7,1.0,0.9,80.5],[20.8,2.3,0.9,0.7,75.4],[14.5,1.6,1.0,1.0,81.9]],"F|Y16-24":[[11.7,2.4,2.0,1.4,82.5],[13.5,2.1,1.0,0.7,82.7],[10.9,2.6,2.5,1.7,82.3]],"F|Y25-64":[[20.7,2.0,1.1,1.1,75.0],[25.7,2.8,1.0,0.6,70.0],[19.3,1.8,1.2,1.2,76.4]],"F|Y_GE65":[[7.4,0.7,0.2,0.5,91.3],[12.8,1.0,0.3,1.0,84.9],[6.4,0.7,0.1,0.3,92.5]]},"flags":{},"prev":{"T|Y_GE16":[19.0,2.0,1.0,0.9,77.1],"T|Y16-24":[14.3,3.2,1.5,1.1,80.0],"T|Y25-64":[25.4,2.4,1.2,1.0,70.0],"T|Y_GE65":[6.9,0.7,0.4,0.4,91.5],"M|Y_GE16":[22.2,2.4,1.1,1.1,73.2],"M|Y16-24":[17.8,3.1,1.8,1.2,76.2],"M|Y25-64":[28.8,2.8,1.3,1.2,65.9],"M|Y_GE65":[8.1,1.0,0.4,0.7,89.8],"F|Y_GE16":[16.1,1.7,0.9,0.7,80.6],"F|Y16-24":[10.8,3.4,1.2,0.9,83.7],"F|Y25-64":[22.1,2.0,1.2,0.9,74.0],"F|Y_GE65":[6.0,0.5,0.3,0.2,92.9]}},"alc":{"v":{"T|Y_GE16":[[5.9,29.6,21.6,14.6,28.3],[3.9,15.7,15.7,15.6,49.1],[6.4,33.0,23.0,14.4,23.2]],"T|Y16-24":[[0.3,16.0,21.9,14.6,47.3],[0.2,9.9,18.0,12.7,59.3],[0.3,18.4,23.4,15.3,42.6]],"T|Y25-64":[[3.8,34.1,23.0,13.7,25.4],[3.3,17.8,15.7,16.1,47.2],[3.9,38.2,24.8,13.1,19.9]],"T|Y_GE65":[[13.4,25.7,18.1,16.8,26.0],[9.2,14.4,13.8,16.9,45.7],[14.1,27.5,18.8,16.8,22.8]],"M|Y_GE16":[[8.9,36.5,21.4,11.2,22.1],[6.4,21.1,16.5,13.3,42.8],[9.5,39.8,22.4,10.7,17.6]],"M|Y16-24":[[0.4,20.6,22.2,12.4,44.3],[0.4,13.3,18.4,11.7,56.1],[0.5,23.2,23.6,12.7,40.1]],"M|Y25-64":[[5.8,41.5,22.6,10.8,19.2],[5.9,24.1,16.9,13.9,39.2],[5.8,45.4,23.9,10.2,14.8]],"M|Y_GE65":[[21.2,32.1,17.7,11.4,17.6],[15.1,18.4,12.9,12.8,40.7],[22.0,33.9,18.3,11.2,14.5]],"F|Y_GE16":[[3.2,23.4,21.7,17.8,33.9],[2.0,11.6,15.1,17.4,53.9],[3.5,26.5,23.5,17.9,28.6]],"F|Y16-24":[[0.1,11.4,21.5,16.7,50.3],[0.0,6.9,17.6,13.5,62.0],[0.1,13.3,23.3,18.1,45.2]],"F|Y25-64":[[1.9,27.1,23.4,16.4,31.2],[1.2,12.7,14.7,17.8,53.6],[2.1,31.1,25.7,16.1,25.0]],"F|Y_GE65":[[7.3,20.5,18.4,21.0,32.8],[5.8,12.1,14.2,19.2,48.7],[7.6,22.1,19.2,21.4,29.7]]},"flags":{},"prev":{"T|Y_GE16":[7.7,31.0,20.7,13.5,27.2],"T|Y16-24":[0.6,19.6,23.0,15.1,41.7],"T|Y25-64":[5.0,36.5,22.1,12.3,24.1],"T|Y_GE65":[16.9,23.7,16.4,15.3,27.5],"M|Y_GE16":[11.4,38.0,19.9,10.0,20.8],"M|Y16-24":[0.9,24.4,23.1,12.5,39.2],"M|Y25-64":[7.5,44.1,20.8,9.4,18.2],"M|Y_GE65":[26.5,29.7,16.0,10.0,17.8],"F|Y_GE16":[4.3,24.7,21.4,16.7,33.0],"F|Y16-24":[0.3,15.0,22.9,17.7,44.1],"F|Y25-64":[2.5,29.4,23.3,15.1,29.7],"F|Y_GE65":[9.4,19.1,16.8,19.5,35.2]}}},"HR":{"name":"Croatia","eu":true,"tob":{"v":{"T|Y_GE16":[[23.6,2.0,0.9,1.0,72.5],[23.2,1.9,0.8,1.3,72.8],[23.7,2.0,1.0,1.0,72.4]],"T|Y16-24":[[15.0,1.3,1.3,1.4,81.0],[13.8,1.6,0.4,4.0,80.1],[15.2,1.3,1.4,1.0,81.1]],"T|Y25-64":[[28.9,2.3,1.0,1.1,66.7],[35.3,2.5,0.9,1.4,59.8],[27.8,2.3,1.0,1.0,67.9]],"T|Y_GE65":[[14.6,1.5,0.7,0.8,82.4],[14.0,1.6,0.7,0.8,82.9],[15.0,1.4,0.7,0.8,82.0]],"M|Y_GE16":[[28.6,2.3,1.1,1.2,66.9],[29.6,2.5,0.8,1.5,65.5],[28.3,2.2,1.2,1.1,67.2]],"M|Y16-24":[[17.4,1.8,1.3,1.7,77.8],[16.3,2.6,0.8,4.4,75.9],[17.6,1.7,1.3,1.3,78.1]],"M|Y25-64":[[34.1,2.4,1.1,1.0,61.4],[40.1,2.5,0.6,1.3,55.4],[33.0,2.3,1.2,1.0,62.5]],"M|Y_GE65":[[18.9,2.1,1.1,1.3,76.6],[19.9,2.5,1.1,1.3,75.2],[18.3,1.9,1.1,1.3,77.3]],"F|Y_GE16":[[18.9,1.7,0.8,0.9,77.7],[18.2,1.5,0.8,1.1,78.4],[19.1,1.8,0.8,0.8,77.5]],"F|Y16-24":[[12.5,0.7,1.3,1.1,84.4],[11.4,0.7,0.0,3.7,84.1],[12.6,0.8,1.5,0.6,84.5]],"F|Y25-64":[[23.7,2.3,0.9,1.1,72.1],[30.6,2.4,1.3,1.5,64.3],[22.5,2.2,0.8,1.0,73.5]],"F|Y_GE65":[[11.5,1.0,0.4,0.5,86.6],[10.4,1.0,0.5,0.6,87.5],[12.3,1.0,0.3,0.4,85.9]]},"flags":{},"prev":{"T|Y_GE16":[20.9,2.3,1.6,2.0,73.2],"T|Y16-24":[11.6,2.2,1.2,1.8,83.2],"T|Y25-64":[26.5,2.8,2.0,2.4,66.4],"T|Y_GE65":[11.6,1.4,0.9,1.1,85.0],"M|Y_GE16":[25.6,2.9,1.8,2.6,67.0],"M|Y16-24":[12.2,2.2,1.1,2.6,81.8],"M|Y25-64":[31.4,3.1,2.1,3.0,60.5],"M|Y_GE65":[16.4,2.6,1.6,1.5,77.9],"F|Y_GE16":[16.6,1.8,1.4,1.4,78.8],"F|Y16-24":[11.0,2.1,1.2,1.0,84.7],"F|Y25-64":[21.7,2.5,1.9,1.8,72.1],"F|Y_GE65":[8.2,0.5,0.4,0.8,90.1]}},"alc":{"v":{"T|Y_GE16":[[3.3,7.7,23.0,28.8,37.2],[3.6,7.5,15.2,22.5,51.1],[3.2,7.8,25.2,30.5,33.3]],"T|Y16-24":[[1.0,3.7,16.4,28.8,50.1],[0.7,2.7,10.6,31.0,55.0],[1.1,3.9,17.3,28.4,49.3]],"T|Y25-64":[[2.9,8.8,27.5,31.7,29.1],[4.3,10.6,19.5,24.6,41.0],[2.6,8.5,28.9,33.0,27.0]],"T|Y_GE65":[[5.1,6.8,15.3,22.1,50.7],[3.4,5.5,12.2,19.6,59.3],[6.2,7.7,17.4,23.7,45.1]],"M|Y_GE16":[[5.3,13.7,32.2,24.4,24.4],[6.8,15.1,23.7,21.9,32.5],[5.0,13.4,34.3,25.0,22.4]],"M|Y16-24":[[0.5,5.1,20.3,27.0,47.1],[0.4,4.3,17.1,29.1,49.0],[0.6,5.3,20.8,26.7,46.7]],"M|Y25-64":[[4.6,15.0,36.7,25.0,18.7],[7.0,18.9,25.5,21.4,27.2],[4.2,14.3,38.7,25.6,17.2]],"M|Y_GE65":[[9.6,14.0,25.4,21.4,29.5],[7.8,12.5,22.7,21.2,35.7],[10.5,14.9,26.9,21.5,26.2]],"F|Y_GE16":[[1.3,2.2,14.4,32.9,49.2],[1.1,1.5,8.7,23.0,65.6],[1.4,2.4,16.2,36.0,44.1]],"F|Y16-24":[[1.6,2.1,12.2,30.7,53.4],[1.0,1.1,4.4,32.9,60.6],[1.7,2.3,13.6,30.3,52.1]],"F|Y25-64":[[1.1,2.5,18.1,38.6,39.7],[1.7,2.1,13.5,27.9,54.9],[1.0,2.6,19.0,40.5,37.0]],"F|Y_GE65":[[1.8,1.5,7.9,22.5,66.3],[0.8,1.2,5.9,18.6,73.6],[2.5,1.8,9.4,25.5,60.8]]},"flags":{},"prev":{"T|Y_GE16":[4.4,10.3,22.3,21.5,41.5],"T|Y16-24":[0.4,5.0,18.0,22.0,54.6],"T|Y25-64":[4.4,11.7,26.4,23.0,34.6],"T|Y_GE65":[6.1,9.2,14.6,18.0,52.2],"M|Y_GE16":[7.9,17.3,30.4,19.7,24.6],"M|Y16-24":[0.8,7.6,22.9,23.2,45.6],"M|Y25-64":[7.7,19.0,33.7,19.5,20.0],"M|Y_GE65":[11.7,17.2,24.9,18.6,27.6],"F|Y_GE16":[1.2,4.0,14.9,23.1,56.7],"F|Y16-24":[0.0,2.3,12.9,20.8,64.1],"F|Y25-64":[1.1,4.6,19.2,26.3,48.9],"F|Y_GE65":[2.0,3.5,7.2,17.5,69.8]}}},"HU":{"name":"Hungary","eu":true,"tob":{"v":{"T|Y_GE16":[[18.9,1.7,1.0,0.8,77.6],[29.4,2.4,1.2,0.9,66.2],[16.6,1.6,0.9,0.8,80.1]],"T|Y16-24":[[15.3,2.8,1.5,1.0,79.3],[21.3,3.0,2.2,2.2,71.3],[13.6,2.8,1.3,0.7,81.7]],"T|Y25-64":[[22.8,1.8,1.1,0.9,73.4],[38.2,2.7,1.2,0.8,57.1],[19.7,1.6,1.0,0.9,76.8]],"T|Y_GE65":[[10.6,1.1,0.4,0.4,87.6],[13.8,1.4,0.4,0.2,84.2],[9.8,1.0,0.4,0.4,88.4]],"M|Y_GE16":[[23.3,1.9,1.1,1.1,72.7],[36.3,2.9,0.9,1.2,58.6],[20.7,1.7,1.1,1.0,75.5]],"M|Y16-24":[[17.0,2.4,1.4,1.1,78.1],[18.9,3.3,1.7,3.6,72.5],[16.5,2.1,1.3,0.4,79.7]],"M|Y25-64":[[27.9,2.0,1.2,1.2,67.6],[44.8,3.1,0.9,0.9,50.3],[24.5,1.8,1.3,1.3,71.1]],"M|Y_GE65":[[12.0,1.1,0.4,0.6,85.9],[19.6,1.5,0.0,0.2,78.7],[10.9,1.0,0.5,0.6,87.0]],"F|Y_GE16":[[15.0,1.6,0.8,0.6,82.0],[24.1,2.1,1.3,0.6,71.9],[12.7,1.5,0.7,0.6,84.5]],"F|Y16-24":[[13.5,3.3,1.6,0.9,80.6],[23.8,2.8,2.6,0.7,70.1],[10.3,3.5,1.3,1.0,83.9]],"F|Y25-64":[[17.8,1.6,0.9,0.7,79.1],[31.9,2.3,1.5,0.8,63.4],[14.7,1.4,0.7,0.6,82.5]],"F|Y_GE65":[[9.6,1.0,0.4,0.2,88.7],[11.8,1.4,0.5,0.2,86.1],[8.9,0.9,0.4,0.3,89.4]]},"flags":{},"prev":{"T|Y_GE16":[20.0,1.7,0.9,0.7,76.7],"T|Y16-24":[13.8,2.9,1.5,1.2,80.6],"T|Y25-64":[24.2,1.8,1.0,0.8,72.2],"T|Y_GE65":[11.6,0.7,0.3,0.2,87.2],"M|Y_GE16":[25.0,1.9,1.1,0.9,71.1],"M|Y16-24":[18.8,2.5,2.3,1.0,75.4],"M|Y25-64":[28.9,2.1,1.1,1.1,66.9],"M|Y_GE65":[14.9,1.0,0.4,0.2,83.4],"F|Y_GE16":[15.6,1.4,0.7,0.5,81.8],"F|Y16-24":[8.6,3.3,0.6,1.4,86.0],"F|Y25-64":[19.5,1.5,0.9,0.5,77.6],"F|Y_GE65":[9.4,0.6,0.3,0.2,89.6]}},"alc":{"v":{"T|Y_GE16":[[2.1,5.7,14.6,32.0,45.6],[3.2,5.1,9.9,24.9,56.9],[1.8,5.8,15.6,33.7,43.1]],"T|Y16-24":[[0.2,3.1,13.9,28.6,54.1],[0.0,2.3,8.1,30.9,58.7],[0.3,3.4,15.6,27.9,52.7]],"T|Y25-64":[[1.9,6.1,17.0,35.3,39.7],[3.8,6.3,12.7,26.6,50.7],[1.5,6.1,17.9,37.1,37.5]],"T|Y_GE65":[[3.5,5.7,8.5,25.4,56.9],[3.8,3.9,4.6,17.7,70.0],[3.4,6.1,9.5,27.2,53.7]],"M|Y_GE16":[[3.6,9.4,20.5,33.1,33.5],[5.7,10.1,16.0,27.0,41.3],[3.1,9.3,21.4,34.3,31.9]],"M|Y16-24":[[0.3,3.9,16.4,30.3,49.1],[0.0,4.0,8.6,33.2,54.2],[0.3,3.9,18.6,29.5,47.7]],"M|Y25-64":[[3.2,9.8,23.5,34.6,28.9],[6.7,11.5,19.2,26.5,36.2],[2.5,9.5,24.4,36.2,27.5]],"M|Y_GE65":[[7.0,11.7,13.0,29.8,38.5],[8.0,10.6,10.4,22.4,48.7],[6.8,11.9,13.4,30.9,36.9]],"F|Y_GE16":[[0.7,2.2,9.2,31.1,56.7],[1.3,1.3,5.4,23.4,68.6],[0.6,2.4,10.2,33.1,53.7]],"F|Y16-24":[[0.2,2.3,11.3,26.8,59.4],[0.0,0.6,7.6,28.6,63.1],[0.3,2.8,12.4,26.2,58.3]],"F|Y25-64":[[0.6,2.4,10.5,36.0,50.6],[1.0,1.3,6.7,26.7,64.3],[0.5,2.6,11.4,38.0,47.6]],"F|Y_GE65":[[1.3,1.8,5.7,22.5,68.7],[2.3,1.6,2.5,16.1,77.5],[0.9,1.9,6.7,24.6,65.9]]},"flags":{},"prev":{"T|Y_GE16":[2.6,7.4,16.8,28.8,44.4],"T|Y16-24":[0.4,3.5,15.9,28.5,51.7],"T|Y25-64":[2.4,8.4,19.7,30.7,38.8],"T|Y_GE65":[4.3,6.4,9.3,23.7,56.3],"M|Y_GE16":[4.9,12.2,24.1,27.4,31.4],"M|Y16-24":[0.8,5.9,20.1,29.1,44.2],"M|Y25-64":[4.4,13.1,26.8,28.1,27.6],"M|Y_GE65":[9.1,13.0,16.9,24.1,36.9],"F|Y_GE16":[0.6,3.0,10.3,30.1,56.0],"F|Y16-24":[0.0,1.0,11.6,28.0,59.4],"F|Y25-64":[0.4,3.7,12.6,33.4,49.9],"F|Y_GE65":[1.2,2.2,4.4,23.4,68.8]}}},"IE":{"name":"Ireland","eu":true,"tob":{"v":{"T|Y_GE16":[[11.7,1.8,0.8,1.1,84.6],[17.5,1.6,2.0,0.7,78.1],[10.5,1.8,0.6,1.2,86.0]],"T|Y16-24":[[8.8,2.6,0.7,0.7,87.2],[5.3,2.9,1.3,0.0,90.4],[9.6,2.6,0.6,0.8,86.4]],"T|Y25-64":[[13.4,1.8,1.1,1.4,82.3],[21.7,1.8,2.8,0.8,72.8],[11.7,1.9,0.7,1.5,84.2]],"T|Y_GE65":[[8.0,0.9,0.1,0.5,90.6],[13.5,0.3,0.1,1.0,85.0],[6.7,1.0,0.0,0.3,91.9]],"M|Y_GE16":[[13.6,2.0,1.0,1.2,82.3],[19.6,1.4,2.4,1.1,75.5],[12.3,2.1,0.7,1.2,83.7]],"M|Y16-24":[[12.7,3.2,0.6,0.4,83.1],[4.0,2.7,0.5,0.0,92.8],[14.8,3.3,0.6,0.5,80.7]],"M|Y25-64":[[15.1,2.0,1.3,1.6,80.1],[25.5,1.4,3.5,1.6,68.1],[13.1,2.1,0.9,1.6,82.3]],"M|Y_GE65":[[8.8,1.0,0.1,0.3,89.8],[14.7,0.4,0.3,0.4,84.1],[7.6,1.1,0.1,0.3,90.9]],"F|Y_GE16":[[10.0,1.6,0.7,1.0,86.7],[15.6,1.8,1.8,0.5,80.3],[8.7,1.5,0.5,1.1,88.2]],"F|Y16-24":[[4.5,2.0,0.9,0.9,91.7],[6.9,3.1,2.3,0.0,87.7],[3.9,1.8,0.6,1.2,92.6]],"F|Y25-64":[[11.8,1.7,0.9,1.1,84.4],[18.5,2.1,2.3,0.2,76.9],[10.4,1.7,0.6,1.3,86.0]],"F|Y_GE65":[[7.4,0.8,0.0,0.6,91.3],[12.7,0.3,0.0,1.4,85.6],[5.9,0.9,0.0,0.3,92.9]]},"flags":{},"prev":{"T|Y_GE16":[9.3,1.6,0.8,0.8,87.5],"T|Y16-24":[5.6,2.1,0.3,1.1,90.9],"T|Y25-64":[10.1,1.6,1.0,0.9,86.4],"T|Y_GE65":[9.2,1.0,0.2,0.4,89.2],"M|Y_GE16":[10.0,1.7,0.9,0.6,86.8],"M|Y16-24":[6.3,2.0,0.5,0.1,91.1],"M|Y25-64":[11.0,1.8,1.2,0.8,85.2],"M|Y_GE65":[9.0,1.1,0.2,0.5,89.1],"F|Y_GE16":[8.7,1.5,0.6,1.0,88.2],"F|Y16-24":[4.8,2.3,0.2,2.1,90.6],"F|Y25-64":[9.3,1.4,0.8,1.0,87.5],"F|Y_GE65":[9.3,0.9,0.2,0.3,89.2]}},"alc":{"v":{"T|Y_GE16":[[1.4,22.8,30.8,17.9,27.0],[1.3,13.9,22.9,17.8,44.1],[1.4,24.7,32.5,17.9,23.4]],"T|Y16-24":[[0.4,13.7,31.6,16.0,38.2],[0.0,5.2,26.3,8.3,60.2],[0.5,15.7,32.9,17.8,33.0]],"T|Y25-64":[[0.9,24.1,33.9,18.5,22.6],[1.1,14.8,25.2,17.5,41.4],[0.9,26.0,35.6,18.7,18.8]],"T|Y_GE65":[[3.9,24.8,19.8,17.1,34.4],[2.9,17.1,13.8,25.3,40.9],[4.2,26.6,21.3,15.1,32.8]],"M|Y_GE16":[[1.7,26.4,31.1,14.6,26.1],[0.9,17.2,24.4,13.3,44.2],[1.9,28.3,32.5,14.8,22.5]],"M|Y16-24":[[0.7,15.9,27.1,14.5,41.8],[0.0,2.3,14.9,10.7,72.1],[0.9,19.2,30.1,15.5,34.3]],"M|Y25-64":[[0.9,27.7,34.7,15.1,21.7],[0.1,18.4,29.0,12.2,40.4],[1.0,29.4,35.7,15.6,18.2]],"M|Y_GE65":[[5.6,30.0,21.7,12.8,29.9],[4.4,26.3,17.7,19.5,32.2],[5.8,30.8,22.5,11.4,29.5]],"F|Y_GE16":[[1.1,19.4,30.6,21.1,27.9],[1.7,11.1,21.7,21.6,43.9],[1.0,21.3,32.6,21.0,24.2]],"F|Y16-24":[[0.2,11.3,36.5,17.6,34.4],[0.0,8.4,39.3,5.5,46.7],[0.2,12.0,35.8,20.4,31.6]],"F|Y25-64":[[0.9,20.7,33.1,21.8,23.5],[2.0,11.7,22.1,22.0,42.2],[0.7,22.7,35.5,21.7,19.5]],"F|Y_GE65":[[2.4,20.0,18.1,21.0,38.4],[1.8,10.6,11.1,29.4,47.0],[2.6,22.7,20.1,18.6,36.0]]},"flags":{},"prev":{"T|Y_GE16":[1.6,26.9,31.3,15.4,24.7],"T|Y16-24":[0.1,20.6,35.3,11.7,32.2],"T|Y25-64":[1.2,29.5,34.3,15.3,19.7],"T|Y_GE65":[4.3,22.3,17.7,18.5,37.3],"M|Y_GE16":[2.1,31.7,30.9,12.9,22.4],"M|Y16-24":[0.1,23.4,33.4,8.8,34.4],"M|Y25-64":[1.6,34.4,33.4,12.9,17.6],"M|Y_GE65":[5.2,28.3,19.9,16.0,30.7],"F|Y_GE16":[1.1,22.3,31.7,17.8,27.0],"F|Y16-24":[0.1,17.9,37.2,14.7,30.1],"F|Y25-64":[0.7,24.7,35.2,17.6,21.7],"F|Y_GE65":[3.5,17.0,15.7,20.7,43.2]}}},"IT":{"name":"Italy","eu":true,"tob":{"v":{"T|Y_GE16":[[15.5,4.2,1.3,1.0,77.9],[15.8,4.4,1.8,1.1,77.0],[15.5,4.1,1.2,1.0,78.2]],"T|Y16-24":[[10.3,5.3,1.5,1.2,81.7],[8.0,4.0,2.3,1.1,84.5],[11.2,5.7,1.2,1.2,80.7]],"T|Y25-64":[[19.5,4.9,1.6,1.2,72.7],[19.9,5.1,2.2,1.0,71.8],[19.4,4.9,1.5,1.3,73.0]],"T|Y_GE65":[[9.0,2.2,0.7,0.6,87.5],[9.3,2.8,0.7,1.0,86.1],[8.9,2.0,0.7,0.5,87.9]],"M|Y_GE16":[[20.3,5.2,1.6,1.3,71.6],[21.9,5.3,2.3,1.4,69.2],[19.9,5.1,1.5,1.3,72.2]],"M|Y16-24":[[12.7,6.3,1.5,1.4,78.1],[9.8,4.1,3.3,1.0,81.8],[13.7,7.2,0.8,1.6,76.7]],"M|Y25-64":[[25.1,6.0,1.9,1.5,65.4],[26.7,5.9,2.4,1.5,63.4],[24.7,6.0,1.8,1.5,65.9]],"M|Y_GE65":[[11.7,2.6,1.0,0.8,83.9],[14.9,4.0,1.1,1.3,78.8],[11.1,2.3,1.0,0.7,84.8]],"F|Y_GE16":[[11.1,3.2,1.1,0.8,83.9],[10.8,3.6,1.5,0.8,83.2],[11.2,3.1,1.0,0.8,84.0]],"F|Y16-24":[[7.8,4.1,1.4,0.9,85.7],[5.9,3.9,1.3,1.3,87.6],[8.5,4.1,1.5,0.8,85.1]],"F|Y25-64":[[13.8,3.8,1.4,0.9,80.1],[13.9,4.3,2.0,0.6,79.1],[13.8,3.7,1.2,1.0,80.4]],"F|Y_GE65":[[6.8,1.8,0.4,0.5,90.4],[6.0,2.1,0.5,0.9,90.5],[7.1,1.7,0.4,0.4,90.4]]},"flags":{},"prev":{"T|Y_GE16":[15.8,4.9,1.5,0.7,77.1],"T|Y16-24":[10.6,3.4,1.5,0.6,83.9],"T|Y25-64":[19.9,5.5,1.6,0.7,72.3],"T|Y_GE65":[8.6,3.9,1.5,0.7,85.3],"M|Y_GE16":[20.9,5.4,1.8,0.9,71.0],"M|Y16-24":[13.6,3.3,2.5,0.8,79.9],"M|Y25-64":[25.7,6.1,1.7,0.8,65.6],"M|Y_GE65":[11.9,4.5,1.8,0.9,80.9],"F|Y_GE16":[11.0,4.4,1.2,0.6,82.8],"F|Y16-24":[7.4,3.6,0.4,0.4,88.2],"F|Y25-64":[14.1,5.0,1.4,0.6,78.9],"F|Y_GE65":[6.1,3.4,1.2,0.5,88.8]}},"alc":{"v":{"T|Y_GE16":[[7.9,24.4,14.7,8.0,45.1],[6.1,17.9,12.2,7.7,56.1],[8.4,26.2,15.3,8.1,42.1]],"T|Y16-24":[[1.5,23.4,17.7,6.9,50.5],[2.2,17.1,13.8,5.1,61.9],[1.3,25.7,19.0,7.5,46.5]],"T|Y25-64":[[7.3,28.5,16.5,8.7,39.1],[6.2,20.8,13.7,8.4,50.9],[7.6,30.7,17.3,8.7,35.6]],"T|Y_GE65":[[11.2,16.0,9.8,6.9,56.1],[7.6,11.1,7.8,7.1,66.4],[12.0,17.2,10.3,6.9,53.6]],"M|Y_GE16":[[12.0,30.4,15.9,7.2,34.5],[10.4,23.7,13.0,7.4,45.5],[12.4,32.1,16.6,7.2,31.7]],"M|Y16-24":[[2.3,29.3,18.2,6.2,44.0],[3.6,19.7,15.4,3.5,57.8],[1.9,32.7,19.2,7.2,39.0]],"M|Y25-64":[[11.0,34.5,16.8,7.9,29.8],[10.5,26.4,13.5,8.3,41.2],[11.1,36.7,17.7,7.7,26.8]],"M|Y_GE65":[[18.4,21.1,12.6,6.2,41.8],[14.7,17.9,9.8,7.2,50.5],[19.1,21.7,13.1,6.0,40.1]],"F|Y_GE16":[[4.0,18.6,13.5,8.7,55.2],[2.6,13.3,11.5,7.9,64.7],[4.4,20.3,14.1,8.9,52.3]],"F|Y16-24":[[0.6,17.1,17.1,7.6,57.5],[0.5,14.1,12.0,7.0,66.4],[0.7,18.1,18.8,7.9,54.5]],"F|Y25-64":[[3.7,22.4,16.1,9.4,48.4],[2.5,16.0,13.8,8.5,59.2],[4.0,24.4,16.9,9.7,44.9]],"F|Y_GE65":[[5.5,12.0,7.6,7.6,67.4],[3.5,7.1,6.6,7.0,75.8],[6.0,13.4,7.8,7.7,65.1]]},"flags":{},"prev":{"T|Y_GE16":[12.0,25.8,13.9,6.0,42.3],"T|Y16-24":[3.7,25.3,16.9,5.3,48.8],"T|Y25-64":[12.2,29.7,15.1,5.9,37.1],"T|Y_GE65":[14.5,17.4,10.1,6.6,51.4],"M|Y_GE16":[17.8,32.5,14.1,5.1,30.6],"M|Y16-24":[3.9,29.6,18.0,4.8,43.7],"M|Y25-64":[17.4,36.3,14.7,4.7,26.9],"M|Y_GE65":[24.3,24.2,10.8,6.3,34.3],"F|Y_GE16":[6.6,19.5,13.7,6.9,53.3],"F|Y16-24":[3.4,20.7,15.6,5.8,54.4],"F|Y25-64":[6.9,23.1,15.6,7.1,47.2],"F|Y_GE65":[6.7,12.0,9.6,6.9,64.9]}}},"LT":{"name":"Lithuania","eu":true,"tob":{"v":{"T|Y_GE16":[[18.6,2.3,1.3,1.8,76.0],[24.3,2.2,1.3,1.4,70.8],[16.4,2.3,1.3,1.9,78.1]],"T|Y16-24":[[14.5,0.3,0.3,2.2,82.7],[22.8,0.0,0.0,2.1,75.1],[11.6,0.4,0.5,2.3,85.3]],"T|Y25-64":[[23.9,2.9,1.7,2.2,69.3],[35.6,2.9,2.2,1.9,57.4],[20.2,2.9,1.6,2.3,73.0]],"T|Y_GE65":[[7.4,1.4,0.6,0.5,90.0],[8.8,1.7,0.3,0.5,88.5],[6.4,1.2,0.8,0.5,91.1]],"M|Y_GE16":[[31.1,3.2,1.9,2.2,61.7],[45.5,3.4,2.2,1.7,47.3],[25.8,3.1,1.8,2.4,66.9]],"M|Y16-24":[[21.6,0.3,0.7,1.0,76.4],[38.3,0,0,0,61.7],[16.5,0.3,0.9,1.3,80.9]],"M|Y25-64":[[36.7,3.8,2.3,2.8,54.3],[53.1,3.7,2.9,2.3,38.0],[31.0,3.9,2.1,3.0,60.0]],"M|Y_GE65":[[17.1,2.4,1.3,0.6,78.6],[28.0,3.5,1.1,0.6,66.7],[11.9,1.8,1.4,0.6,84.3]],"F|Y_GE16":[[8.3,1.5,0.8,1.4,88.0],[8.4,1.3,0.7,1.2,88.5],[8.2,1.6,0.8,1.5,87.8]],"F|Y16-24":[[6.8,0.3,0.0,3.5,89.4],[9.1,0.0,0.0,4.0,86.9],[5.9,0.4,0.0,3.3,90.4]],"F|Y25-64":[[11.7,2.0,1.2,1.7,83.5],[15.8,1.8,1.5,1.5,79.4],[10.6,2.0,1.1,1.7,84.7]],"F|Y_GE65":[[2.1,0.9,0.3,0.4,96.3],[1.6,1.1,0.0,0.5,96.8],[2.6,0.8,0.4,0.3,95.8]]},"flags":{"T|Y_GE16|0|0":"p","T|Y_GE16|0|1":"p","T|Y_GE16|0|2":"p","T|Y_GE16|0|3":"p","T|Y_GE16|0|4":"p","T|Y_GE16|1|0":"p","T|Y_GE16|1|1":"p","T|Y_GE16|1|2":"p","T|Y_GE16|1|3":"p","T|Y_GE16|1|4":"p","T|Y_GE16|2|0":"p","T|Y_GE16|2|1":"p","T|Y_GE16|2|2":"p","T|Y_GE16|2|3":"p","T|Y_GE16|2|4":"p","T|Y16-24|0|0":"p","T|Y16-24|0|1":"p","T|Y16-24|0|2":"p","T|Y16-24|0|3":"p","T|Y16-24|0|4":"p","T|Y16-24|1|0":"p","T|Y16-24|1|1":"p","T|Y16-24|1|2":"p","T|Y16-24|1|3":"p","T|Y16-24|1|4":"p","T|Y16-24|2|0":"p","T|Y16-24|2|1":"p","T|Y16-24|2|2":"p","T|Y16-24|2|3":"p","T|Y16-24|2|4":"p","T|Y25-64|0|0":"p","T|Y25-64|0|1":"p","T|Y25-64|0|2":"p","T|Y25-64|0|3":"p","T|Y25-64|0|4":"p","T|Y25-64|1|0":"p","T|Y25-64|1|1":"p","T|Y25-64|1|2":"p","T|Y25-64|1|3":"p","T|Y25-64|1|4":"p","T|Y25-64|2|0":"p","T|Y25-64|2|1":"p","T|Y25-64|2|2":"p","T|Y25-64|2|3":"p","T|Y25-64|2|4":"p","T|Y_GE65|0|0":"p","T|Y_GE65|0|1":"p","T|Y_GE65|0|2":"p","T|Y_GE65|0|3":"p","T|Y_GE65|0|4":"p","T|Y_GE65|1|0":"p","T|Y_GE65|1|1":"p","T|Y_GE65|1|2":"p","T|Y_GE65|1|3":"p","T|Y_GE65|1|4":"p","T|Y_GE65|2|0":"p","T|Y_GE65|2|1":"p","T|Y_GE65|2|2":"p","T|Y_GE65|2|3":"p","T|Y_GE65|2|4":"p","M|Y_GE16|0|0":"p","M|Y_GE16|0|1":"p","M|Y_GE16|0|2":"p","M|Y_GE16|0|3":"p","M|Y_GE16|0|4":"p","M|Y_GE16|1|0":"p","M|Y_GE16|1|1":"p","M|Y_GE16|1|2":"p","M|Y_GE16|1|3":"p","M|Y_GE16|1|4":"p","M|Y_GE16|2|0":"p","M|Y_GE16|2|1":"p","M|Y_GE16|2|2":"p","M|Y_GE16|2|3":"p","M|Y_GE16|2|4":"p","M|Y16-24|0|0":"p","M|Y16-24|0|1":"p","M|Y16-24|0|2":"p","M|Y16-24|0|3":"p","M|Y16-24|0|4":"p","M|Y16-24|1|0":"pu","M|Y16-24|1|1":"u","M|Y16-24|1|2":"u","M|Y16-24|1|3":"u","M|Y16-24|1|4":"pu","M|Y16-24|2|0":"p","M|Y16-24|2|1":"p","M|Y16-24|2|2":"p","M|Y16-24|2|3":"p","M|Y16-24|2|4":"p","M|Y25-64|0|0":"p","M|Y25-64|0|1":"p","M|Y25-64|0|2":"p","M|Y25-64|0|3":"p","M|Y25-64|0|4":"p","M|Y25-64|1|0":"p","M|Y25-64|1|1":"p","M|Y25-64|1|2":"p","M|Y25-64|1|3":"p","M|Y25-64|1|4":"p","M|Y25-64|2|0":"p","M|Y25-64|2|1":"p","M|Y25-64|2|2":"p","M|Y25-64|2|3":"p","M|Y25-64|2|4":"p","M|Y_GE65|0|0":"p","M|Y_GE65|0|1":"p","M|Y_GE65|0|2":"p","M|Y_GE65|0|3":"p","M|Y_GE65|0|4":"p","M|Y_GE65|1|0":"p","M|Y_GE65|1|1":"p","M|Y_GE65|1|2":"p","M|Y_GE65|1|3":"p","M|Y_GE65|1|4":"p","M|Y_GE65|2|0":"p","M|Y_GE65|2|1":"p","M|Y_GE65|2|2":"p","M|Y_GE65|2|3":"p","M|Y_GE65|2|4":"p","F|Y_GE16|0|0":"p","F|Y_GE16|0|1":"p","F|Y_GE16|0|2":"p","F|Y_GE16|0|3":"p","F|Y_GE16|0|4":"p","F|Y_GE16|1|0":"p","F|Y_GE16|1|1":"p","F|Y_GE16|1|2":"p","F|Y_GE16|1|3":"p","F|Y_GE16|1|4":"p","F|Y_GE16|2|0":"p","F|Y_GE16|2|1":"p","F|Y_GE16|2|2":"p","F|Y_GE16|2|3":"p","F|Y_GE16|2|4":"p","F|Y16-24|0|0":"p","F|Y16-24|0|1":"p","F|Y16-24|0|2":"p","F|Y16-24|0|3":"p","F|Y16-24|0|4":"p","F|Y16-24|1|0":"p","F|Y16-24|1|1":"p","F|Y16-24|1|2":"p","F|Y16-24|1|3":"p","F|Y16-24|1|4":"p","F|Y16-24|2|0":"p","F|Y16-24|2|1":"p","F|Y16-24|2|2":"p","F|Y16-24|2|3":"p","F|Y16-24|2|4":"p","F|Y25-64|0|0":"p","F|Y25-64|0|1":"p","F|Y25-64|0|2":"p","F|Y25-64|0|3":"p","F|Y25-64|0|4":"p","F|Y25-64|1|0":"p","F|Y25-64|1|1":"p","F|Y25-64|1|2":"p","F|Y25-64|1|3":"p","F|Y25-64|1|4":"p","F|Y25-64|2|0":"p","F|Y25-64|2|1":"p","F|Y25-64|2|2":"p","F|Y25-64|2|3":"p","F|Y25-64|2|4":"p","F|Y_GE65|0|0":"p","F|Y_GE65|0|1":"p","F|Y_GE65|0|2":"p","F|Y_GE65|0|3":"p","F|Y_GE65|0|4":"p","F|Y_GE65|1|0":"p","F|Y_GE65|1|1":"p","F|Y_GE65|1|3":"p","F|Y_GE65|1|4":"p","F|Y_GE65|2|0":"p","F|Y_GE65|2|1":"p","F|Y_GE65|2|2":"p","F|Y_GE65|2|3":"p","F|Y_GE65|2|4":"p"},"prev":{"T|Y_GE16":[15.9,2.3,1.1,1.1,79.7],"T|Y16-24":[11.1,2.7,1.2,1.1,83.9],"T|Y25-64":[20.1,2.4,1.2,1.4,74.9],"T|Y_GE65":[6.9,1.6,0.6,0.3,90.6],"M|Y_GE16":[26.1,3.5,1.7,1.3,67.4],"M|Y16-24":[17.4,4.7,1.5,0.8,75.5],"M|Y25-64":[30.8,3.3,1.8,1.6,62.5],"M|Y_GE65":[14.8,3.4,1.3,0.4,80.2],"F|Y_GE16":[7.4,1.2,0.6,0.9,89.9],"F|Y16-24":[4.2,0.5,0.8,1.4,93.1],"F|Y25-64":[10.2,1.6,0.7,1.2,86.3],"F|Y_GE65":[2.5,0.6,0.2,0.2,96.4]}},"alc":{"v":{"T|Y_GE16":[[0.4,4.8,23.1,34.3,37.3],[0.4,4.7,18.5,30.1,46.4],[0.5,4.9,24.9,36.0,33.7]],"T|Y16-24":[[0.0,1.9,12.3,26.0,59.8],[0.0,5.9,15.8,33.0,45.3],[0.0,0.5,11.1,23.6,64.8]],"T|Y25-64":[[0.6,6.6,29.7,36.6,26.5],[0.5,6.8,24.9,32.5,35.3],[0.6,6.5,31.2,37.8,23.8]],"T|Y_GE65":[[0.3,1.6,10.9,31.9,55.3],[0.2,1.6,10.1,26.1,61.9],[0.3,1.7,11.4,35.9,50.7]],"M|Y_GE16":[[0.6,8.2,31.1,32.6,27.4],[0.7,10.0,29.7,28.9,30.7],[0.6,7.6,31.6,33.9,26.2]],"M|Y16-24":[[0.0,3.6,14.6,25.7,56.1],[0.0,12.4,23.8,32.2,31.6],[0.0,0.9,11.8,23.8,63.6]],"M|Y25-64":[[0.8,10.3,36.4,32.5,20.1],[0.8,11.6,31.3,28.1,28.2],[0.7,9.8,38.1,34.0,17.3]],"M|Y_GE65":[[0.6,3.8,21.6,36.6,37.4],[0.4,4.7,27.5,30.1,37.3],[0.7,3.3,18.9,39.6,37.5]],"F|Y_GE16":[[0.3,2.0,16.3,35.8,45.6],[0.1,0.8,10.1,30.9,58.0],[0.3,2.5,19.0,37.9,40.2]],"F|Y16-24":[[0.0,0.0,9.8,26.3,63.8],[0.0,0.0,8.7,33.8,57.5],[0.0,0.0,10.3,23.4,66.3]],"F|Y25-64":[[0.4,3.1,23.2,40.5,32.8],[0.1,1.4,17.5,37.6,43.4],[0.5,3.5,24.8,41.4,29.9]],"F|Y_GE65":[[0.1,0.5,5.1,29.3,65.0],[0.2,0.5,3.7,24.7,71.0],[0.0,0.5,6.3,33.3,59.8]]},"flags":{"T|Y_GE16|0|0":"p","T|Y_GE16|0|1":"p","T|Y_GE16|0|2":"p","T|Y_GE16|0|3":"p","T|Y_GE16|0|4":"p","T|Y_GE16|1|0":"p","T|Y_GE16|1|1":"p","T|Y_GE16|1|2":"p","T|Y_GE16|1|3":"p","T|Y_GE16|1|4":"p","T|Y_GE16|2|0":"p","T|Y_GE16|2|1":"p","T|Y_GE16|2|2":"p","T|Y_GE16|2|3":"p","T|Y_GE16|2|4":"p","T|Y16-24|0|0":"p","T|Y16-24|0|1":"p","T|Y16-24|0|2":"p","T|Y16-24|0|3":"p","T|Y16-24|0|4":"p","T|Y16-24|1|0":"p","T|Y16-24|1|1":"p","T|Y16-24|1|2":"p","T|Y16-24|1|3":"p","T|Y16-24|1|4":"p","T|Y16-24|2|0":"p","T|Y16-24|2|1":"p","T|Y16-24|2|2":"p","T|Y16-24|2|3":"p","T|Y16-24|2|4":"p","T|Y25-64|0|0":"p","T|Y25-64|0|1":"p","T|Y25-64|0|2":"p","T|Y25-64|0|3":"p","T|Y25-64|0|4":"p","T|Y25-64|1|0":"p","T|Y25-64|1|1":"p","T|Y25-64|1|2":"p","T|Y25-64|1|3":"p","T|Y25-64|1|4":"p","T|Y25-64|2|0":"p","T|Y25-64|2|1":"p","T|Y25-64|2|2":"p","T|Y25-64|2|3":"p","T|Y25-64|2|4":"p","T|Y_GE65|0|0":"p","T|Y_GE65|0|1":"p","T|Y_GE65|0|2":"p","T|Y_GE65|0|3":"p","T|Y_GE65|0|4":"p","T|Y_GE65|1|0":"p","T|Y_GE65|1|1":"p","T|Y_GE65|1|2":"p","T|Y_GE65|1|3":"p","T|Y_GE65|1|4":"p","T|Y_GE65|2|0":"p","T|Y_GE65|2|1":"p","T|Y_GE65|2|2":"p","T|Y_GE65|2|3":"p","T|Y_GE65|2|4":"p","M|Y_GE16|0|0":"p","M|Y_GE16|0|1":"p","M|Y_GE16|0|2":"p","M|Y_GE16|0|3":"p","M|Y_GE16|0|4":"p","M|Y_GE16|1|0":"p","M|Y_GE16|1|1":"p","M|Y_GE16|1|2":"p","M|Y_GE16|1|3":"p","M|Y_GE16|1|4":"p","M|Y_GE16|2|0":"p","M|Y_GE16|2|1":"p","M|Y_GE16|2|2":"p","M|Y_GE16|2|3":"p","M|Y_GE16|2|4":"p","M|Y16-24|0|0":"p","M|Y16-24|0|1":"p","M|Y16-24|0|2":"p","M|Y16-24|0|3":"p","M|Y16-24|0|4":"p","M|Y16-24|1|0":"pu","M|Y16-24|1|1":"pu","M|Y16-24|1|2":"pu","M|Y16-24|1|3":"pu","M|Y16-24|1|4":"pu","M|Y16-24|2|0":"p","M|Y16-24|2|1":"p","M|Y16-24|2|2":"p","M|Y16-24|2|3":"p","M|Y16-24|2|4":"p","M|Y25-64|0|0":"p","M|Y25-64|0|1":"p","M|Y25-64|0|2":"p","M|Y25-64|0|3":"p","M|Y25-64|0|4":"p","M|Y25-64|1|0":"p","M|Y25-64|1|1":"p","M|Y25-64|1|2":"p","M|Y25-64|1|3":"p","M|Y25-64|1|4":"p","M|Y25-64|2|0":"p","M|Y25-64|2|1":"p","M|Y25-64|2|2":"p","M|Y25-64|2|3":"p","M|Y25-64|2|4":"p","M|Y_GE65|0|0":"p","M|Y_GE65|0|1":"p","M|Y_GE65|0|2":"p","M|Y_GE65|0|3":"p","M|Y_GE65|0|4":"p","M|Y_GE65|1|0":"p","M|Y_GE65|1|1":"p","M|Y_GE65|1|2":"p","M|Y_GE65|1|3":"p","M|Y_GE65|1|4":"p","M|Y_GE65|2|0":"p","M|Y_GE65|2|1":"p","M|Y_GE65|2|2":"p","M|Y_GE65|2|3":"p","M|Y_GE65|2|4":"p","F|Y_GE16|0|0":"p","F|Y_GE16|0|1":"p","F|Y_GE16|0|2":"p","F|Y_GE16|0|3":"p","F|Y_GE16|0|4":"p","F|Y_GE16|1|0":"p","F|Y_GE16|1|1":"p","F|Y_GE16|1|2":"p","F|Y_GE16|1|3":"p","F|Y_GE16|1|4":"p","F|Y_GE16|2|0":"p","F|Y_GE16|2|1":"p","F|Y_GE16|2|2":"p","F|Y_GE16|2|3":"p","F|Y_GE16|2|4":"p","F|Y16-24|0|0":"p","F|Y16-24|0|1":"p","F|Y16-24|0|2":"p","F|Y16-24|0|3":"p","F|Y16-24|0|4":"p","F|Y16-24|1|0":"p","F|Y16-24|1|1":"p","F|Y16-24|1|2":"p","F|Y16-24|1|3":"p","F|Y16-24|1|4":"p","F|Y16-24|2|0":"p","F|Y16-24|2|1":"p","F|Y16-24|2|2":"p","F|Y16-24|2|3":"p","F|Y16-24|2|4":"p","F|Y25-64|0|0":"p","F|Y25-64|0|1":"p","F|Y25-64|0|2":"p","F|Y25-64|0|3":"p","F|Y25-64|0|4":"p","F|Y25-64|1|0":"p","F|Y25-64|1|1":"p","F|Y25-64|1|2":"p","F|Y25-64|1|3":"p","F|Y25-64|1|4":"p","F|Y25-64|2|0":"p","F|Y25-64|2|1":"p","F|Y25-64|2|2":"p","F|Y25-64|2|3":"p","F|Y25-64|2|4":"p","F|Y_GE65|0|0":"p","F|Y_GE65|0|1":"p","F|Y_GE65|0|2":"p","F|Y_GE65|0|3":"p","F|Y_GE65|0|4":"p","F|Y_GE65|1|0":"p","F|Y_GE65|1|1":"p","F|Y_GE65|1|2":"p","F|Y_GE65|1|3":"p","F|Y_GE65|1|4":"p","F|Y_GE65|2|1":"p","F|Y_GE65|2|2":"p","F|Y_GE65|2|3":"p","F|Y_GE65|2|4":"p"},"prev":{"T|Y_GE16":[0.4,3.9,21.6,38.7,35.4],"T|Y16-24":[0.5,1.6,16.2,24.3,57.3],"T|Y25-64":[0.3,5.1,27.2,42.6,24.8],"T|Y_GE65":[0.6,1.4,8.8,34.5,54.8],"M|Y_GE16":[0.7,6.5,30.0,35.2,27.6],"M|Y16-24":[0.0,2.1,21.2,21.3,55.4],"M|Y25-64":[0.5,8.2,35.2,35.7,20.3],"M|Y_GE65":[1.5,2.9,17.0,41.5,37.1],"F|Y_GE16":[0.2,1.7,14.5,41.7,42.0],"F|Y16-24":[1.1,1.1,10.7,27.7,59.4],"F|Y25-64":[0.1,2.3,19.8,48.9,28.9],"F|Y_GE65":[0.0,0.5,4.2,30.5,64.7]}}},"LU":{"name":"Luxembourg","eu":true,"tob":{"v":{"T|Y_GE16":[[13.8,2.8,1.6,2.6,79.3],[18.8,4.7,3.3,1.7,71.4],[12.8,2.4,1.2,2.8,80.9]],"T|Y16-24":[[11.1,1.7,2.5,1.9,82.8],[9.0,0.2,6.1,0.6,84.1],[12.0,2.4,0.8,2.6,82.3]],"T|Y25-64":[[15.2,3.1,1.7,3.0,77.0],[22.3,6.4,2.8,2.3,66.2],[13.8,2.5,1.5,3.1,79.1]],"T|Y_GE65":[[9.8,2.0,0.6,1.4,86.3],[12.9,0.9,1.3,0.0,84.9],[9.4,2.1,0.5,1.5,86.5]],"M|Y_GE16":[[16.8,3.0,2.1,3.2,75.0],[21.4,5.4,4.3,2.2,66.7],[15.9,2.6,1.7,3.3,76.5]],"M|Y16-24":[[15.3,1.1,3.9,2.8,76.9],[13.4,0.1,11.2,0.8,74.5],[16.0,1.4,1.3,3.5,77.8]],"M|Y25-64":[[18.7,3.7,2.0,3.4,72.2],[24.7,7.5,2.8,2.9,62.1],[17.5,3.0,1.9,3.5,74.0]],"M|Y_GE65":[[10.1,1.5,1.0,2.4,85.0],[12.8,0.0,2.0,0.0,85.2],[9.9,1.6,0.9,2.6,85.0]],"F|Y_GE16":[[10.8,2.5,1.1,2.0,83.7],[16.6,4.1,2.4,1.3,75.5],[9.4,2.1,0.8,2.2,85.5]],"F|Y16-24":[[6.2,2.4,0.8,1.0,89.6],[5.4,0.4,1.9,0.4,92.0],[6.7,3.6,0.2,1.3,88.2]],"F|Y25-64":[[11.7,2.5,1.4,2.5,81.9],[20.2,5.5,2.8,1.8,69.8],[9.8,1.9,1.0,2.7,84.5]],"F|Y_GE65":[[9.4,2.4,0.1,0.4,87.6],[13.1,1.8,0.6,0.0,84.5],[9.0,2.5,0.1,0.5,87.9]]},"flags":{},"prev":{"T|Y_GE16":[15.9,2.9,1.3,3.1,76.7],"T|Y16-24":[15.1,2.8,1.3,3.8,76.9],"T|Y25-64":[17.4,3.2,1.5,3.6,74.3],"T|Y_GE65":[10.5,1.6,0.6,0.9,86.4],"M|Y_GE16":[18.4,2.8,1.3,4.0,73.5],"M|Y16-24":[21.0,4.2,2.3,5.0,67.5],"M|Y25-64":[20.1,3.0,1.3,4.7,71.0],"M|Y_GE65":[10.7,1.6,0.5,1.0,86.3],"F|Y_GE16":[13.4,2.9,1.4,2.2,80.2],"F|Y16-24":[9.2,1.4,0.2,2.7,86.4],"F|Y25-64":[14.7,3.4,1.7,2.5,77.7],"F|Y_GE65":[10.3,1.7,0.7,0.7,86.6]}},"alc":{"v":{"T|Y_GE16":[[4.7,20.1,26.3,20.0,29.0],[3.0,13.0,18.7,17.2,48.1],[5.0,21.5,27.8,20.5,25.2]],"T|Y16-24":[[0.4,5.8,26.3,13.6,54.0],[1.2,2.0,24.9,4.7,67.2],[0.0,7.5,26.9,17.7,47.9]],"T|Y25-64":[[3.3,20.9,27.8,22.0,26.0],[2.4,14.1,18.0,21.3,44.2],[3.5,22.2,29.8,22.2,22.3]],"T|Y_GE65":[[12.6,25.0,20.1,15.4,26.8],[11.5,27.4,11.6,11.1,38.3],[12.7,24.8,20.9,15.8,25.7]],"M|Y_GE16":[[6.8,25.3,27.1,18.9,21.9],[3.8,16.5,19.8,17.1,42.7],[7.3,26.9,28.4,19.3,18.1]],"M|Y16-24":[[0.7,8.6,26.6,12.3,51.8],[2.8,2.9,19.7,7.1,67.4],[0.0,10.6,29.0,14.1,46.3]],"M|Y25-64":[[4.7,26.5,29.2,21.2,18.3],[2.5,18.0,21.0,20.9,37.6],[5.1,28.1,30.7,21.3,14.8]],"M|Y_GE65":[[18.6,30.6,19.0,13.9,17.9],[15.7,31.0,11.8,8.7,33.0],[18.8,30.6,19.6,14.4,16.5]],"F|Y_GE16":[[2.6,14.7,25.4,21.0,36.3],[2.3,10.1,17.7,17.2,52.6],[2.6,15.8,27.1,21.9,32.6]],"F|Y16-24":[[0.0,2.5,25.9,15.2,56.4],[0.0,1.3,29.0,2.8,67.0],[0.0,3.2,24.1,22.6,50.1]],"F|Y25-64":[[1.9,15.2,26.4,22.9,33.7],[2.3,10.8,15.4,21.7,49.8],[1.8,16.1,28.8,23.2,30.1]],"F|Y_GE65":[[6.7,19.5,21.2,16.8,35.7],[7.8,24.1,11.5,13.4,43.3],[6.6,19.0,22.2,17.2,35.0]]},"flags":{},"prev":{"T|Y_GE16":[7.8,21.5,27.3,20.4,23.0],"T|Y16-24":[4.0,4.5,26.4,25.2,39.9],"T|Y25-64":[6.8,21.7,29.5,20.9,21.1],"T|Y_GE65":[14.0,30.7,19.0,15.6,20.6],"M|Y_GE16":[10.7,27.6,27.3,17.2,17.2],"M|Y16-24":[6.8,6.6,27.6,20.8,38.2],"M|Y25-64":[9.0,28.5,29.7,18.3,14.5],"M|Y_GE65":[19.6,35.8,17.8,10.8,16.0],"F|Y_GE16":[4.7,15.2,27.3,23.8,29.0],"F|Y16-24":[1.3,2.4,25.2,29.6,41.6],"F|Y25-64":[4.5,14.8,29.2,23.6,27.9],"F|Y_GE65":[7.7,25.1,20.4,21.0,25.8]}}},"LV":{"name":"Latvia","eu":true,"tob":{"v":{"T|Y_GE16":[[19.0,2.4,1.0,0.6,76.9],[18.0,2.2,0.7,0.4,78.6],[19.4,2.5,1.1,0.7,76.3]],"T|Y16-24":[[10.1,2.3,1.6,0.3,85.6],[11.6,1.8,0.8,0.0,85.8],[9.7,2.5,1.9,0.4,85.5]],"T|Y25-64":[[24.5,3.1,1.1,0.8,70.5],[27.1,3.4,1.2,0.8,67.6],[23.9,3.0,1.1,0.9,71.2]],"T|Y_GE65":[[10.1,1.1,0.5,0.3,88.0],[10.0,1.1,0.3,0.2,88.4],[10.1,1.2,0.7,0.4,87.6]],"M|Y_GE16":[[30.9,3.7,1.6,0.7,63.1],[33.8,4.0,1.3,0.6,60.3],[30.0,3.6,1.7,0.8,63.9]],"M|Y16-24":[[14.1,2.4,1.8,0.0,81.7],[17.8,3.2,1.4,0.0,77.5],[13.1,2.2,1.9,0.0,82.8]],"M|Y25-64":[[36.7,4.4,1.7,0.9,56.2],[41.4,5.3,1.6,0.7,51.0],[35.6,4.3,1.8,0.9,57.4]],"M|Y_GE65":[[22.0,2.1,1.0,0.7,74.2],[26.4,2.3,0.8,0.5,70.0],[19.6,2.1,1.1,0.8,76.4]],"F|Y_GE16":[[10.0,1.5,0.5,0.5,87.5],[8.9,1.1,0.4,0.4,89.2],[10.5,1.6,0.5,0.6,86.8]],"F|Y16-24":[[5.2,2.2,1.4,0.7,90.5],[4.1,0.0,0.0,0.0,95.9],[5.5,2.7,1.8,0.9,89.0]],"F|Y25-64":[[13.8,1.8,0.5,0.8,83.0],[15.7,1.9,0.9,0.8,80.7],[13.3,1.8,0.4,0.8,83.7]],"F|Y_GE65":[[4.5,0.7,0.3,0.1,94.5],[4.3,0.7,0.1,0.1,94.9],[4.7,0.7,0.4,0.1,94.1]]},"flags":{},"prev":{"T|Y_GE16":[18.9,2.2,1.0,0.8,77.1],"T|Y16-24":[9.8,2.7,2.0,1.3,84.2],"T|Y25-64":[24.2,2.5,1.1,1.0,71.2],"T|Y_GE65":[9.3,1.1,0.4,0.3,88.9],"M|Y_GE16":[30.6,2.8,1.4,1.1,64.1],"M|Y16-24":[13.8,4.1,2.1,1.3,78.6],"M|Y25-64":[36.4,2.9,1.6,1.3,57.8],"M|Y_GE65":[20.1,1.5,0.4,0.6,77.5],"F|Y_GE16":[9.8,1.7,0.6,0.6,87.3],"F|Y16-24":[5.1,1.0,1.8,1.3,90.8],"F|Y25-64":[13.4,2.1,0.6,0.7,83.2],"F|Y_GE65":[4.0,0.9,0.4,0.1,94.5]}},"alc":{"v":{"T|Y_GE16":[[0.7,6.8,26.1,31.7,34.6],[0.8,4.1,14.8,28.1,52.1],[0.7,7.8,30.3,33.1,28.2]],"T|Y16-24":[[0.1,2.1,11.5,23.8,62.5],[0.7,3.2,2.5,14.6,79.0],[0.0,1.8,13.9,26.2,58.1]],"T|Y25-64":[[0.9,9.4,34.0,32.5,23.2],[1.2,6.0,23.5,30.5,38.9],[0.9,10.2,36.6,33.1,19.3]],"T|Y_GE65":[[0.5,2.9,13.8,32.6,50.1],[0.5,2.5,8.2,27.9,60.9],[0.5,3.2,18.2,36.3,41.7]],"M|Y_GE16":[[1.2,11.2,32.9,27.4,27.3],[1.9,8.4,23.1,25.0,41.6],[1.0,12.0,35.8,28.1,23.1]],"M|Y16-24":[[0.3,3.5,12.8,24.2,59.2],[1.2,5.9,3.8,10.1,79.0],[0.0,2.9,15.2,28.0,54.0]],"M|Y25-64":[[1.5,14.1,39.2,26.3,18.9],[2.5,9.5,30.5,24.8,32.7],[1.3,15.1,41.2,26.7,15.7]],"M|Y_GE65":[[0.7,6.5,24.5,32.5,35.7],[1.0,7.3,17.2,30.6,43.9],[0.6,6.1,28.6,33.6,31.1]],"F|Y_GE16":[[0.4,3.5,20.9,35.0,40.2],[0.2,1.7,10.1,29.8,58.2],[0.5,4.2,25.6,37.3,32.4]],"F|Y16-24":[[0.0,0.4,9.9,23.2,66.5],[0.0,0.0,0.9,20.1,79.1],[0.0,0.5,12.3,24.1,63.1]],"F|Y25-64":[[0.4,5.2,29.4,38.0,27.0],[0.1,3.2,18.0,35.0,43.8],[0.5,5.8,32.4,38.8,22.5]],"F|Y_GE65":[[0.4,1.1,8.8,32.7,56.9],[0.4,0.8,5.1,27.0,66.8],[0.5,1.5,12.2,37.9,47.9]]},"flags":{},"prev":{"T|Y_GE16":[0.6,6.9,28.4,34.8,29.3],"T|Y16-24":[0.0,1.4,15.7,28.1,54.8],"T|Y25-64":[0.8,9.5,36.0,35.5,18.2],"T|Y_GE65":[0.3,2.5,14.5,35.3,47.4],"M|Y_GE16":[1.0,10.4,38.2,28.6,21.8],"M|Y16-24":[0.0,2.2,20.3,27.7,49.8],"M|Y25-64":[1.3,13.1,43.9,27.5,14.3],"M|Y_GE65":[0.6,5.6,28.8,33.3,31.7],"F|Y_GE16":[0.2,4.1,20.8,39.6,35.2],"F|Y16-24":[0.0,0.4,10.2,28.5,60.9],"F|Y25-64":[0.3,6.2,29.0,42.7,21.6],"F|Y_GE65":[0.1,1.0,7.5,36.3,55.2]}}},"MT":{"name":"Malta","eu":true,"tob":{"v":{"T|Y_GE16":[[17.8,2.6,1.0,0.9,77.7],[19.8,2.7,1.6,0.4,75.5],[17.4,2.6,0.9,1.0,78.2]],"T|Y16-24":[[8.6,3.9,0.9,0.2,86.4],[8.3,0.4,3.4,0.0,87.9],[8.7,4.4,0.5,0.3,86.1]],"T|Y25-64":[[21.6,3.0,1.2,1.1,73.1],[25.1,3.9,1.6,0.1,69.3],[20.9,2.8,1.1,1.3,73.9]],"T|Y_GE65":[[9.8,0.9,0.4,0.5,88.5],[12.4,0.9,1.2,1.0,84.5],[8.8,0.8,0.0,0.3,90.0]],"M|Y_GE16":[[21.1,2.9,1.3,1.1,73.5],[22.5,3.9,2.0,0.6,70.9],[20.8,2.7,1.1,1.3,74.1]],"M|Y16-24":[[13.1,3.9,0.7,0.3,82.0],[15.0,0,0.5,0,84.6],[12.8,4.5,0.8,0.3,81.7]],"M|Y25-64":[[24.9,3.3,1.6,1.3,68.8],[27.2,5.2,2.3,0.0,65.2],[24.5,2.9,1.4,1.6,69.6]],"M|Y_GE65":[[11.2,1.2,0.5,0.9,86.2],[13.3,1.6,1.7,2.1,81.2],[10.4,1.1,0.0,0.4,88.1]],"F|Y_GE16":[[14.1,2.2,0.7,0.6,82.4],[16.6,1.3,1.1,0.1,80.9],[13.6,2.5,0.6,0.7,82.7]],"F|Y16-24":[[3.4,3.8,1.1,0.2,91.5],[1.7,0.9,6.3,0,91.1],[3.7,4.2,0.2,0.3,91.5]],"F|Y25-64":[[17.5,2.6,0.8,0.8,78.2],[22.2,2.0,0.6,0.2,75.0],[16.7,2.8,0.8,0.9,78.8]],"F|Y_GE65":[[8.6,0.5,0.2,0.1,90.5],[11.5,0.4,0.8,0.0,87.3],[7.4,0.6,0.0,0.1,91.9]]},"flags":{"M|Y16-24|1|0":"u","M|Y16-24|1|1":"u","M|Y16-24|1|2":"u","M|Y16-24|1|3":"u","M|Y16-24|1|4":"u","F|Y16-24|1|0":"u","F|Y16-24|1|1":"u","F|Y16-24|1|2":"u","F|Y16-24|1|3":"u","F|Y16-24|1|4":"u"},"prev":{"T|Y_GE16":[18.7,3.1,1.2,0.9,76.1],"T|Y16-24":[13.4,4.2,1.8,1.3,79.3],"T|Y25-64":[22.2,3.5,1.4,1.1,71.8],"T|Y_GE65":[10.0,1.4,0.3,0.2,88.0],"M|Y_GE16":[22.6,3.7,1.3,1.1,71.2],"M|Y16-24":[18.2,3.8,0.9,0.9,76.2],"M|Y25-64":[25.6,4.1,1.7,1.5,67.1],"M|Y_GE65":[14.1,2.1,0.4,0.0,83.3],"F|Y_GE16":[14.4,2.4,1.0,0.7,81.4],"F|Y16-24":[8.2,4.6,2.8,1.8,82.6],"F|Y25-64":[18.2,2.7,1.0,0.7,77.3],"F|Y_GE65":[6.2,0.8,0.2,0.4,92.4]}},"alc":{"v":{"T|Y_GE16":[[4.7,17.7,17.3,15.5,44.9],[5.0,15.7,12.6,11.5,55.2],[4.6,18.1,18.3,16.4,42.6]],"T|Y16-24":[[0.1,11.3,18.6,19.2,50.7],[0.0,7.5,9.9,9.4,73.2],[0.1,11.9,19.9,20.7,47.4]],"T|Y25-64":[[3.7,19.4,19.5,16.1,41.4],[3.6,17.1,15.3,11.8,52.2],[3.7,19.8,20.3,16.9,39.3]],"T|Y_GE65":[[9.7,15.0,9.7,11.9,53.6],[8.6,14.8,8.0,11.5,57.1],[10.2,15.1,10.4,12.1,52.2]],"M|Y_GE16":[[6.4,22.6,20.0,14.6,36.5],[7.0,20.1,14.5,10.0,48.4],[6.2,23.2,21.2,15.7,33.7]],"M|Y16-24":[[0.2,12.7,21.4,16.3,49.4],[0.0,11.4,12.4,4.1,72.1],[0.2,12.9,22.6,17.9,46.4]],"M|Y25-64":[[5.0,24.3,22.2,14.8,33.6],[5.3,21.5,16.5,9.9,46.8],[5.0,24.9,23.4,15.9,30.9]],"M|Y_GE65":[[14.2,21.5,11.1,12.8,40.3],[12.4,18.5,10.4,11.4,47.2],[14.8,22.7,11.4,13.4,37.7]],"F|Y_GE16":[[2.8,12.1,14.3,16.4,54.4],[2.7,10.7,10.3,13.3,63.1],[2.8,12.5,15.1,17.1,52.5]],"F|Y16-24":[[0.0,9.6,15.4,22.7,52.3],[0.0,3.7,7.4,14.6,74.3],[0.0,10.6,16.7,24.0,48.7]],"F|Y25-64":[[2.1,13.6,16.2,17.5,50.6],[1.1,10.9,13.7,14.4,59.9],[2.3,14.1,16.6,18.0,49.0]],"F|Y_GE65":[[5.6,9.0,8.4,11.1,65.9],[5.3,11.7,6.0,11.5,65.5],[5.8,7.9,9.4,10.9,66.0]]},"flags":{"M|Y16-24|1|0":"u","M|Y16-24|1|1":"u","M|Y16-24|1|2":"u","M|Y16-24|1|3":"u","M|Y16-24|1|4":"u","F|Y16-24|1|0":"u","F|Y16-24|1|1":"u","F|Y16-24|1|2":"u","F|Y16-24|1|3":"u","F|Y16-24|1|4":"u"},"prev":{"T|Y_GE16":[4.3,22.3,20.8,13.9,38.7],"T|Y16-24":[0.4,21.7,27.6,9.6,40.7],"T|Y25-64":[3.9,24.8,22.8,15.0,33.4],"T|Y_GE65":[7.2,14.7,11.7,12.1,54.3],"M|Y_GE16":[6.1,27.7,23.7,12.8,29.7],"M|Y16-24":[0.8,27.3,27.6,9.0,35.3],"M|Y25-64":[5.2,29.5,25.5,13.6,26.3],"M|Y_GE65":[11.6,21.9,15.8,11.6,39.1],"F|Y_GE16":[2.5,16.3,17.7,15.0,48.5],"F|Y16-24":[0.0,15.8,27.6,10.2,46.4],"F|Y25-64":[2.5,19.4,19.8,16.6,41.6],"F|Y_GE65":[3.2,8.0,7.9,12.6,68.3]}}},"NL":{"name":"Netherlands","eu":true,"tob":{"v":{"T|Y_GE16":[[9.9,2.5,1.9,3.4,82.4],[14.6,5.0,2.1,3.0,75.2],[8.9,2.0,1.9,3.4,83.8]],"T|Y16-24":[[9.1,6.3,4.6,6.4,73.6],[6.7,10.5,6.1,6.9,69.8],[9.8,5.0,4.2,6.3,74.7]],"T|Y25-64":[[10.9,2.2,1.7,3.8,81.4],[18.7,5.2,1.2,2.8,72.1],[9.5,1.7,1.8,4.0,83.0]],"T|Y_GE65":[[7.7,1.1,0.9,0.6,89.6],[11.2,0.6,1.2,0.6,86.4],[7.1,1.2,0.9,0.6,90.2]],"M|Y_GE16":[[11.6,3.6,2.3,4.3,78.3],[19.0,7.9,2.6,3.8,66.8],[10.2,2.8,2.2,4.4,80.4]],"M|Y16-24":[[7.4,9.1,3.7,7.1,72.7],[5.2,18.1,5.0,8.5,63.2],[8.0,6.4,3.3,6.6,75.6]],"M|Y25-64":[[13.7,3.1,2.4,5.0,75.8],[25.5,7.5,2.2,3.3,61.6],[11.7,2.4,2.4,5.3,78.2]],"M|Y_GE65":[[8.3,1.6,1.2,0.9,87.9],[15.2,0.3,1.6,1.1,81.9],[7.0,1.9,1.2,0.9,89.0]],"F|Y_GE16":[[8.2,1.4,1.6,2.4,86.5],[10.5,2.4,1.7,2.3,83.0],[7.7,1.1,1.5,2.4,87.2]],"F|Y16-24":[[10.9,3.2,5.6,5.8,74.5],[8.3,2.6,7.1,5.2,76.7],[11.7,3.4,5.2,5.9,73.8]],"F|Y25-64":[[8.1,1.3,1.1,2.6,86.9],[12.5,3.1,0.3,2.3,81.7],[7.2,1.0,1.2,2.7,87.9]],"F|Y_GE65":[[7.2,0.6,0.7,0.4,91.1],[7.7,0.8,1.0,0.2,90.3],[7.1,0.6,0.6,0.4,91.2]]},"flags":{},"prev":{"T|Y_GE16":[11.0,1.8,1.7,3.0,82.5],"T|Y16-24":[7.6,3.4,3.7,5.4,79.8],"T|Y25-64":[12.3,1.8,1.8,3.3,80.8],"T|Y_GE65":[9.5,0.7,0.4,0.7,88.7],"M|Y_GE16":[12.5,2.3,2.0,3.5,79.7],"M|Y16-24":[7.0,3.8,4.2,6.9,78.1],"M|Y25-64":[14.4,2.5,2.1,3.7,77.4],"M|Y_GE65":[10.4,1.1,0.5,1.0,87.1],"F|Y_GE16":[9.5,1.2,1.5,2.4,85.3],"F|Y16-24":[8.3,3.1,3.2,3.9,81.5],"F|Y25-64":[10.2,1.2,1.6,2.9,84.1],"F|Y_GE65":[8.6,0.4,0.3,0.5,90.2]}},"alc":{"v":{"T|Y_GE16":[[6.3,26.2,25.9,17.1,24.5],[5.4,16.4,18.1,18.3,41.8],[6.5,28.1,27.5,16.8,21.1]],"T|Y16-24":[[1.2,23.8,32.9,14.4,27.7],[1.6,21.6,21.5,15.4,39.9],[1.1,24.5,36.5,14.1,23.9]],"T|Y25-64":[[3.4,26.4,28.3,19.2,22.7],[3.2,13.2,17.7,21.1,44.8],[3.5,28.7,30.1,18.9,18.9]],"T|Y_GE65":[[16.1,26.9,16.5,13.3,27.3],[13.4,19.7,16.1,14.3,36.4],[16.6,28.2,16.6,13.1,25.5]],"M|Y_GE16":[[7.8,32.7,26.0,13.7,19.8],[7.5,20.8,17.6,17.6,36.4],[7.9,34.9,27.5,13.0,16.7]],"M|Y16-24":[[1.8,28.1,32.9,9.9,27.3],[3.2,24.3,18.1,15.2,39.3],[1.4,29.2,37.3,8.4,23.7]],"M|Y25-64":[[4.6,33.7,28.2,15.4,18.1],[4.5,16.9,19.2,20.6,38.8],[4.6,36.4,29.6,14.6,14.7]],"M|Y_GE65":[[19.6,32.7,16.3,11.3,20.1],[18.1,26.9,13.8,12.6,28.6],[19.9,33.9,16.8,11.1,18.4]],"F|Y_GE16":[[4.8,19.8,25.9,20.4,29.0],[3.6,12.4,18.4,18.9,46.6],[5.1,21.3,27.5,20.7,25.4]],"F|Y16-24":[[0.6,19.3,32.9,19.0,28.2],[0.0,19.1,24.8,15.6,40.5],[0.8,19.4,35.6,20.2,24.1]],"F|Y25-64":[[2.3,19.2,28.4,22.9,27.2],[2.2,9.8,16.4,21.5,50.1],[2.3,20.9,30.6,23.2,23.0]],"F|Y_GE65":[[12.9,21.6,16.8,15.0,33.7],[9.3,13.5,18.2,15.7,43.3],[13.6,23.2,16.5,14.9,31.8]]},"flags":{},"prev":{"T|Y_GE16":[8.2,31.3,23.4,16.1,21.0],"T|Y16-24":[0.6,32.9,33.2,16.0,17.3],"T|Y25-64":[4.9,32.9,25.0,17.2,19.9],"T|Y_GE65":[20.8,26.0,14.0,13.5,25.7],"M|Y_GE16":[10.2,39.2,22.6,12.5,15.4],"M|Y16-24":[1.1,43.2,27.1,11.2,17.3],"M|Y25-64":[6.9,40.9,24.7,13.3,14.2],"M|Y_GE65":[24.8,32.2,14.4,11.1,17.6],"F|Y_GE16":[6.2,23.5,24.2,19.7,26.4],"F|Y16-24":[0.0,22.2,39.6,21.0,17.3],"F|Y25-64":[3.0,25.0,25.4,21.0,25.6],"F|Y_GE65":[17.2,20.5,13.7,15.6,33.0]}}},"NO":{"name":"Norway","eu":false,"tob":{"v":{"T|Y_GE16":[[23.8,2.5,2.4,3.8,67.4],[32.4,3.7,3.6,4.1,56.2],[22.0,2.3,2.2,3.8,69.7]],"T|Y16-24":[[23.7,4.2,7.4,10.3,54.4],[28.7,4.7,8.7,8.8,49.1],[21.4,4.0,6.7,11.0,56.8]],"T|Y25-64":[[27.5,2.7,2.1,3.6,64.1],[37.5,3.5,2.2,2.7,54.1],[25.5,2.5,2.0,3.8,66.2]],"T|Y_GE65":[[13.7,1.2,0.8,1.0,83.3],[14.2,3.1,1.0,2.1,79.6],[13.7,1.0,0.8,0.9,83.7]],"M|Y_GE16":[[28.9,2.9,2.6,3.6,62.0],[38.0,3.7,3.6,3.8,50.9],[27.1,2.8,2.4,3.6,64.2]],"M|Y16-24":[[28.3,4.6,7.7,9.5,49.9],[34.3,3.9,9.5,7.3,45.0],[25.9,4.9,7.1,10.3,51.8]],"M|Y25-64":[[34.0,3.1,2.2,3.3,57.5],[43.1,2.9,2.2,3.2,48.5],[32.1,3.1,2.2,3.3,59.3]],"M|Y_GE65":[[14.3,1.5,0.7,1.4,82.1],[12.1,8.2,0,0,79.7],[14.5,1.0,0.8,1.5,82.3]],"F|Y_GE16":[[18.6,2.2,2.3,4.0,72.8],[27.0,3.8,3.6,4.3,61.4],[16.9,1.8,2.0,4.0,75.3]],"F|Y16-24":[[18.7,3.9,6.9,11.3,59.2],[23.6,5.3,8.0,10.2,52.9],[16.1,3.1,6.4,11.9,62.6]],"F|Y25-64":[[20.8,2.3,2.0,3.9,71.0],[31.5,4.2,2.3,2.1,59.9],[18.6,2.0,1.9,4.3,73.2]],"F|Y_GE65":[[13.2,0.8,0.9,0.7,84.4],[15.4,0.0,1.6,3.4,79.6],[12.9,0.9,0.8,0.4,85.0]]},"flags":{"M|Y_GE65|1|0":"u","M|Y_GE65|1|1":"u","M|Y_GE65|1|2":"u","M|Y_GE65|1|3":"u","M|Y_GE65|1|4":"u"},"prev":{"T|Y_GE16":[23.3,2.1,2.6,2.8,69.1],"T|Y16-24":[22.1,2.5,6.8,8.2,60.4],"T|Y25-64":[27.6,2.3,2.3,2.5,65.2],"T|Y_GE65":[11.8,1.4,1.0,0.4,85.4],"M|Y_GE16":[29.3,2.5,2.9,2.7,62.6],"M|Y16-24":[26.0,1.9,7.3,8.0,56.8],"M|Y25-64":[35.5,3.0,2.6,2.4,56.5],"M|Y_GE65":[12.2,1.5,1.1,0.4,84.8],"F|Y_GE16":[17.3,1.7,2.3,2.9,75.8],"F|Y16-24":[18.1,3.2,6.3,8.4,64.1],"F|Y25-64":[19.4,1.6,2.0,2.7,74.3],"F|Y_GE65":[11.4,1.4,0.9,0.4,85.9]}},"alc":{"v":{"T|Y_GE16":[[1.1,19.7,33.5,27.1,18.6],[1.0,11.8,25.6,27.6,34.0],[1.1,21.3,35.1,27.1,15.5]],"T|Y16-24":[[0.0,8.9,38.5,31.7,20.9],[0.0,14.4,36.2,29.1,20.4],[0.0,6.3,39.6,33.0,21.2]],"T|Y25-64":[[0.6,19.0,34.8,28.6,17.0],[0.5,11.0,24.2,27.4,37.0],[0.6,20.7,36.9,28.8,13.0]],"T|Y_GE65":[[3.0,27.2,27.2,20.7,21.8],[5.1,11.5,13.6,25.7,44.1],[2.8,28.9,28.7,20.2,19.4]],"M|Y_GE16":[[1.6,23.5,34.5,24.3,16.1],[1.8,14.5,24.8,27.7,31.3],[1.5,25.3,36.4,23.6,13.1]],"M|Y16-24":[[0.0,11.1,34.8,32.2,21.9],[0.0,16.6,26.5,32.4,24.5],[0.0,8.9,38.1,32.1,20.9]],"M|Y25-64":[[1.1,22.9,36.6,24.8,14.6],[1.1,14.2,25.8,26.8,32.1],[1.1,24.7,38.8,24.4,10.9]],"M|Y_GE65":[[3.8,32.6,28.1,18.1,17.3],[10.4,11.1,14.1,22.9,41.5],[3.3,34.4,29.2,17.8,15.3]],"F|Y_GE16":[[0.6,15.8,32.5,30.0,21.2],[0.3,9.3,26.4,27.4,36.5],[0.6,17.1,33.8,30.6,17.9]],"F|Y16-24":[[0.0,6.4,42.5,31.3,19.8],[0.0,12.4,45.0,26.0,16.6],[0.0,3.3,41.2,34.0,21.5]],"F|Y25-64":[[0.0,15.0,32.9,32.4,19.6],[0.0,7.4,22.4,28.0,42.2],[0.0,16.6,35.0,33.3,15.1]],"F|Y_GE65":[[2.3,22.3,26.4,23.1,25.9],[1.9,11.8,13.3,27.4,45.6],[2.4,23.6,28.1,22.6,23.3]]},"flags":{"M|Y_GE65|1|0":"u","M|Y_GE65|1|1":"u","M|Y_GE65|1|2":"u","M|Y_GE65|1|3":"u","M|Y_GE65|1|4":"u"},"prev":{"T|Y_GE16":[1.5,24.2,32.7,22.1,19.5],"T|Y16-24":[0.4,12.8,37.8,22.4,26.6],"T|Y25-64":[1.1,24.5,34.3,22.9,17.2],"T|Y_GE65":[3.1,29.8,25.4,19.7,22.1],"M|Y_GE16":[1.8,28.6,33.9,19.4,16.3],"M|Y16-24":[0.0,15.4,37.2,22.9,24.4],"M|Y25-64":[1.6,29.4,35.2,19.5,14.2],"M|Y_GE65":[3.4,34.2,27.7,17.0,17.7],"F|Y_GE16":[1.2,19.7,31.5,24.8,22.7],"F|Y16-24":[0.7,10.0,38.4,21.9,28.9],"F|Y25-64":[0.6,19.4,33.3,26.5,20.2],"F|Y_GE65":[2.9,25.8,23.2,22.1,26.0]}}},"PL":{"name":"Poland","eu":true,"tob":{"v":{"T|Y_GE16":[[15.5,1.8,1.0,1.7,80.0],[20.6,2.0,0.8,1.4,75.2],[14.5,1.8,1.0,1.7,81.0]],"T|Y16-24":[[7.1,2.0,1.5,1.4,88.0],[8.0,3.6,1.5,1.8,85.1],[6.9,1.5,1.5,1.3,88.8]],"T|Y25-64":[[18.0,1.9,1.1,2.2,76.9],[25.2,2.1,0.7,1.7,70.3],[16.7,1.9,1.1,2.2,78.1]],"T|Y_GE65":[[12.3,1.5,0.7,0.6,85.0],[15.6,1.3,0.6,0.6,81.9],[11.6,1.6,0.7,0.6,85.6]],"M|Y_GE16":[[20.3,2.4,1.4,2.2,73.8],[27.7,3.0,1.0,2.2,66.1],[19.0,2.2,1.4,2.2,75.1]],"M|Y16-24":[[9.5,2.9,2.1,1.5,84.0],[9.3,5.1,1.6,1.9,82.2],[9.5,2.4,2.3,1.5,84.4]],"M|Y25-64":[[23.4,2.4,1.4,2.7,70.0],[31.7,3.0,0.8,2.6,61.9],[21.8,2.3,1.5,2.8,71.5]],"M|Y_GE65":[[15.7,2.0,1.0,1.0,80.3],[23.3,2.2,1.1,1.0,72.4],[14.7,2.0,1.0,1.0,81.3]],"F|Y_GE16":[[11.6,1.4,0.7,1.2,85.2],[15.6,1.2,0.6,0.8,81.8],[10.8,1.4,0.7,1.3,85.9]],"F|Y16-24":[[4.7,1.0,0.9,1.2,92.2],[6.9,2.3,1.5,1.7,87.7],[4.0,0.6,0.7,1.1,93.5]],"F|Y25-64":[[13.2,1.5,0.8,1.7,83.0],[19.0,1.3,0.6,0.9,78.3],[12.1,1.5,0.8,1.8,83.8]],"F|Y_GE65":[[10.0,1.2,0.5,0.3,88.0],[12.9,0.9,0.5,0.4,85.3],[9.3,1.2,0.5,0.3,88.7]]},"flags":{},"prev":{"T|Y_GE16":[16.5,2.1,1.0,1.4,79.0],"T|Y16-24":[9.2,2.4,1.1,1.2,86.1],"T|Y25-64":[19.2,2.3,1.2,1.8,75.5],"T|Y_GE65":[12.1,1.3,0.4,0.6,85.7],"M|Y_GE16":[22.7,2.6,1.2,2.0,71.5],"M|Y16-24":[13.2,2.9,1.6,1.4,80.9],"M|Y25-64":[25.9,2.7,1.3,2.4,67.6],"M|Y_GE65":[16.6,2.1,0.5,1.0,79.8],"F|Y_GE16":[11.4,1.6,0.8,0.9,85.3],"F|Y16-24":[5.1,1.9,0.6,1.0,91.4],"F|Y25-64":[13.1,1.9,1.1,1.2,82.7],"F|Y_GE65":[9.1,0.8,0.4,0.3,89.5]}},"alc":{"v":{"T|Y_GE16":[[0.5,2.9,17.0,44.6,35.0],[1.1,3.3,13.4,38.1,44.2],[0.4,2.9,17.7,45.8,33.2]],"T|Y16-24":[[0.1,1.1,11.2,31.2,56.3],[0.2,1.3,8.4,28.4,61.7],[0.1,1.0,12.0,32.0,54.9]],"T|Y25-64":[[0.6,3.5,21.3,50.2,24.4],[1.5,4.3,17.7,44.5,31.9],[0.4,3.4,22.0,51.2,23.0]],"T|Y_GE65":[[0.6,2.0,8.7,35.4,53.3],[0.5,1.9,6.3,28.4,63.0],[0.6,2.0,9.2,36.8,51.3]],"M|Y_GE16":[[1.1,5.4,25.0,44.8,23.8],[2.3,6.7,21.5,39.7,29.9],[0.8,5.2,25.6,45.7,22.7]],"M|Y16-24":[[0.2,1.9,15.1,31.7,51.1],[0.4,2.6,12.2,35.1,49.7],[0.1,1.7,15.8,30.9,51.4]],"M|Y25-64":[[1.1,6.2,29.7,47.3,15.8],[2.8,7.5,24.6,41.5,23.5],[0.8,6.0,30.6,48.3,14.3]],"M|Y_GE65":[[1.3,4.4,15.9,42.5,36.0],[1.3,6.0,15.2,35.5,42.0],[1.3,4.2,16.0,43.4,35.2]],"F|Y_GE16":[[0.1,0.9,10.4,44.4,44.2],[0.2,0.8,7.5,36.9,54.5],[0.1,0.9,10.9,45.9,42.1]],"F|Y16-24":[[0.1,0.3,7.1,30.7,61.8],[0.0,0.1,4.9,22.3,72.6],[0.1,0.3,7.7,33.2,58.7]],"F|Y25-64":[[0.1,1.2,13.9,52.8,32.0],[0.3,1.2,11.2,47.4,40.0],[0.1,1.2,14.4,53.7,30.6]],"F|Y_GE65":[[0.1,0.5,4.1,30.8,64.5],[0.2,0.4,3.1,25.8,70.5],[0.1,0.5,4.4,32.2,62.9]]},"flags":{"T|Y_GE16|0|0":"u","T|Y_GE16|0|1":"u","T|Y_GE16|0|2":"u","T|Y_GE16|0|3":"u","T|Y_GE16|0|4":"u","T|Y_GE16|1|0":"u","T|Y_GE16|1|1":"u","T|Y_GE16|1|2":"u","T|Y_GE16|1|3":"u","T|Y_GE16|1|4":"u","T|Y_GE16|2|0":"u","T|Y_GE16|2|1":"u","T|Y_GE16|2|2":"u","T|Y_GE16|2|3":"u","T|Y_GE16|2|4":"u","T|Y16-24|0|0":"u","T|Y16-24|0|1":"u","T|Y16-24|0|2":"u","T|Y16-24|0|3":"u","T|Y16-24|0|4":"u","T|Y16-24|1|0":"u","T|Y16-24|1|1":"u","T|Y16-24|1|2":"u","T|Y16-24|1|3":"u","T|Y16-24|1|4":"u","T|Y16-24|2|0":"u","T|Y16-24|2|1":"u","T|Y16-24|2|2":"u","T|Y16-24|2|3":"u","T|Y16-24|2|4":"u","T|Y25-64|0|0":"u","T|Y25-64|0|1":"u","T|Y25-64|0|2":"u","T|Y25-64|0|3":"u","T|Y25-64|0|4":"u","T|Y25-64|1|0":"u","T|Y25-64|1|1":"u","T|Y25-64|1|2":"u","T|Y25-64|1|3":"u","T|Y25-64|1|4":"u","T|Y25-64|2|0":"u","T|Y25-64|2|1":"u","T|Y25-64|2|2":"u","T|Y25-64|2|3":"u","T|Y25-64|2|4":"u","T|Y_GE65|0|0":"u","T|Y_GE65|0|1":"u","T|Y_GE65|0|2":"u","T|Y_GE65|0|3":"u","T|Y_GE65|0|4":"u","T|Y_GE65|1|0":"u","T|Y_GE65|1|1":"u","T|Y_GE65|1|2":"u","T|Y_GE65|1|3":"u","T|Y_GE65|1|4":"u","T|Y_GE65|2|0":"u","T|Y_GE65|2|1":"u","T|Y_GE65|2|2":"u","T|Y_GE65|2|3":"u","T|Y_GE65|2|4":"u","M|Y_GE16|0|0":"u","M|Y_GE16|0|1":"u","M|Y_GE16|0|2":"u","M|Y_GE16|0|3":"u","M|Y_GE16|0|4":"u","M|Y_GE16|1|0":"u","M|Y_GE16|1|1":"u","M|Y_GE16|1|2":"u","M|Y_GE16|1|3":"u","M|Y_GE16|1|4":"u","M|Y_GE16|2|0":"u","M|Y_GE16|2|1":"u","M|Y_GE16|2|2":"u","M|Y_GE16|2|3":"u","M|Y_GE16|2|4":"u","M|Y16-24|0|0":"u","M|Y16-24|0|1":"u","M|Y16-24|0|2":"u","M|Y16-24|0|3":"u","M|Y16-24|0|4":"u","M|Y16-24|1|0":"u","M|Y16-24|1|1":"u","M|Y16-24|1|2":"u","M|Y16-24|1|3":"u","M|Y16-24|1|4":"u","M|Y16-24|2|0":"u","M|Y16-24|2|1":"u","M|Y16-24|2|2":"u","M|Y16-24|2|3":"u","M|Y16-24|2|4":"u","M|Y25-64|0|0":"u","M|Y25-64|0|1":"u","M|Y25-64|0|2":"u","M|Y25-64|0|3":"u","M|Y25-64|0|4":"u","M|Y25-64|1|0":"u","M|Y25-64|1|1":"u","M|Y25-64|1|2":"u","M|Y25-64|1|3":"u","M|Y25-64|1|4":"u","M|Y25-64|2|0":"u","M|Y25-64|2|1":"u","M|Y25-64|2|2":"u","M|Y25-64|2|3":"u","M|Y25-64|2|4":"u","M|Y_GE65|0|0":"u","M|Y_GE65|0|1":"u","M|Y_GE65|0|2":"u","M|Y_GE65|0|3":"u","M|Y_GE65|0|4":"u","M|Y_GE65|1|0":"u","M|Y_GE65|1|1":"u","M|Y_GE65|1|2":"u","M|Y_GE65|1|3":"u","M|Y_GE65|1|4":"u","M|Y_GE65|2|0":"u","M|Y_GE65|2|1":"u","M|Y_GE65|2|2":"u","M|Y_GE65|2|3":"u","M|Y_GE65|2|4":"u","F|Y_GE16|0|0":"u","F|Y_GE16|0|1":"u","F|Y_GE16|0|2":"u","F|Y_GE16|0|3":"u","F|Y_GE16|0|4":"u","F|Y_GE16|1|0":"u","F|Y_GE16|1|1":"u","F|Y_GE16|1|2":"u","F|Y_GE16|1|3":"u","F|Y_GE16|1|4":"u","F|Y_GE16|2|0":"u","F|Y_GE16|2|1":"u","F|Y_GE16|2|2":"u","F|Y_GE16|2|3":"u","F|Y_GE16|2|4":"u","F|Y16-24|0|0":"u","F|Y16-24|0|1":"u","F|Y16-24|0|2":"u","F|Y16-24|0|3":"u","F|Y16-24|0|4":"u","F|Y16-24|1|0":"u","F|Y16-24|1|1":"u","F|Y16-24|1|2":"u","F|Y16-24|1|3":"u","F|Y16-24|1|4":"u","F|Y16-24|2|0":"u","F|Y16-24|2|1":"u","F|Y16-24|2|2":"u","F|Y16-24|2|3":"u","F|Y16-24|2|4":"u","F|Y25-64|0|0":"u","F|Y25-64|0|1":"u","F|Y25-64|0|2":"u","F|Y25-64|0|3":"u","F|Y25-64|0|4":"u","F|Y25-64|1|0":"u","F|Y25-64|1|1":"u","F|Y25-64|1|2":"u","F|Y25-64|1|3":"u","F|Y25-64|1|4":"u","F|Y25-64|2|0":"u","F|Y25-64|2|1":"u","F|Y25-64|2|2":"u","F|Y25-64|2|3":"u","F|Y25-64|2|4":"u","F|Y_GE65|0|0":"u","F|Y_GE65|0|1":"u","F|Y_GE65|0|2":"u","F|Y_GE65|0|3":"u","F|Y_GE65|0|4":"u","F|Y_GE65|1|0":"u","F|Y_GE65|1|1":"u","F|Y_GE65|1|2":"u","F|Y_GE65|1|3":"u","F|Y_GE65|1|4":"u","F|Y_GE65|2|0":"u","F|Y_GE65|2|1":"u","F|Y_GE65|2|2":"u","F|Y_GE65|2|3":"u","F|Y_GE65|2|4":"u"},"prev":{"T|Y_GE16":[1.0,4.2,22.1,43.2,29.5],"T|Y16-24":[0.6,3.0,17.5,34.3,44.6],"T|Y25-64":[1.2,5.2,27.4,46.1,20.1],"T|Y_GE65":[0.8,2.2,9.7,38.6,48.8],"M|Y_GE16":[1.6,7.6,31.5,40.3,19.0],"M|Y16-24":[0.5,4.1,23.2,33.3,38.8],"M|Y25-64":[1.7,8.9,37.1,39.9,12.4],"M|Y_GE65":[1.5,4.8,17.7,44.4,31.6],"F|Y_GE16":[0.6,1.4,14.1,45.7,38.2],"F|Y16-24":[0.7,1.7,11.6,35.3,50.6],"F|Y25-64":[0.7,1.8,18.7,51.7,27.1],"F|Y_GE65":[0.3,0.5,4.5,34.8,59.9]}}},"PT":{"name":"Portugal","eu":true,"tob":{"v":{"T|Y_GE16":[[15.2,1.2,0.4,0.4,82.8],[15.7,1.2,0.3,0.2,82.6],[15.1,1.2,0.4,0.4,82.9]],"T|Y16-24":[[8.5,1.8,0.7,0.3,88.7],[9.1,1.9,0.3,0.0,88.6],[8.3,1.7,0.9,0.4,88.7]],"T|Y25-64":[[20.8,1.5,0.5,0.6,76.6],[22.9,1.5,0.4,0.3,74.9],[20.4,1.5,0.5,0.6,76.9]],"T|Y_GE65":[[5.7,0.3,0.1,0.0,93.9],[5.7,0.5,0.1,0.1,93.5],[5.7,0.2,0.1,0.0,94.0]],"M|Y_GE16":[[20.6,1.4,0.6,0.5,77.0],[22.9,1.9,0.4,0.5,74.3],[20.1,1.3,0.6,0.5,77.5]],"M|Y16-24":[[11.3,1.7,1.2,0.4,85.5],[10.2,3.4,0.7,0.0,85.8],[11.6,1.2,1.3,0.5,85.4]],"M|Y25-64":[[27.1,1.8,0.7,0.6,69.8],[31.4,2.2,0.3,0.7,65.5],[26.3,1.7,0.7,0.6,70.7]],"M|Y_GE65":[[9.1,0.3,0.2,0.1,90.3],[11.7,0.6,0.4,0.3,87.0],[8.5,0.3,0.1,0.1,91.0]],"F|Y_GE16":[[10.4,1.0,0.3,0.3,88.1],[10.1,0.7,0.2,0.0,88.9],[10.4,1.1,0.3,0.4,87.9]],"F|Y16-24":[[5.5,1.9,0.3,0.2,92.1],[8.2,0.6,0.0,0.0,91.2],[4.7,2.3,0.4,0.2,92.3]],"F|Y25-64":[[14.9,1.3,0.4,0.5,82.9],[15.9,0.9,0.4,0.0,82.7],[14.7,1.4,0.4,0.6,83.0]],"F|Y_GE65":[[3.1,0.2,0.0,0.0,96.7],[2.1,0.4,0.0,0.0,97.5],[3.4,0.2,0.0,0.0,96.4]]},"flags":{},"prev":{"T|Y_GE16":[14.1,1.1,0.5,0.4,83.9],"T|Y16-24":[9.2,1.5,0.2,0.5,88.5],"T|Y25-64":[19.3,1.4,0.7,0.6,78.0],"T|Y_GE65":[4.7,0.3,0.1,0.0,94.9],"M|Y_GE16":[19.7,1.3,0.5,0.6,77.9],"M|Y16-24":[13.3,1.6,0.2,0.5,84.4],"M|Y25-64":[25.9,1.7,0.7,0.8,70.9],"M|Y_GE65":[7.5,0.4,0.1,0.1,91.9],"F|Y_GE16":[9.2,0.9,0.4,0.3,89.2],"F|Y16-24":[4.9,1.5,0.3,0.5,92.9],"F|Y25-64":[13.2,1.2,0.6,0.4,84.6],"F|Y_GE65":[2.5,0.1,0.1,0.0,97.3]}},"alc":{"v":{"T|Y_GE16":[[16.0,16.5,14.2,16.2,37.0],[15.4,11.0,8.7,13.7,51.2],[16.2,17.8,15.4,16.8,33.8]],"T|Y16-24":[[0.6,10.5,16.7,18.4,53.7],[0.4,6.7,11.2,13.2,68.4],[0.7,11.6,18.2,19.8,49.7]],"T|Y25-64":[[12.7,20.3,17.6,18.7,30.7],[13.7,13.0,10.7,17.3,45.3],[12.6,21.8,19.0,18.9,27.7]],"T|Y_GE65":[[28.2,10.7,6.2,10.3,44.6],[23.5,9.3,4.6,7.6,55.1],[29.4,11.1,6.6,11.0,41.8]],"M|Y_GE16":[[26.4,22.5,15.0,13.3,22.8],[27.5,15.4,9.3,11.2,36.6],[26.2,24.0,16.2,13.7,19.9]],"M|Y16-24":[[1.0,14.6,19.6,17.3,47.6],[0.4,9.3,12.9,13.9,63.5],[1.1,16.0,21.3,18.1,43.5]],"M|Y25-64":[[21.0,27.6,18.0,14.9,18.5],[23.3,18.4,10.9,13.2,34.2],[20.6,29.3,19.3,15.2,15.5]],"M|Y_GE65":[[49.4,13.7,6.1,7.8,22.9],[47.9,11.9,4.4,6.1,29.7],[49.8,14.1,6.5,8.2,21.4]],"F|Y_GE16":[[6.7,11.2,13.4,18.9,49.8],[6.2,7.8,8.3,15.5,62.2],[6.9,12.1,14.7,19.7,46.6]],"F|Y16-24":[[0.3,6.2,13.7,19.6,60.3],[0.5,4.3,9.7,12.6,72.9],[0.2,6.7,14.9,21.7,56.5]],"F|Y25-64":[[4.9,13.4,17.2,22.2,42.2],[5.8,8.5,10.5,20.8,54.5],[4.8,14.5,18.7,22.6,39.5]],"F|Y_GE65":[[12.0,8.5,6.2,12.2,61.1],[8.5,7.7,4.7,8.4,70.6],[13.0,8.7,6.6,13.3,58.3]]},"flags":{},"prev":{"T|Y_GE16":[19.3,18.4,12.3,14.2,35.8],"T|Y16-24":[1.4,13.8,17.4,19.4,48.0],"T|Y25-64":[16.2,22.5,14.8,15.9,30.6],"T|Y_GE65":[32.5,11.3,5.2,8.6,42.4],"M|Y_GE16":[31.5,24.3,12.9,10.3,21.1],"M|Y16-24":[1.4,20.1,19.4,16.3,42.7],"M|Y25-64":[27.4,29.4,14.9,10.8,17.4],"M|Y_GE65":[54.2,13.6,5.3,6.6,20.4],"F|Y_GE16":[8.5,13.3,11.8,17.6,48.8],"F|Y16-24":[1.3,7.3,15.2,22.6,53.5],"F|Y25-64":[5.9,16.2,14.7,20.6,42.7],"F|Y_GE65":[16.1,9.6,5.2,10.1,59.1]}}},"RO":{"name":"Romania","eu":true,"tob":{"v":{"T|Y_GE16":[[17.6,4.0,1.5,1.2,75.6],[13.7,4.3,2.2,1.7,78.1],[19.0,3.9,1.3,1.0,74.8]],"T|Y16-24":[[8.6,4.4,2.4,2.8,81.6],[8.9,5.4,5.2,4.4,76.2],[8.5,4.0,1.1,2.1,84.3]],"T|Y25-64":[[23.7,4.5,1.7,1.2,68.9],[18.9,5.0,2.2,1.7,72.2],[25.2,4.3,1.5,1.1,67.9]],"T|Y_GE65":[[6.3,2.5,0.8,0.5,89.9],[4.8,2.3,0.6,0.4,92.0],[6.9,2.6,0.8,0.5,89.1]],"M|Y_GE16":[[29.2,5.3,1.9,1.4,62.1],[25.3,6.9,2.7,2.5,62.5],[30.4,4.8,1.7,1.1,62.0]],"M|Y16-24":[[12.2,6.2,3.3,3.8,74.4],[10.0,7.8,7.6,6.4,68.2],[13.4,5.4,1.1,2.5,77.6]],"M|Y25-64":[[37.2,5.4,1.9,1.1,54.4],[33.5,7.1,1.9,1.8,55.7],[38.2,4.9,1.9,0.9,54.0]],"M|Y_GE65":[[13.8,4.4,1.2,1.0,79.6],[12.9,5.6,0.8,1.0,79.7],[14.0,4.1,1.4,1.0,79.5]],"F|Y_GE16":[[7.0,2.8,1.1,1.0,88.1],[5.0,2.3,1.8,1.2,89.7],[7.8,3.0,0.9,1.0,87.4]],"F|Y16-24":[[4.8,2.5,1.5,1.8,89.4],[7.6,2.6,2.5,2.1,85.2],[3.5,2.5,1.0,1.6,91.3]],"F|Y25-64":[[10.0,3.6,1.4,1.3,83.7],[6.6,3.2,2.4,1.6,86.3],[11.3,3.7,1.0,1.2,82.8]],"F|Y_GE65":[[1.4,1.2,0.4,0.2,96.8],[1.1,0.8,0.5,0.1,97.5],[1.5,1.4,0.4,0.2,96.5]]},"flags":{},"prev":{"T|Y_GE16":[17.9,3.2,1.1,1.3,76.5],"T|Y16-24":[10.8,3.5,1.0,1.9,82.8],"T|Y25-64":[23.3,3.5,1.3,1.4,70.4],"T|Y_GE65":[6.7,2.1,0.5,0.7,89.9],"M|Y_GE16":[29.3,4.5,1.4,1.5,63.3],"M|Y16-24":[14.9,4.7,1.4,2.4,76.6],"M|Y25-64":[36.4,4.4,1.5,1.4,56.3],"M|Y_GE65":[14.1,4.4,1.0,1.2,79.3],"F|Y_GE16":[7.3,2.0,0.8,1.1,88.8],"F|Y16-24":[6.5,2.2,0.7,1.4,89.3],"F|Y25-64":[10.0,2.6,1.0,1.4,85.0],"F|Y_GE65":[1.7,0.5,0.2,0.4,97.1]}},"alc":{"v":{"T|Y_GE16":[[1.6,10.5,22.1,27.2,38.7],[2.4,10.0,16.6,23.2,47.8],[1.3,10.6,24.0,28.5,35.5]],"T|Y16-24":[[0.3,4.4,14.1,24.7,56.5],[0.2,5.0,14.6,21.3,59.0],[0.4,4.1,13.8,26.4,55.3]],"T|Y25-64":[[2.0,12.6,26.2,29.1,30.2],[3.6,12.5,19.3,25.4,39.2],[1.5,12.6,28.3,30.3,27.3]],"T|Y_GE65":[[0.9,8.0,15.4,23.4,52.4],[1.0,7.0,11.7,19.5,60.9],[0.9,8.3,16.8,24.8,49.1]],"M|Y_GE16":[[3.0,19.1,33.5,22.9,21.5],[5.3,20.0,28.3,20.0,26.4],[2.3,18.8,35.2,23.8,20.0]],"M|Y16-24":[[0.7,7.8,20.2,26.4,45.0],[0.4,9.5,18.7,26.0,45.5],[0.8,7.0,20.9,26.6,44.7]],"M|Y25-64":[[3.7,21.9,37.8,21.8,14.9],[7.4,24.1,31.4,18.8,18.3],[2.6,21.3,39.6,22.6,13.9]],"M|Y_GE65":[[2.0,16.7,28.0,24.5,28.8],[2.9,16.7,27.0,18.7,34.8],[1.8,16.7,28.2,26.1,27.2]],"F|Y_GE16":[[0.3,2.5,11.5,31.1,54.6],[0.2,2.4,7.8,25.6,64.0],[0.3,2.6,13.0,33.3,50.8]],"F|Y16-24":[[0.0,0.7,7.6,22.9,68.8],[0.0,0.0,9.9,16.0,74.1],[0.0,1.0,6.5,26.2,66.3]],"F|Y25-64":[[0.3,3.1,14.3,36.5,45.7],[0.3,2.7,9.1,31.0,56.9],[0.4,3.2,16.2,38.5,41.7]],"F|Y_GE65":[[0.2,2.1,7.0,22.6,68.1],[0.1,2.7,4.8,19.8,72.6],[0.3,1.8,8.1,23.9,66.0]]},"flags":{},"prev":{"T|Y_GE16":[1.9,12.8,22.7,27.0,35.5],"T|Y16-24":[0.5,4.9,16.5,27.6,50.5],"T|Y25-64":[2.3,15.7,26.9,27.0,28.0],"T|Y_GE65":[1.4,8.8,14.2,26.8,48.8],"M|Y_GE16":[3.7,23.6,31.7,21.7,19.4],"M|Y16-24":[0.9,8.0,21.5,28.8,40.8],"M|Y25-64":[4.3,27.4,35.6,19.0,13.7],"M|Y_GE65":[3.2,19.8,24.5,26.5,26.1],"F|Y_GE16":[0.2,2.8,14.4,32.1,50.5],"F|Y16-24":[0.0,1.7,11.1,26.4,60.9],"F|Y25-64":[0.3,3.6,18.1,35.3,42.7],"F|Y_GE65":[0.2,1.4,7.3,27.0,64.1]}}},"RS":{"name":"Serbia","eu":false,"tob":{"v":{"T|Y_GE16":[[26.6,1.8,0.5,0.7,70.4],[25.7,2.6,0.9,0.6,70.2],[26.9,1.5,0.4,0.7,70.5]],"T|Y16-24":[[12.6,1.5,0.6,0.5,84.8],[16.0,2.7,0.5,0.0,80.8],[11.5,1.1,0.6,0.7,86.1]],"T|Y25-64":[[32.8,1.9,0.6,0.8,63.9],[33.9,3.2,1.3,0.7,60.9],[32.5,1.6,0.4,0.8,64.7]],"T|Y_GE65":[[18.1,1.5,0.3,0.5,79.5],[16.6,1.6,0.5,0.5,80.7],[18.8,1.4,0.3,0.6,79.0]],"M|Y_GE16":[[31.6,1.6,0.6,0.8,65.5],[33.3,2.4,1.1,0.6,62.6],[31.1,1.4,0.4,0.8,66.3]],"M|Y16-24":[[15.5,1.3,0.8,0.3,82.1],[24.3,3.2,1.2,0.0,71.4],[13.0,0.8,0.7,0.4,85.1]],"M|Y25-64":[[38.1,1.7,0.6,0.9,58.7],[40.3,2.2,1.3,0.7,55.6],[37.6,1.5,0.5,0.9,59.4]],"M|Y_GE65":[[21.6,1.6,0.3,0.6,75.8],[23.5,2.4,0.8,0.6,72.7],[20.9,1.3,0.1,0.7,77.1]],"F|Y_GE16":[[22.1,1.9,0.4,0.6,75.0],[19.3,2.7,0.7,0.6,76.7],[23.0,1.6,0.4,0.6,74.4]],"F|Y16-24":[[9.5,1.7,0.4,0.7,87.7],[9.0,2.2,0.0,0.0,88.7],[9.7,1.5,0.6,0.9,87.4]],"F|Y25-64":[[27.5,2.2,0.5,0.6,69.1],[27.5,4.2,1.2,0.7,66.4],[27.5,1.7,0.3,0.6,69.8]],"F|Y_GE65":[[15.5,1.4,0.4,0.5,82.3],[12.1,1.1,0.4,0.5,86.0],[17.1,1.5,0.4,0.5,80.5]]},"flags":{},"prev":{"T|Y_GE16":[24.8,2.7,1.2,1.3,70.1],"T|Y16-24":[12.6,1.4,0.9,0.8,84.3],"T|Y25-64":[31.1,3.4,1.5,1.5,62.6],"T|Y_GE65":[15.0,1.5,0.5,0.9,82.1],"M|Y_GE16":[30.1,3.1,1.4,1.4,64.0],"M|Y16-24":[17.2,2.0,1.2,1.3,78.4],"M|Y25-64":[36.4,3.8,1.7,1.6,56.4],"M|Y_GE65":[18.6,1.7,0.8,0.9,78.1],"F|Y_GE16":[20.0,2.2,0.9,1.1,75.7],"F|Y16-24":[8.0,0.9,0.6,0.2,90.3],"F|Y25-64":[25.8,2.9,1.3,1.3,68.7],"F|Y_GE65":[12.3,1.4,0.4,1.0,85.0]}},"alc":{"v":{"T|Y_GE16":[[1.9,5.6,13.5,22.2,56.9],[2.6,4.5,10.0,15.5,67.4],[1.6,5.9,14.5,24.3,53.7]],"T|Y16-24":[[0.3,3.5,12.2,17.8,66.2],[0.2,2.8,10.7,15.4,71.0],[0.3,3.7,12.7,18.6,64.7]],"T|Y25-64":[[1.7,6.2,15.9,25.6,50.7],[3.1,5.1,10.8,18.6,62.4],[1.4,6.5,17.1,27.3,47.7]],"T|Y_GE65":[[2.8,4.9,8.6,16.4,67.2],[2.7,4.1,8.6,11.0,73.6],[2.9,5.3,8.6,18.7,64.5]],"M|Y_GE16":[[3.4,9.8,21.2,24.7,40.8],[5.0,8.5,17.5,19.1,49.9],[3.0,10.2,22.3,26.4,38.2]],"M|Y16-24":[[0.6,6.5,15.9,21.4,55.6],[0.4,6.1,15.5,19.0,58.9],[0.6,6.6,16.0,22.1,54.7]],"M|Y25-64":[[3.1,10.8,23.9,26.4,35.8],[5.6,9.1,17.6,19.6,48.1],[2.4,11.2,25.5,28.1,32.8]],"M|Y_GE65":[[5.7,8.8,16.6,21.8,47.1],[5.5,8.1,18.2,18.1,50.1],[5.8,9.0,16.0,23.3,45.9]],"F|Y_GE16":[[0.4,1.6,6.3,19.9,71.8],[0.6,1.1,3.5,12.5,82.2],[0.4,1.8,7.2,22.3,68.4]],"F|Y16-24":[[0.0,0.3,8.2,13.9,77.6],[0.0,0.0,6.6,12.3,81.1],[0.0,0.4,8.8,14.6,76.2]],"F|Y25-64":[[0.4,1.6,7.8,24.7,65.5],[0.5,1.1,3.9,17.5,76.9],[0.3,1.8,8.7,26.5,62.7]],"F|Y_GE65":[[0.7,2.1,2.7,12.3,82.2],[0.9,1.5,2.2,6.4,89.1],[0.6,2.4,2.9,15.1,79.0]]},"flags":{},"prev":{"T|Y_GE16":[1.5,5.8,14.9,22.5,55.4],"T|Y16-24":[0.3,3.4,15.2,17.1,64.0],"T|Y25-64":[1.5,6.5,17.0,26.5,48.5],"T|Y_GE65":[1.9,5.2,9.7,15.1,68.1],"M|Y_GE16":[2.8,10.8,23.7,27.7,34.9],"M|Y16-24":[0.5,5.3,23.1,20.7,50.4],"M|Y25-64":[2.8,11.8,26.1,30.2,29.1],"M|Y_GE65":[4.0,10.7,17.5,23.9,43.9],"F|Y_GE16":[0.2,1.2,6.7,17.7,74.3],"F|Y16-24":[0.1,1.4,7.1,13.5,77.8],"F|Y25-64":[0.2,1.1,8.0,22.8,67.9],"F|Y_GE65":[0.3,1.2,3.9,8.6,86.0]}}},"SE":{"name":"Sweden","eu":true,"tob":{"v":{"T|Y_GE16":[[23.9,1.8,2.6,6.2,65.4],[28.3,2.0,2.3,5.5,61.8],[22.9,1.8,2.7,6.4,66.3]],"T|Y16-24":[[23.6,2.2,7.7,16.0,50.5],[24.7,1.8,8.2,12.7,52.6],[23.3,2.4,7.5,17.2,49.7]],"T|Y25-64":[[27.2,2.1,2.4,6.5,61.8],[32.5,2.3,1.2,4.7,59.3],[25.9,2.1,2.7,6.9,62.4]],"T|Y_GE65":[[16.0,0.9,0.7,0.9,81.5],[16.3,1.3,0.7,0.8,80.8],[15.9,0.8,0.7,0.9,81.6]],"M|Y_GE16":[[31.5,1.6,2.7,7.0,57.2],[35.9,1.7,1.8,5.9,54.6],[30.5,1.6,2.9,7.2,57.8]],"M|Y16-24":[[27.7,2.0,6.2,16.6,47.6],[28.0,0.0,5.9,13.7,52.4],[27.6,2.7,6.2,17.6,45.9]],"M|Y25-64":[[35.5,1.9,2.7,7.2,52.7],[40.3,2.3,1.2,5.2,51.1],[34.4,1.8,3.1,7.7,53.0]],"M|Y_GE65":[[22.8,0.8,1.0,1.1,74.3],[25.1,1.0,0.0,0.0,73.9],[22.5,0.8,1.1,1.3,74.3]],"F|Y_GE16":[[16.3,2.0,2.5,5.5,73.7],[20.6,2.3,2.9,5.0,69.2],[15.3,1.9,2.5,5.6,74.7]],"F|Y16-24":[[19.3,2.5,9.3,15.3,53.6],[21.4,3.5,10.5,11.7,52.8],[18.4,2.0,8.9,16.7,53.9]],"F|Y25-64":[[18.5,2.4,2.1,5.7,71.3],[23.8,2.2,1.2,4.2,68.5],[17.3,2.4,2.4,6.0,72.0]],"F|Y_GE65":[[10.0,1.0,0.5,0.7,87.9],[10.0,1.6,1.3,1.4,85.8],[10.0,0.9,0.4,0.6,88.2]]},"flags":{},"prev":{"T|Y_GE16":[22.9,1.8,1.9,5.6,67.8],"T|Y16-24":[24.1,2.7,4.4,14.6,54.3],"T|Y25-64":[26.0,2.0,2.0,5.8,64.3],"T|Y_GE65":[14.8,0.8,0.4,1.2,82.9],"M|Y_GE16":[30.6,2.1,1.8,6.4,59.1],"M|Y16-24":[31.4,3.4,3.1,12.4,49.6],"M|Y25-64":[34.3,2.4,1.9,7.2,54.1],"M|Y_GE65":[20.1,0.7,0.6,1.1,77.5],"F|Y_GE16":[15.2,1.4,2.0,4.9,76.5],"F|Y16-24":[16.0,1.9,5.8,17.0,59.4],"F|Y25-64":[17.3,1.5,2.1,4.3,74.8],"F|Y_GE65":[10.0,0.9,0.2,1.2,87.6]}},"alc":{"v":{"T|Y_GE16":[[1.2,20.1,31.5,25.1,22.2],[1.3,10.0,19.4,27.0,42.3],[1.2,22.3,34.1,24.6,17.7]],"T|Y16-24":[[0.0,8.5,33.6,29.0,28.9],[0.0,11.1,25.8,25.4,37.8],[0.0,7.6,36.5,30.3,25.6]],"T|Y25-64":[[0.6,17.7,32.9,26.9,21.9],[1.3,8.6,18.2,29.8,42.0],[0.4,19.8,36.3,26.2,17.3]],"T|Y_GE65":[[3.3,31.6,26.8,18.7,19.6],[2.5,14.1,17.3,17.9,48.2],[3.4,34.1,28.1,18.8,15.7]],"M|Y_GE16":[[1.6,23.4,32.2,22.6,20.3],[1.6,11.9,20.7,25.8,40.1],[1.6,25.9,34.7,21.8,15.9]],"M|Y16-24":[[0.0,10.4,30.1,28.4,31.0],[0.0,14.5,22.3,22.7,40.5],[0.0,9.0,32.9,30.4,27.7]],"M|Y25-64":[[0.8,20.6,34.8,24.2,19.6],[1.5,10.3,20.8,29.1,38.3],[0.7,23.1,38.1,23.0,15.1]],"M|Y_GE65":[[4.6,37.6,26.1,15.1,16.5],[3.7,16.1,18.2,13.9,48.2],[4.7,40.3,27.1,15.3,12.6]],"F|Y_GE16":[[0.8,16.8,30.8,27.6,24.1],[1.0,8.1,18.1,28.3,44.5],[0.7,18.7,33.5,27.4,19.6]],"F|Y16-24":[[0.0,6.5,37.3,29.6,26.6],[0.0,7.6,29.2,28.1,35.1],[0.0,6.0,40.4,30.2,23.3]],"F|Y25-64":[[0.4,14.6,31.0,29.7,24.3],[1.1,6.8,15.3,30.6,46.1],[0.2,16.4,34.5,29.5,19.4]],"F|Y_GE65":[[2.1,26.3,27.4,21.8,22.3],[1.6,12.5,16.7,20.9,48.2],[2.1,28.4,29.0,22.0,18.5]]},"flags":{},"prev":{"T|Y_GE16":[1.7,23.8,30.9,22.7,20.9],"T|Y16-24":[0.0,9.9,29.7,31.2,29.3],"T|Y25-64":[0.8,23.4,33.0,23.1,19.7],"T|Y_GE65":[5.1,31.2,26.0,17.9,19.9],"M|Y_GE16":[2.4,27.7,32.1,20.8,17.0],"M|Y16-24":[0.0,10.2,30.3,31.5,28.0],"M|Y25-64":[1.1,27.9,34.4,21.4,15.2],"M|Y_GE65":[7.2,36.4,26.6,13.5,16.3],"F|Y_GE16":[1.1,19.8,29.7,24.7,24.7],"F|Y16-24":[0.0,9.5,29.1,30.8,30.7],"F|Y25-64":[0.5,18.9,31.6,24.8,24.3],"F|Y_GE65":[3.2,26.6,25.4,21.7,23.1]}}},"SI":{"name":"Slovenia","eu":true,"tob":{"v":{"T|Y_GE16":[[17.3,2.5,1.1,1.1,78.0],[22.3,3.2,0.9,1.0,72.6],[16.3,2.4,1.1,1.1,79.0]],"T|Y16-24":[[10.0,2.5,1.8,1.8,83.9],[14.8,3.2,0.8,2.1,79.1],[9.6,2.4,1.9,1.7,84.3]],"T|Y25-64":[[20.9,3.1,1.2,1.2,73.5],[31.1,4.9,1.3,1.1,61.7],[19.4,2.8,1.2,1.3,75.2]],"T|Y_GE65":[[11.2,1.2,0.4,0.6,86.6],[13.1,1.3,0.5,0.9,84.2],[10.6,1.1,0.4,0.4,87.5]],"M|Y_GE16":[[19.8,2.6,1.2,1.3,75.1],[28.8,3.2,0.9,1.1,66.0],[18.3,2.5,1.2,1.3,76.7]],"M|Y16-24":[[10.8,2.7,1.5,2.3,82.6],[19.3,1.7,0,3.6,75.4],[9.9,2.8,1.7,2.2,83.4]],"M|Y25-64":[[24.4,3.2,1.4,1.3,69.6],[38.5,4.5,1.2,0.5,55.2],[22.3,3.0,1.4,1.4,71.8]],"M|Y_GE65":[[10.7,0.8,0.4,0.7,87.4],[13.9,1.3,0.5,1.5,82.7],[9.8,0.6,0.4,0.5,88.6]],"F|Y_GE16":[[14.8,2.5,1.0,0.9,80.8],[16.7,3.2,0.9,1.0,78.2],[14.4,2.3,1.0,0.9,81.4]],"F|Y16-24":[[9.3,2.2,2.2,1.2,85.2],[8.5,5.2,2.0,0,84.3],[9.3,2.0,2.2,1.3,85.2]],"F|Y25-64":[[17.1,3.0,1.1,1.2,77.7],[22.4,5.3,1.3,1.7,69.2],[16.3,2.7,1.0,1.1,78.9]],"F|Y_GE65":[[11.7,1.5,0.4,0.4,86.0],[12.6,1.3,0.6,0.5,85.1],[11.2,1.6,0.4,0.4,86.4]]},"flags":{"M|Y16-24|1|0":"u","M|Y16-24|1|1":"u","M|Y16-24|1|2":"u","M|Y16-24|1|3":"u","M|Y16-24|1|4":"u","F|Y16-24|1|0":"u","F|Y16-24|1|1":"u","F|Y16-24|1|2":"u","F|Y16-24|1|3":"u","F|Y16-24|1|4":"u"},"prev":{"T|Y_GE16":[17.9,2.5,1.5,1.0,77.2],"T|Y16-24":[11.6,3.7,2.2,1.5,81.0],"T|Y25-64":[21.6,2.9,1.7,1.1,72.7],"T|Y_GE65":[9.9,1.0,0.5,0.4,88.1],"M|Y_GE16":[21.1,2.6,1.5,1.0,73.8],"M|Y16-24":[15.6,3.9,3.1,1.9,75.4],"M|Y25-64":[24.8,3.0,1.5,1.0,69.7],"M|Y_GE65":[11.3,0.5,0.4,0.7,87.0],"F|Y_GE16":[14.6,2.4,1.5,1.0,80.5],"F|Y16-24":[7.3,3.4,1.2,1.1,87.0],"F|Y25-64":[18.1,2.7,1.9,1.3,76.0],"F|Y_GE65":[8.8,1.4,0.6,0.2,89.0]}},"alc":{"v":{"T|Y_GE16":[[2.9,10.4,24.2,32.9,29.7],[3.8,8.3,16.2,29.3,42.4],[2.7,10.7,25.7,33.6,27.3]],"T|Y16-24":[[0.0,3.7,24.6,39.4,32.3],[0.0,0.0,24.1,47.1,28.8],[0.0,4.0,24.6,38.8,32.6]],"T|Y25-64":[[1.9,10.5,26.9,34.2,26.6],[3.0,8.8,18.9,27.6,41.7],[1.8,10.7,28.1,35.1,24.4]],"T|Y_GE65":[[6.2,12.5,17.5,27.4,36.4],[5.2,8.6,12.3,29.2,44.7],[6.6,13.9,19.5,26.7,33.4]],"M|Y_GE16":[[4.5,15.2,28.2,28.4,23.7],[6.9,12.3,20.5,25.7,34.6],[4.0,15.7,29.6,28.9,21.8]],"M|Y16-24":[[0.0,5.0,29.5,35.9,29.5],[0.0,0.0,27.4,49.4,23.2],[0.0,5.6,29.7,34.5,30.2]],"M|Y25-64":[[3.2,15.1,30.8,29.5,21.4],[5.0,11.9,22.8,25.4,34.9],[2.9,15.6,32.0,30.2,19.3]],"M|Y_GE65":[[10.0,19.6,20.5,22.1,27.8],[11.4,15.0,15.4,22.1,36.1],[9.6,20.9,21.9,22.0,25.5]],"F|Y_GE16":[[1.3,5.5,20.1,37.4,35.8],[1.1,5.0,12.5,32.3,49.1],[1.3,5.6,21.7,38.4,33.0]],"F|Y16-24":[[0.0,2.2,19.3,43.3,35.2],[0.0,0.0,19.4,43.8,36.8],[0.0,2.4,19.2,43.2,35.1]],"F|Y25-64":[[0.5,5.4,22.6,39.2,32.2],[0.7,5.2,14.2,30.3,49.6],[0.5,5.4,23.8,40.5,29.8]],"F|Y_GE65":[[3.1,6.7,15.1,31.7,43.4],[1.6,5.1,10.6,33.1,49.5],[3.8,7.4,17.2,31.1,40.6]]},"flags":{"M|Y16-24|1|0":"u","M|Y16-24|1|1":"u","M|Y16-24|1|2":"u","M|Y16-24|1|3":"u","M|Y16-24|1|4":"u","F|Y16-24|1|0":"u","F|Y16-24|1|1":"u","F|Y16-24|1|2":"u","F|Y16-24|1|3":"u","F|Y16-24|1|4":"u"},"prev":{"T|Y_GE16":[3.6,13.1,25.0,31.5,26.7],"T|Y16-24":[0.2,6.1,25.8,37.6,30.3],"T|Y25-64":[2.3,14.5,27.6,31.6,24.0],"T|Y_GE65":[8.9,12.4,17.2,28.6,33.0],"M|Y_GE16":[6.0,20.0,28.8,24.7,20.6],"M|Y16-24":[0.5,8.9,32.6,33.7,24.3],"M|Y25-64":[4.0,21.3,31.2,24.2,19.3],"M|Y_GE65":[15.5,21.1,18.8,21.8,22.8],"F|Y_GE16":[1.3,6.3,21.2,38.3,32.9],"F|Y16-24":[0.0,3.0,18.3,41.8,36.9],"F|Y25-64":[0.5,7.1,23.8,39.7,29.0],"F|Y_GE65":[3.7,5.6,15.9,33.8,40.9]}}},"SK":{"name":"Slovakia","eu":true,"tob":{"v":{"T|Y_GE16":[[16.3,3.6,2.5,2.4,75.2],[20.9,3.4,1.4,1.5,72.8],[15.4,3.7,2.7,2.6,75.7]],"T|Y16-24":[[7.4,4.3,3.7,1.7,83.0],[17.3,2.4,1.7,0.1,78.5],[4.8,4.7,4.2,2.1,84.1]],"T|Y25-64":[[19.6,4.0,2.9,2.9,70.6],[24.1,3.9,1.7,1.9,68.5],[18.7,4.1,3.1,3.1,71.0]],"T|Y_GE65":[[10.5,2.2,0.8,1.2,85.4],[11.1,2.5,0.1,1.2,85.2],[10.4,2.1,0.8,1.2,85.4]],"M|Y_GE16":[[23.0,4.8,3.6,3.3,65.3],[29.3,3.3,1.6,2.5,63.2],[21.9,5.0,4.0,3.4,65.7]],"M|Y16-24":[[8.8,4.0,6.0,2.0,79.1],[23.2,2.6,2.1,0.1,72.0],[4.7,4.5,7.1,2.6,81.2]],"M|Y25-64":[[27.3,5.4,3.9,3.8,59.7],[33.5,3.6,1.8,3.2,58.0],[26.2,5.7,4.2,3.9,60.0]],"M|Y_GE65":[[15.4,2.8,1.3,2.3,78.2],[14.2,2.8,0.2,2.2,80.6],[15.5,2.8,1.5,2.3,78.0]],"F|Y_GE16":[[10.0,2.6,1.5,1.6,84.4],[13.3,3.5,1.2,0.6,81.4],[9.3,2.4,1.5,1.8,85.0]],"F|Y16-24":[[6.0,4.5,1.2,1.3,87.0],[10.0,2.1,1.2,0.0,86.6],[5.0,5.0,1.3,1.6,87.1]],"F|Y25-64":[[11.7,2.7,1.9,2.0,81.7],[15.2,4.1,1.6,0.6,78.5],[11.0,2.4,2.0,2.3,82.3]],"F|Y_GE65":[[7.1,1.7,0.4,0.5,90.3],[9.3,2.3,0.0,0.7,87.7],[6.8,1.6,0.4,0.5,90.7]]},"flags":{},"prev":{"T|Y_GE16":[18.1,3.5,2.6,2.2,73.6],"T|Y16-24":[10.7,3.2,2.7,1.8,81.6],"T|Y25-64":[21.6,3.6,2.9,2.7,69.1],"T|Y_GE65":[10.6,3.0,1.4,1.0,84.0],"M|Y_GE16":[26.2,4.8,4.0,3.0,62.0],"M|Y16-24":[16.0,5.2,4.0,1.9,72.9],"M|Y25-64":[29.9,4.5,4.4,3.5,57.7],"M|Y_GE65":[17.6,5.7,2.5,1.5,72.7],"F|Y_GE16":[10.5,2.2,1.3,1.6,84.4],"F|Y16-24":[5.5,1.1,1.5,1.7,90.2],"F|Y25-64":[13.1,2.8,1.5,1.9,80.8],"F|Y_GE65":[5.7,1.2,0.7,0.6,91.8]}},"alc":{"v":{"T|Y_GE16":[[1.8,6.2,18.8,37.4,35.9],[1.6,5.5,16.8,29.6,46.4],[1.8,6.3,19.2,38.8,33.9]],"T|Y16-24":[[0.2,2.6,10.5,24.8,61.9],[0.9,1.6,9.2,26.5,61.9],[0.0,2.9,10.8,24.3,61.9]],"T|Y25-64":[[2.0,7.2,23.1,41.2,26.4],[2.1,6.1,20.4,33.0,38.4],[2.0,7.5,23.6,42.8,24.1]],"T|Y_GE65":[[1.8,4.5,10.0,31.7,52.0],[0.4,6.5,8.4,18.8,65.8],[2.0,4.3,10.2,33.4,50.1]],"M|Y_GE16":[[3.3,10.3,25.5,36.1,24.8],[2.4,9.3,26.2,26.7,35.3],[3.4,10.4,25.4,37.8,22.9]],"M|Y16-24":[[0.0,4.4,15.1,26.2,54.2],[0.0,2.8,14.8,23.7,58.6],[0.0,4.9,15.2,27.0,52.9]],"M|Y25-64":[[3.6,11.5,29.9,37.8,17.2],[3.2,10.3,31.6,27.4,27.5],[3.6,11.8,29.5,39.8,15.3]],"M|Y_GE65":[[4.2,8.9,15.6,35.5,35.8],[1.2,12.1,10.9,26.8,49.0],[4.5,8.5,16.1,36.5,34.3]],"F|Y_GE16":[[0.3,2.3,12.6,38.6,46.1],[0.9,2.2,8.3,32.2,56.4],[0.2,2.4,13.5,39.7,44.2]],"F|Y16-24":[[0.4,0.8,5.6,23.3,69.9],[2.0,0.0,2.1,30.0,65.9],[0.0,1.0,6.5,21.7,70.8]],"F|Y25-64":[[0.4,2.9,16.3,44.7,35.7],[1.1,2.1,9.7,38.3,48.7],[0.3,3.1,17.6,45.9,33.1]],"F|Y_GE65":[[0.2,1.5,6.2,29.1,63.1],[0.0,3.4,7.1,14.4,75.1],[0.2,1.2,6.0,31.3,61.3]]},"flags":{},"prev":{"T|Y_GE16":[1.9,9.8,21.0,35.6,31.7],"T|Y16-24":[0.6,5.1,15.8,25.9,52.6],"T|Y25-64":[2.0,11.4,24.7,38.7,23.3],"T|Y_GE65":[2.1,7.2,11.7,30.4,48.6],"M|Y_GE16":[3.3,16.0,28.9,31.1,20.8],"M|Y16-24":[1.1,8.9,21.8,22.9,45.2],"M|Y25-64":[3.4,17.6,32.2,32.0,14.9],"M|Y_GE65":[4.3,13.7,20.3,32.1,29.6],"F|Y_GE16":[0.6,4.1,13.5,39.9,41.9],"F|Y16-24":[0.1,1.3,9.7,28.8,60.1],"F|Y25-64":[0.6,5.1,17.0,45.5,31.7],"F|Y_GE65":[0.6,2.7,5.7,29.3,61.8]}}},"TR":{"name":"Türkiye","eu":false,"tob":{"v":{"T|Y_GE16":[[29.6,1.9,0.7,0.3,67.6],[26.3,1.7,0.6,0.2,71.2],[30.8,1.9,0.8,0.3,66.2]],"T|Y16-24":[[23.1,1.8,0.5,0.2,74.4],[19.9,1.6,0.6,0.0,77.9],[24.6,1.9,0.5,0.3,72.8]],"T|Y25-64":[[34.5,2.0,0.9,0.3,62.3],[32.1,1.9,0.7,0.2,65.1],[35.3,2.1,1.0,0.3,61.4]],"T|Y_GE65":[[12.9,1.2,0.3,0.2,85.4],[11.5,1.0,0.3,0.3,86.9],[13.6,1.3,0.2,0.2,84.6]],"M|Y_GE16":[[43.6,2.2,0.8,0.3,53.1],[43.4,2.1,0.7,0.2,53.6],[43.7,2.2,0.9,0.3,52.9]],"M|Y16-24":[[35.5,2.1,0.7,0.3,61.4],[33.1,2.0,0.9,0.0,64.1],[36.5,2.1,0.7,0.4,60.3]],"M|Y25-64":[[49.5,2.3,0.9,0.3,47.0],[51.6,2.3,0.7,0.2,45.1],[48.8,2.3,1.0,0.3,47.6]],"M|Y_GE65":[[22.4,1.9,0.5,0.4,74.8],[23.0,1.8,0.5,0.6,74.1],[22.1,1.9,0.5,0.3,75.1]],"F|Y_GE16":[[15.8,1.5,0.7,0.2,81.7],[12.9,1.4,0.5,0.2,85.0],[17.1,1.6,0.7,0.3,80.3]],"F|Y16-24":[[9.8,1.5,0.2,0.2,88.3],[7.8,1.3,0.3,0.0,90.5],[10.8,1.6,0.2,0.2,87.1]],"F|Y25-64":[[19.6,1.7,0.9,0.3,77.5],[16.9,1.6,0.7,0.2,80.6],[20.7,1.8,1.0,0.3,76.3]],"F|Y_GE65":[[5.2,0.7,0.1,0.1,93.9],[3.4,0.5,0.1,0.1,95.9],[6.2,0.8,0.0,0.2,92.9]]},"flags":{},"prev":{"T|Y_GE16":[28.2,1.5,0.6,0.2,69.5],"T|Y16-24":[22.4,1.6,0.4,0.2,75.5],"T|Y25-64":[32.8,1.7,0.8,0.1,64.6],"T|Y_GE65":[11.3,0.6,0.2,0.2,87.6],"M|Y_GE16":[42.5,1.7,0.8,0.2,54.8],"M|Y16-24":[35.2,2.0,0.5,0.2,62.0],"M|Y25-64":[48.0,1.8,0.9,0.2,49.1],"M|Y_GE65":[19.8,1.0,0.4,0.3,78.5],"F|Y_GE16":[14.2,1.3,0.5,0.1,83.8],"F|Y16-24":[8.9,1.1,0.4,0.1,89.5],"F|Y25-64":[17.5,1.6,0.7,0.1,80.1],"F|Y_GE65":[4.5,0.3,0.1,0.2,94.9]}},"alc":{"v":{"T|Y_GE16":[[0.5,2.0,4.6,4.0,89.0],[0.3,0.8,2.0,1.8,95.1],[0.6,2.4,5.6,4.8,86.6]],"T|Y16-24":[[0.3,1.2,2.9,2.7,93.0],[0.2,0.4,2.0,1.5,95.9],[0.3,1.5,3.3,3.2,91.6]],"T|Y25-64":[[0.5,2.4,5.6,4.7,86.8],[0.3,1.0,2.4,2.2,94.1],[0.6,2.9,6.7,5.5,84.4]],"T|Y_GE65":[[0.5,0.9,1.8,1.8,95.0],[0.2,0.5,0.7,0.6,98.0],[0.7,1.2,2.3,2.3,93.5]],"M|Y_GE16":[[0.8,3.1,7.0,5.7,83.4],[0.5,1.3,3.2,3.1,91.9],[0.9,3.7,8.2,6.5,80.6]],"M|Y16-24":[[0.5,1.5,4.5,3.7,89.9],[0.4,0.3,3.0,2.3,93.9],[0.5,2.0,5.0,4.2,88.2]],"M|Y25-64":[[0.8,3.7,8.3,6.6,80.5],[0.5,1.7,3.7,3.7,90.3],[0.9,4.3,9.6,7.4,77.7]],"M|Y_GE65":[[0.9,1.8,3.4,3.3,90.6],[0.4,1.0,1.3,1.4,95.8],[1.1,2.1,4.3,4.1,88.4]],"F|Y_GE16":[[0.2,0.9,2.3,2.3,94.4],[0.1,0.4,1.1,0.8,97.7],[0.2,1.1,2.8,2.9,93.0]],"F|Y16-24":[[0.1,0.8,1.3,1.6,96.3],[0.0,0.5,1.0,0.7,97.8],[0.2,0.9,1.4,2.0,95.5]],"F|Y25-64":[[0.2,1.0,2.9,2.8,93.1],[0.1,0.4,1.4,1.0,97.1],[0.2,1.3,3.5,3.5,91.5]],"F|Y_GE65":[[0.2,0.3,0.5,0.6,98.5],[0.1,0.1,0.2,0.1,99.6],[0.3,0.3,0.6,0.8,97.9]]},"flags":{},"prev":{"T|Y_GE16":[0.6,1.8,4.0,3.8,89.8],"T|Y16-24":[0.2,1.2,3.1,3.0,92.5],"T|Y25-64":[0.6,2.2,4.8,4.4,88.0],"T|Y_GE65":[0.6,0.8,1.4,1.5,95.7],"M|Y_GE16":[0.9,3.0,6.3,5.3,84.5],"M|Y16-24":[0.2,1.8,4.5,4.1,89.4],"M|Y25-64":[1.0,3.5,7.3,6.1,82.1],"M|Y_GE65":[1.2,1.7,2.8,2.5,91.8],"F|Y_GE16":[0.2,0.7,1.9,2.3,95.0],"F|Y16-24":[0.1,0.6,1.5,1.9,95.8],"F|Y25-64":[0.2,0.8,2.3,2.7,93.9],"F|Y_GE65":[0.1,0.1,0.3,0.6,98.9]}}}},"eu27":{"tob":{"v":{"T|Y_GE16":[[16.5,2.7,1.4,1.8,77.5],[19.9,3.3,1.6,1.7,73.6],[15.7,2.6,1.4,1.8,78.6]],"T|Y16-24":[[12.1,3.7,2.4,3.0,78.8],[12.8,4.0,2.7,3.1,77.4],[11.8,3.7,2.3,2.9,79.3]],"T|Y25-64":[[20.4,3.1,1.6,2.1,72.8],[25.1,3.7,1.7,1.8,67.8],[19.2,2.9,1.6,2.2,74.1]],"T|Y_GE65":[[9.1,1.4,0.6,0.7,88.2],[10.9,1.8,0.7,0.8,85.8],[8.7,1.3,0.6,0.7,88.7]],"M|Y_GE16":[[20.8,3.3,1.7,2.2,72.0],[26.2,4.1,1.9,2.3,65.6],[19.5,3.1,1.7,2.2,73.6]],"M|Y16-24":[[14.4,4.6,2.5,3.2,75.4],[14.6,5.0,3.0,3.8,73.5],[14.3,4.4,2.3,3.0,76.1]],"M|Y25-64":[[25.3,3.6,1.9,2.5,66.7],[32.2,4.3,1.9,2.3,59.3],[23.7,3.5,1.9,2.6,68.4]],"M|Y_GE65":[[11.6,1.8,0.8,0.9,84.9],[15.7,2.5,1.0,1.0,79.8],[10.8,1.6,0.8,0.9,85.8]],"F|Y_GE16":[[12.6,2.2,1.2,1.4,82.7],[14.7,2.6,1.3,1.3,80.1],[12.0,2.0,1.1,1.5,83.4]],"F|Y16-24":[[9.7,2.9,2.3,2.7,82.4],[11.1,2.9,2.4,2.5,81.1],[9.1,2.9,2.3,2.8,82.9]],"F|Y25-64":[[15.6,2.5,1.3,1.7,78.9],[18.6,3.1,1.5,1.3,75.4],[14.8,2.4,1.3,1.8,79.8]],"F|Y_GE65":[[7.2,1.1,0.4,0.5,90.7],[8.2,1.3,0.5,0.7,89.3],[7.0,1.1,0.4,0.5,91.1]]},"flags":{},"prev":{"T|Y_GE16":[17.5,2.9,1.4,1.6,76.6],"T|Y16-24":[12.3,3.5,2.2,2.7,79.3],"T|Y25-64":[21.8,3.2,1.6,1.8,71.5],"T|Y_GE65":[9.0,1.7,0.7,0.7,87.9],"M|Y_GE16":[22.2,3.4,1.7,2.0,70.7],"M|Y16-24":[15.2,3.8,2.5,2.9,75.5],"M|Y25-64":[27.0,3.7,1.9,2.2,65.2],"M|Y_GE65":[12.1,2.2,1.0,0.9,83.8],"F|Y_GE16":[13.1,2.4,1.1,1.3,82.0],"F|Y16-24":[9.3,3.1,1.8,2.5,83.2],"F|Y25-64":[16.7,2.8,1.3,1.5,77.7],"F|Y_GE65":[6.6,1.3,0.5,0.5,91.1]}},"alc":{"v":{"T|Y_GE16":[[4.8,19.2,21.8,20.7,33.5],[4.1,13.0,16.4,19.0,47.5],[5.0,20.8,23.2,21.1,29.9]],"T|Y16-24":[[0.8,13.1,22.5,19.2,44.4],[0.8,9.9,18.6,17.3,53.3],[0.7,14.2,23.9,19.9,41.2]],"T|Y25-64":[[3.8,21.2,24.4,22.0,28.5],[3.9,14.6,17.7,20.3,43.5],[3.8,22.9,26.1,22.5,24.8]],"T|Y_GE65":[[8.9,16.7,15.4,18.1,40.9],[6.3,10.8,11.9,16.7,54.4],[9.5,18.1,16.3,18.4,37.7]],"M|Y_GE16":[[7.3,25.0,24.2,18.0,25.5],[6.7,18.5,19.2,17.2,38.4],[7.4,26.6,25.3,18.2,22.5]],"M|Y16-24":[[1.1,16.7,23.1,17.7,41.4],[1.4,13.0,19.0,16.0,50.6],[1.0,18.0,24.5,18.2,38.3]],"M|Y25-64":[[5.8,27.2,26.5,18.8,21.6],[6.5,20.0,20.3,17.9,35.3],[5.7,29.0,28.0,19.0,18.4]],"M|Y_GE65":[[14.3,22.9,18.2,16.1,28.4],[11.6,17.8,15.7,15.7,39.2],[14.8,23.9,18.7,16.2,26.4]],"F|Y_GE16":[[2.5,13.7,19.7,23.2,40.9],[1.9,8.5,14.1,20.5,55.0],[2.7,15.2,21.2,24.0,37.0]],"F|Y16-24":[[0.4,9.2,21.9,20.8,47.6],[0.2,7.0,18.2,18.6,55.9],[0.4,10.1,23.4,21.7,44.4]],"F|Y25-64":[[1.8,15.3,22.3,25.3,35.3],[1.6,9.7,15.4,22.5,50.8],[1.9,16.8,24.1,26.0,31.2]],"F|Y_GE65":[[4.7,11.9,13.3,19.6,50.5],[3.3,6.7,9.6,17.2,63.2],[5.1,13.3,14.3,20.3,47.0]]},"flags":{},"prev":{"T|Y_GE16":[6.7,21.8,21.6,18.7,31.2],"T|Y16-24":[1.2,16.8,23.8,18.1,40.1],"T|Y25-64":[5.6,24.6,24.2,19.4,26.2],"T|Y_GE65":[11.5,17.0,14.3,17.3,39.8],"M|Y_GE16":[10.1,28.4,23.5,15.7,22.4],"M|Y16-24":[1.5,20.7,24.6,16.4,36.8],"M|Y25-64":[8.4,31.3,25.7,15.7,18.8],"M|Y_GE65":[18.6,23.9,16.8,15.1,25.7],"F|Y_GE16":[3.5,15.8,19.8,21.5,39.4],"F|Y16-24":[0.8,12.8,23.0,19.9,43.6],"F|Y25-64":[2.8,18.1,22.7,22.9,33.5],"F|Y_GE65":[6.0,11.7,12.4,19.1,50.8]}}}};
+const STEP = ["every day", "every week", "every month", "less often", "never"]; // as in the tooltip
+const HABIT = { tob: "Tobacco or related products", alc: "Alcohol" };
+const SEXW = { T: "people", M: "men", F: "women" };
+const AGEW = { Y_GE16: "aged 16+", "Y16-24": "aged 16–24", "Y25-64": "aged 25–64", Y_GE65: "aged 65+" };
+const FLAG = { p: "provisional", e: "estimated", u: "low reliability", pu: "provisional, low reliability" };
+// Geometry of the mirror; the build reserves the same height for the default view (mirror_height).
+const MTOP = 64, MROW = 34, MBOTTOM = 8;
+// On phones (the same media query as the CSS): each country's name sits above its bars, which then use
+// nearly the full width; the build reserves this height too (mirror_height_narrow).
+const NTOP = 40, NROW = 50;
+const phone = () => !!window.matchMedia?.("(max-width: 600px)")?.matches;
+const NS = "http://www.w3.org/2000/svg";
+const state = { country: "DE", sex: "T", age: "Y_GE16", scope: "eu", sort: "tob" };
+
+const $ = id => document.getElementById(id);
+const el = (tag, attrs = {}, parent) => {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+};
+const html = (tag, cls, text, parent) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  if (parent) parent.appendChild(n);
+  return n;
+};
+const r1 = v => Math.round(v * 10) / 10;
+const pp = v => v == null ? "–" : `${v.toFixed(1)}%`; // shares are shown as percentages
+const key = () => `${state.sex}|${state.age}`;
+const A = g => g === "EU27" ? D.eu27 : D.areas[g];
+const name = g => g === "EU27" ? "EU-27" : D.areas[g].name;
+const has = g => !!(A(g).tob && A(g).alc);
+// The five shares for one habit and group (0 everyone, 1 at risk of poverty, 2 not at risk)
+const steps = (g, h, grp, k = key()) => A(g)[h].v[k][grp];
+// The two headlines, as in the build: tobacco every day; alcohol every day plus every week
+const measure = (h, s) => h === "tob" ? s[0] : r1(s[0] + s[1]);
+const M = (g, h, grp) => measure(h, steps(g, h, grp));
+const anyUse = s => r1(s[0] + s[1] + s[2] + s[3]);
+const inScope = g => state.scope === "all" || D.areas[g].eu;
+const flagOf = (g, h, grp) => {
+  const f = A(g)[h].flags, out = new Set();
+  for (let i = 0; i < 5; i++) { const x = f[`${key()}|${grp}|${i}`]; if (x) out.add(FLAG[x] || x); }
+  return [...out].join(", ");
+};
+// Largest values in any view (sex, age, group), so scales stay fixed across the filters
+const allSteps = h => [D.eu27, ...Object.values(D.areas)].flatMap(a => a[h] ? Object.values(a[h].v).flat() : []);
+const TMAX = Math.ceil(Math.max(...allSteps("tob").map(anyUse)) / 10) * 10;
+const AMAX = Math.ceil(Math.max(...allSteps("alc").map(anyUse)) / 10) * 10;
+
+let rows = [];
+function computeRows() {
+  rows = Object.keys(D.areas).filter(g => inScope(g) && has(g));
+}
+
+/* ---------- Tooltip ---------- */
+const tip = $("tip");
+function placeTip(evt) {
+  const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = evt.clientX + pad, y = evt.clientY + pad;
+  if (x + w > innerWidth - 8) x = evt.clientX - w - pad;
+  if (y + h > innerHeight - 8) y = evt.clientY - h - pad;
+  tip.style.left = `${Math.max(8, x)}px`;
+  tip.style.top = `${Math.max(8, y)}px`;
+}
+const hideTip = () => tip.classList.remove("on");
+addEventListener("scroll", hideTip, { passive: true });
+let touch = false;
+addEventListener("pointerdown", e => {
+  touch = e.pointerType !== "mouse";
+  if (touch && !e.target.closest?.("svg[role=img]")) hideTip();
+}, { capture: true, passive: true });
+// The side of the row under the pointer: tobacco (left) or alcohol (right), one bullet per group with
+// all five answers.
+function tipFor(evt, g, h) {
+  tip.replaceChildren();
+  html("span", "tv", name(g), tip);
+  html("span", "tn", `${HABIT[h]} · ${SEXW[state.sex]} ${AGEW[state.age]}, ${D.year}`, tip);
+  for (const [grp, label] of [[1, "People at risk of poverty"], [2, "People not at risk of poverty"]]) {
+    const li = html("span", "tm", null, tip), fl = flagOf(g, h, grp);
+    html("strong", "", `${label}:`, li);
+    // One line per answer: every day, every week, every month, less often, never
+    steps(g, h, grp).forEach((v, i) => html("span", "tl", `${pp(v)} ${STEP[i]}`, li));
+    if (fl) html("span", "tl", `Eurostat: ${fl}`, li);
+  }
+  tip.classList.add("on");
+  placeTip(evt);
+}
+function hookTips(svg) {
+  const at = evt => evt.target.getAttribute ? [evt.target.getAttribute("data-g"), evt.target.getAttribute("data-h")] : [];
+  const onMove = evt => {
+    const [g, h] = at(evt);
+    if (g && h) tipFor(evt, g, h); else hideTip();
+  };
+  svg.addEventListener("pointermove", onMove);
+  svg.addEventListener("pointerleave", hideTip);
+  svg.addEventListener("click", evt => {
+    const [g] = at(evt);
+    if (g && g !== "EU27") setCountry(g);
+    if (touch) onMove(evt);
+  });
+}
+
+/* ---------- The mirror ---------- */
+const gapOf = (g, h) => M(g, h, 1) - M(g, h, 2);
+function mirrorList() {
+  const s = state.sort, list = [...rows];
+  if (s === "name") return ["EU27", ...list.sort((a, b) => name(a).localeCompare(name(b)))];
+  // Tobacco: largest extra share at risk of poverty first; alcohol: largest shortfall first
+  const v = g => s === "tob" ? -gapOf(g, "tob") : gapOf(g, "alc");
+  list.sort((a, b) => v(a) - v(b) || name(a).localeCompare(name(b)));
+  const at = list.findIndex(g => v(g) > v("EU27"));
+  list.splice(at < 0 ? list.length : at, 0, "EU27");
+  return list;
+}
+function renderMirror() {
+  const svg = $("mirror");
+  svg.replaceChildren();
+  const W = svg.clientWidth || 900, narrow = phone();
+  // Desktop: names in a column between the two sides. Phones: names above the bars, a small gap between the sides.
+  const labelW = narrow ? 8 : 136, numW = narrow ? 36 : 46, top0 = narrow ? NTOP : MTOP, row = narrow ? NROW : MROW;
+  const list = mirrorList(), H = top0 + list.length * row + MBOTTOM;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("height", H);
+  svg.style.height = `${H}px`; // over the CSS's reserved phone height when the list grows
+  const xl0 = (W - labelW) / 2, xr0 = (W + labelW) / 2, half = xl0 - numW;
+  const xt = v => xl0 - v / TMAX * half, xa = v => xr0 + v / AMAX * half;
+  const yTick = narrow ? 28 : 32, yGrid = yTick + 4;
+  el("text", { class: "side-title tob", x: xl0 - 4, y: 14, "text-anchor": "end" }, svg).textContent = narrow ? "← Tobacco" : "← Tobacco or related products";
+  el("text", { class: "side-title alc", x: xr0 + 4, y: 14 }, svg).textContent = "Alcohol →";
+  const tick = (x, v, anchor = "middle") => {
+    el("line", { class: "gridline", x1: x, x2: x, y1: yGrid, y2: H - MBOTTOM }, svg);
+    el("text", { class: "tick", x, y: yTick, "text-anchor": anchor }, svg).textContent = `${v}%`;
+  };
+  // On phones the 0% ticks sit almost on top of each other: each side's is set flush to its own spine
+  for (let v = 0; v <= TMAX; v += 20) tick(xt(v), v, narrow && v === 0 ? "end" : "middle");
+  if (!narrow) for (let v = 10; v <= TMAX; v += 20) tick(xt(v), v);
+  for (let v = 0; v <= AMAX; v += narrow ? 50 : 20) tick(xa(v), v, narrow && v === 0 ? "start" : "middle");
+  list.forEach((g, i) => {
+    const top = top0 + i * row, isEU = g === "EU27", hl = g === state.country;
+    if (hl) el("rect", { class: "row-band", x: 0, y: top, width: W, height: row, rx: 4 }, svg);
+    if (isEU) el("rect", { class: "eu-band", x: 0, y: top, width: W, height: row, rx: 4 }, svg);
+    el("line", { class: "row-rule", x1: 0, x2: W, y1: top + row, y2: top + row }, svg);
+    const bars = narrow ? [[1, top + 21, 10], [2, top + 34, 10]] : [[1, top + 5, 11], [2, top + 18, 11]];
+    for (const [grp, y, h] of bars) {
+      for (const [hb, x0, xf, dir] of [["tob", xl0, xt, -1], ["alc", xr0, xa, 1]]) {
+        const s = steps(g, hb, grp);
+        let acc = 0;
+        for (let f = 0; f < 4; f++) {
+          const a = xf(acc), b = xf(acc + s[f]);
+          el("rect", { class: `h-${hb} f${f}`, x: Math.min(a, b), y, width: Math.abs(b - a), height: h }, svg);
+          acc += s[f];
+        }
+        if (grp === 1) {
+          const a = xf(0), b = xf(acc);
+          el("rect", { class: "bar-poor", x: Math.min(a, b), y, width: Math.abs(b - a), height: h, fill: "none" }, svg);
+        }
+        const end = xf(acc) + dir * 4;
+        el("text", { class: "val" + (hl ? " hl" : isEU ? " eu" : ""), x: end, y: y + h - 1.5, "text-anchor": dir < 0 ? "end" : "start" }, svg)
+          .textContent = pp(M(g, hb, grp));
+      }
+    }
+    el("text", { class: "row-label" + (hl ? " hl" : "") + (isEU ? " eu" : ""), x: W / 2, y: narrow ? top + 15 : top + row / 2 + 5, "text-anchor": "middle" }, svg).textContent = name(g);
+    // Two hover areas per row: the tobacco half and the alcohol half
+    el("rect", { class: "row-hit", x: 0, y: top, width: W / 2, height: row, "data-g": g, "data-h": "tob" }, svg);
+    el("rect", { class: "row-hit", x: W / 2, y: top, width: W / 2, height: row, "data-g": g, "data-h": "alc" }, svg);
+  });
+  // The spines: one line on desktop; on phones broken at each name, which sits across them
+  const spans = narrow ? list.map((g, i) => [top0 + i * row + 19, top0 + (i + 1) * row - 4]) : [[yGrid, H - MBOTTOM]];
+  for (const [y1, y2] of spans) for (const x of [xl0, xr0]) el("line", { class: "spine", x1: x, x2: x, y1, y2 }, svg);
+}
+
+/* ---------- Tiles ---------- */
+// A tile: the share of people at risk of poverty large, that of people not at risk small beside it
+function setTile(n, value, rest, sub) {
+  const v = $(`t${n}v`);
+  v.replaceChildren(value);
+  if (rest) html("small", "", `vs ${rest}`, v);
+  $(`t${n}s`).textContent = sub;
+}
+function renderTiles() {
+  const g = state.country, sub = "people at risk of poverty vs people not at risk of poverty";
+  setTile(1, pp(M("EU27", "tob", 1)), pp(M("EU27", "tob", 2)), sub);
+  setTile(2, pp(M("EU27", "alc", 1)), pp(M("EU27", "alc", 2)), sub);
+  $("t3sc").textContent = $("t4sc").textContent = name(g);
+  if (has(g)) {
+    setTile(3, pp(M(g, "tob", 1)), pp(M(g, "tob", 2)), sub);
+    setTile(4, pp(M(g, "alc", 1)), pp(M(g, "alc", 2)), sub);
+  } else { setTile(3, "–", null, `No ${D.year} figures`); setTile(4, "–", null, `No ${D.year} figures`); }
+}
+
+/* ---------- Insights ---------- */
+const { joinNames, B, ins } = HV, EUH = HV.EU, SELH = HV.SEL;
+const areaRef = () => HV.area(state.scope);
+// Said the way one person would tell another: the point first, in plain words, then the numbers.
+// The age is named only when it isn't everyone aged 16+. Same sentences as poor_insights in the build.
+const likely = (a, b) => a > b ? "more likely" : a < b ? "less likely" : "just as likely";
+function poorInsights() {
+  const g = state.country, k = key(), out = [];
+  const who = SEXW[state.sex] + (state.age === "Y_GE16" ? "" : ` ${AGEW[state.age]}`);
+  const atRisk = `${who} at risk of poverty`, notAtRisk = "those not at risk of poverty";
+  const et = [M("EU27", "tob", 1), M("EU27", "tob", 2)], ea = [M("EU27", "alc", 1), M("EU27", "alc", 2)];
+  out.push(ins(true, "In the ", EUH("EU-27"), `, ${atRisk} are ${likely(et[0], et[1])} to use tobacco every day: `, B(pp(et[0])), ` versus ${pp(et[1])} of ${notAtRisk}.`));
+  out.push(ea[0] < ea[1] && et[0] > et[1]
+    ? ins(true, "Alcohol is the other way round in the ", EUH("EU-27"), `: ${atRisk} are less likely to drink every week or more, `, B(pp(ea[0])), ` versus ${pp(ea[1])} of ${notAtRisk}.`)
+    : ins(true, "With alcohol, in the ", EUH("EU-27"), `, ${atRisk} are ${likely(ea[0], ea[1])} to drink every week or more: `, B(pp(ea[0])), ` versus ${pp(ea[1])} of ${notAtRisk}.`));
+  const both = rows.filter(x => gapOf(x, "tob") > 0 && gapOf(x, "alc") < 0).length;
+  out.push(ins(true, "In ", B(`${both} of the ${rows.length}`), " countries of ", ...areaRef(), `, ${atRisk} are more likely to use tobacco every day but less likely to drink every week or more.`));
+  const top = [...rows].sort((a, b) => gapOf(b, "tob") - gapOf(a, "tob") || name(a).localeCompare(name(b)))[0];
+  out.push(ins(true, "", B(name(top)), " has the widest gap in daily tobacco use across ", ...areaRef(), `: ${pp(M(top, "tob", 1))} of ${atRisk} versus ${pp(M(top, "tob", 2))} of ${notAtRisk}.`));
+  const pt = D.eu27.tob.prev[k], pa = D.eu27.alc.prev[k];
+  if (pt && pa) {
+    const t0 = measure("tob", pt), t1 = M("EU27", "tob", 0), a0 = measure("alc", pa), a1 = M("EU27", "alc", 0);
+    const chg = (what, a, b) => a === b ? `${what} stayed at ${pp(b)}` : `${what} ${b < a ? "fell" : "rose"} from ${pp(a)} to ${pp(b)}`;
+    out.push(t1 < t0 && a1 < a0
+      ? ins(true, "Both habits are on the way down in the ", EUH("EU-27"), `: daily tobacco use fell from ${pp(t0)} in ${D.prev} to `, B(pp(t1)), `, weekly drinking from ${pp(a0)} to `, B(pp(a1)), ".")
+      : ins(true, `Since ${D.prev} in the `, EUH("EU-27"), `, ${chg("daily tobacco use", t0, t1)} and ${chg("weekly drinking", a0, a1)}.`));
+  }
+  if (has(g)) {
+    const t = [M(g, "tob", 1), M(g, "tob", 2)], a = [M(g, "alc", 1), M(g, "alc", 2)];
+    out.push(ins(false, "In ", SELH(name(g)), `, ${atRisk} are ${likely(t[0], t[1])} to use tobacco every day: `, B(pp(t[0])), ` versus ${pp(t[1])} of ${notAtRisk}.`));
+    out.push(ins(false, "In ", SELH(name(g)), `, ${atRisk} are ${likely(a[0], a[1])} to drink every week or more: `, B(pp(a[0])), ` versus ${pp(a[1])} of ${notAtRisk}.`));
+  } else out.push(ins(false, `Eurostat has no ${D.year} figures on this for `, SELH(name(g)), "."));
+  return out;
+}
+
+/* ---------- Table view ---------- */
+function renderTable() {
+  if (!$("table-card").open) return;
+  const tb = $("tbody");
+  tb.replaceChildren();
+  for (const g of [...rows].sort((a, b) => name(a).localeCompare(name(b)))) {
+    const tr = html("tr", g === state.country ? "hl" : "", null, tb);
+    const btn = html("button", "", name(g), html("td", "", null, tr));
+    btn.type = "button";
+    btn.addEventListener("click", () => setCountry(g));
+    for (const v of [M(g, "tob", 1), M(g, "tob", 2), M(g, "alc", 1), M(g, "alc", 2), steps(g, "alc", 1)[4], steps(g, "alc", 2)[4]]) html("td", "r", pp(v), tr);
+  }
+}
+$("table-card").addEventListener("toggle", renderTable);
+
+/* ---------- Controls ---------- */
+function render() {
+  computeRows();
+  for (const [id, v] of [["sex", state.sex], ["age", state.age], ["scope", state.scope], ["sort", state.sort]])
+    for (const b of $(id).children) b.setAttribute("aria-pressed", b.dataset.v === v);
+  renderMirror(); renderTiles(); renderTable();
+  HV.render("mirror-ins", poorInsights());
+}
+function setCountry(g) { state.country = g; $("country").value = g; render(); }
+function fillCountries() {
+  const s = $("country");
+  s.replaceChildren();
+  Object.keys(D.areas).filter(inScope).sort((a, b) => name(a).localeCompare(name(b)))
+    .forEach(g => { const o = html("option", "", name(g), s); o.value = g; });
+  s.value = state.country;
+}
+for (const [id, k] of [["sex", "sex"], ["age", "age"], ["scope", "scope"], ["sort", "sort"]]) {
+  $(id).addEventListener("click", e => {
+    const v = e.target.dataset?.v;
+    if (v == null) return;
+    state[k] = v;
+    if (!inScope(state.country)) state.country = "DE";
+    if (k === "scope") fillCountries();
+    render();
+  });
+}
+$("country").addEventListener("change", e => setCountry(e.target.value));
+hookTips($("mirror"));
+
+let lastW = 0;
+new ResizeObserver(() => {
+  const w = $("mirror").clientWidth;
+  if (Math.abs(w - lastW) < 1) return;
+  lastW = w;
+  renderMirror();
+}).observe(document.querySelector("main"));
+
+fillCountries();
+render();
+</script>
+</body>
+</html>
