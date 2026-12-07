@@ -5,8 +5,16 @@
     <link>https://healthviz.eu/</link>
     <description>A playground of interactive visualisations built on open European health data. Each assessment takes one question and the public data to answer it.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://healthviz.eu/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Who spends the most nights in hospital?</title>
+      <link>https://healthviz.eu/hospital-nights/</link>
+      <guid isPermaLink="true">https://healthviz.eu/hospital-nights/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Hospitals</category>
+      <description>How many nights people in each European country spend in a hospital bed in a year, on average: from more than one and a half to about half a night.</description>
+    </item>
     <item>
       <title>Who sees the doctor most, the GP or the specialist?</title>
       <link>https://healthviz.eu/doctor-visits/</link>

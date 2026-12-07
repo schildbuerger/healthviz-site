@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who spends the most nights in hospital? · healthviz</title>
+<meta name="description" content="Nights spent in a hospital bed per person in every EU country, with hospital stays and their average length: an interactive chart with Eurostat data.">
+<link rel="canonical" href="https://healthviz.eu/hospital-nights/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="healthviz">
+<link rel="alternate" type="application/rss+xml" title="healthviz: new assessments" href="https://healthviz.eu/feed.xml">
+<meta name="theme-color" content="#fbeee8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#030605" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem('hv-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="healthviz">
+<meta property="og:title" content="Who spends the most nights in hospital? · healthviz">
+<meta property="og:description" content="Nights spent in a hospital bed per person in every EU country, with hospital stays and their average length: an interactive chart with Eurostat data.">
+<meta property="og:url" content="https://healthviz.eu/hospital-nights/">
+<meta property="og:image" content="https://healthviz.eu/hospital-nights/og.png?v=ff6428f564">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Who spends the most nights in hospital? A healthviz chart of the data on a bedside monitor.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Dataset", "name": "Who spends the most nights in hospital?", "description": "Nights spent in a hospital bed per person in every EU country, with hospital stays and their average length: an interactive chart with Eurostat data.", "url": "https://healthviz.eu/hospital-nights/", "keywords": ["hospital", "hospital stays", "bed-days", "length of stay", "inpatient care", "Europe", "EU", "Eurostat"], "variableMeasured": ["Hospital bed-days per person", "Hospital discharges per 100 people", "Average length of stay"], "temporalCoverage": "2024", "spatialCoverage": {"@type": "Place", "name": "Europe: EU-27 and other European countries"}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "datePublished": "2026-12-07", "dateModified": "2026-11-26", "isBasedOn": ["https://ec.europa.eu/eurostat/databrowser/view/hlth_co_inpagg/default/table", "https://ec.europa.eu/eurostat/databrowser/view/tps00001/default/table"], "creditText": "Eurostat (hlth_co_inpagg, tps00001)", "distribution": {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://healthviz.eu/hospital-nights/data.csv"}, "sourceOrganization": {"@type": "Organization", "name": "Eurostat", "url": "https://ec.europa.eu/eurostat"}, "@id": "https://healthviz.eu/hospital-nights/#dataset"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "healthviz", "item": "https://healthviz.eu/"}, {"@type": "ListItem", "position": 2, "name": "Who spends the most nights in hospital?", "item": "https://healthviz.eu/hospital-nights/"}]}]}</script>
+<style>
+/* Shared by every healthviz page. Pasted inline at build time.
+   Design: "the patient chart", tilted towards the EU's blue and gold. In light mode every
+   page is a printout on ECG paper (red millimetre grid, tractor-feed paper) written on in
+   blue ballpoint with a gold highlighter; in dark mode it is a bedside monitor (blue
+   phosphor on navy black, gold accents, scanlines). --ink is the room's accent (blue / gold);
+   --mark marks the selection inside charts (red in both, apart from the blue data). Data colours (--series-*, --seq-*)
+   are the validated palette and stay the same in both: only the room around them changes. */
+:root {
+  /* The lightbulb that marks opening sentences and insights (an SVG mask in the ink colour) */
+  --bulb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 30 30' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4a6 6 0 0 0-3.5 10.9c.7.5 1.1 1.3 1.1 2.1v.5h4.8V17c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 4z'/%3E%3Cpath d='M10 20.2h4M10.8 22.6h2.4M10.6 12.8l1.4-2 1.4 2'/%3E%3Cpath d='M12 .2v1.3M3.4 3.6l1 1M20.6 3.6l-1 1M.6 10.4h1.4M22 10.4h1.4'/%3E%3C/svg%3E");
+  color-scheme: light;
+  --page: #f9f0e9;
+  --surface: #fffdf7;
+  --text: #141a3a;
+  --text-2: #434865;
+  --muted: #68647e;
+  --grid: #f1d3cc;
+  --axis: #d6a79e;
+  --border: rgba(20, 26, 58, 0.16);
+  --land: #efe7e0;
+  --out: #ddd4cb;
+  --hatch: #c4b8ae;
+  --series-1: #2d58d0;
+  --series-2: #eb6834;
+  --series-3: #1baf7a; --series-4: #eda100; --series-5: #e87ba4;
+  --wash: rgba(29, 63, 154, 0.07);
+  --seq-1: #8aa5ee; --seq-2: #6688e6; --seq-3: #4a6dda;
+  --seq-4: #3456c4; --seq-5: #22409e; --seq-6: #142b70;
+  /* The room: ink, paper, grid */
+  --ink: #1d3f9a;
+  --ink-soft: rgba(29, 63, 154, 0.14);
+  --on-ink: #fff;
+  --hl: rgba(255, 204, 0, 0.5);
+  --mark: #d0283a; --mark-soft: rgba(208, 40, 58, 0.12); --alert: #d0283a; --on-mark: #fff;
+  --flip: #ffcc00; /* accent on an inverted (text-coloured) background */
+  --ecg-minor: rgba(222, 72, 72, 0.10);
+  --ecg-major: rgba(222, 72, 72, 0.22);
+  --hole: #f3ddd5;
+  --bar-paper: rgba(29, 63, 154, 0.06);
+  --glow: none;
+  --paper-shadow: 0 1px 0 rgba(27, 22, 38, .06), 0 14px 30px -18px rgba(90, 20, 30, .35);
+  /* The monitor strip (key figures) is a screen in both modes */
+  --screen: #020a12; --bezel: #16213f;
+  --ch-1: #6f9dff; --ch-2: #ffd23d; --ch-3: #3fd6ff; --ch-4: #ff6b86;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --serif: ui-serif, "New York", "Iowan Old Style", Charter, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: var(--serif); /* notes in the margin: always set in italic */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #02040b; --surface: #060d18; --text: #e2e9ff; --text-2: #a9bbef;
+    --muted: #7b8ab3; --grid: #0f1a30; --axis: #1e2d52; --border: rgba(111, 157, 255, 0.2);
+    --land: #0d1820; --out: #13212c; --hatch: #2a424c;
+    --series-1: #4a78ec; --series-2: #d95926; --wash: rgba(111, 157, 255, 0.08);
+    --series-3: #199e70; --series-4: #c98500; --series-5: #d55181;
+    --seq-1: #25439f; --seq-2: #3459c8; --seq-3: #4f75e2;
+    --seq-4: #7d9df0; --seq-5: #abc0f7; --seq-6: #d9e3fd;
+    --ink: #ffcc33; --ink-soft: rgba(255, 204, 51, 0.18); --on-ink: #0a1024; --hl: rgba(255, 204, 51, 0.24);
+    --mark: #ff4d61; --mark-soft: rgba(255, 77, 97, 0.16); --alert: #ff4d61; --on-mark: #0a1024; --flip: #1d3f9a;
+    --ecg-minor: rgba(111, 157, 255, 0.04); --ecg-major: rgba(111, 157, 255, 0.09);
+    --hole: #000; --bar-paper: rgba(111, 157, 255, 0.06);
+    --glow: 0 0 10px rgba(111, 157, 255, 0.45);
+    --paper-shadow: 0 0 0 1px rgba(111, 157, 255, .14), 0 0 28px -8px rgba(111, 157, 255, .2);
+    --screen: #01040c; --bezel: #101a36;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #02040b; --surface: #060d18; --text: #e2e9ff; --text-2: #a9bbef;
+  --muted: #7b8ab3; --grid: #0f1a30; --axis: #1e2d52; --border: rgba(111, 157, 255, 0.2);
+  --land: #0d1820; --out: #13212c; --hatch: #2a424c;
+  --series-1: #4a78ec; --series-2: #d95926; --wash: rgba(111, 157, 255, 0.08);
+  --series-3: #199e70; --series-4: #c98500; --series-5: #d55181;
+  --seq-1: #25439f; --seq-2: #3459c8; --seq-3: #4f75e2;
+  --seq-4: #7d9df0; --seq-5: #abc0f7; --seq-6: #d9e3fd;
+  --ink: #ffcc33; --ink-soft: rgba(255, 204, 51, 0.18); --on-ink: #0a1024; --hl: rgba(255, 204, 51, 0.24);
+  --mark: #ff4d61; --mark-soft: rgba(255, 77, 97, 0.16); --alert: #ff4d61; --on-mark: #0a1024; --flip: #1d3f9a;
+  --ecg-minor: rgba(111, 157, 255, 0.04); --ecg-major: rgba(111, 157, 255, 0.09);
+  --hole: #000; --bar-paper: rgba(111, 157, 255, 0.06);
+  --glow: 0 0 10px rgba(111, 157, 255, 0.45);
+  --paper-shadow: 0 0 0 1px rgba(111, 157, 255, .14), 0 0 28px -8px rgba(111, 157, 255, .2);
+  --screen: #01040c; --bezel: #101a36;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--text); background-color: var(--page);
+  /* ECG paper: 1 mm minor lines, 5 mm major lines */
+  background-image:
+    linear-gradient(var(--ecg-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ecg-major) 1px, transparent 1px),
+    linear-gradient(var(--ecg-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ecg-minor) 1px, transparent 1px);
+  background-size: 30px 30px, 30px 30px, 6px 6px, 6px 6px;
+  font: 15px/1.5 var(--sans);
+  overflow-x: clip;
+}
+::selection { background: var(--hl); color: var(--text); }
+main { max-width: 1440px; margin: 0 auto; padding: 8px 24px 48px; position: relative; }
+h1 {
+  font-family: var(--mono); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(30px, 5.4vw, 70px); line-height: .98; letter-spacing: -0.055em;
+  margin: 14px 0 22px; text-shadow: var(--glow); max-width: 17ch; text-wrap: balance;
+}
+/* An entry's introduction under its title: what it explores, in a sentence or three */
+/* On a slip of paper over the grid, so the ECG lines don't run through the text */
+.chart-head .intro { margin: -6px 0 8px; max-width: 64ch; padding: 10px 16px 11px; font: 18.5px/1.55 var(--serif); color: var(--text);
+  background: var(--surface); border-left: 3px solid var(--ink); border-radius: 2px; box-shadow: var(--paper-shadow); text-wrap: pretty; }
+.chart-head .intro::before { /* a small label, like a heading on a chart's notes */
+  content: "What's it about"; display: block; margin-bottom: 4px; font: 800 10.5px/1.3 var(--mono);
+  letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+@media (max-width: 600px) { .chart-head .intro { font-size: 17px; } }
+h1 .qm {
+  color: var(--ink); display: inline-block; font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: 1.5em; line-height: 0; transform: rotate(10deg) translateY(.06em); margin-left: .04em; letter-spacing: 0;
+}
+h2 { font-size: 16px; margin: 0; }
+.eyebrow {
+  margin: 0; display: inline-flex; gap: 0; font: 600 12.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .12em;
+  border: 1.5px solid var(--text); background: var(--surface);
+}
+.eyebrow a { background: var(--text); color: var(--page); padding: 6px 9px; text-decoration: none; margin-right: 9px; }
+@media (hover: hover) { .eyebrow a:hover { background: var(--ink); color: var(--on-ink); } }
+.eyebrow { padding-right: 10px; align-items: center; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.num { font-variant-numeric: tabular-nums; }
+a { color: inherit; text-decoration-color: var(--ink); text-underline-offset: 3px; }
+
+/* Site header: brand, nav, theme switch */
+.site-header {
+  max-width: 1440px; margin: 0 auto; padding: 18px 24px 0; position: relative;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand {
+  font: 800 19px/1 var(--mono); letter-spacing: -0.04em; text-decoration: none; text-transform: lowercase;
+  display: inline-flex; align-items: center; gap: 10px; text-shadow: var(--glow);
+}
+.brand::before {
+  content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--alert);
+  box-shadow: 0 0 0 3px var(--mark-soft); animation: hv-beat 1.1s infinite;
+}
+@keyframes hv-beat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.45); } 24% { transform: scale(.95); } 36% { transform: scale(1.2); } }
+.site-header nav { display: flex; gap: 6px; font: 600 13px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; align-items: center; }
+.site-header nav a { color: var(--text); text-decoration: none; padding: 7px 9px; border: 1.5px solid transparent; }
+.site-header nav a::before { content: "["; color: var(--ink); }
+.site-header nav a::after { content: "]"; color: var(--ink); }
+@media (hover: hover) { .site-header nav a:hover { border-color: var(--text); background: var(--surface); } }
+.theme-switch {
+  font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; cursor: pointer;
+  color: var(--text); background: var(--surface); border: 1.5px solid var(--text); padding: 6px 8px; margin-left: 6px;
+  box-shadow: 2px 2px 0 var(--text);
+}
+.theme-switch:active { transform: translate(2px, 2px); box-shadow: none; }
+.theme-switch .t-dark { display: none; }
+:root[data-theme="dark"] .theme-switch .t-dark { display: inline; }
+:root[data-theme="dark"] .theme-switch .t-light { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-switch .t-dark { display: inline; }
+  :root:not([data-theme="light"]) .theme-switch .t-light { display: none; }
+}
+/* Heart traces (the control monitor's): drawn by site.TRACE_JS, a 2px line with a red dot at its tip */
+.beat-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.beat-dot { fill: var(--alert); filter: drop-shadow(0 0 4px var(--alert)); }
+/* Reading progress: an IV line down the right edge, filling as you scroll */
+.drip { position: fixed; top: 0; right: 0; width: 5px; height: 100vh; z-index: 30; pointer-events: none;
+  background: var(--ink); transform-origin: top; transform: scaleY(0); animation: hv-drip linear both; animation-timeline: scroll(root); }
+@keyframes hv-drip { to { transform: scaleY(1); } }
+
+.site-footer {
+  max-width: 1440px; margin: 40px auto 0; padding: 26px 24px 56px; font: 13px/1.7 var(--mono); color: var(--text-2);
+  text-transform: uppercase; letter-spacing: .06em; position: relative;
+}
+.site-footer::before {
+  content: "— — — end of report — — —"; display: block; text-align: center; letter-spacing: .3em; color: var(--ink); margin-bottom: 22px;
+}
+.site-footer p { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+.site-footer .sig { font: italic 26px/1 var(--hand); text-transform: none; letter-spacing: 0; color: var(--ink); transform: rotate(-4deg);
+  display: inline-block; border-bottom: 1px solid var(--text-2); padding: 0 18px 4px 4px; margin-right: 10px; }
+
+/* Data snapshot: an admission-style sheet beside an entry's title (below it on narrow screens),
+   like the home page's admission sheet: a title bar, ruled rows, one big figure, a handwritten note. */
+.snapshot {
+  margin: 0; font: 13px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .05em; background: var(--surface);
+  border: 1.5px solid var(--text); box-shadow: 6px 6px 0 var(--text); transform: rotate(1.6deg);
+}
+.snapshot-k {
+  margin: 0; padding: 8px 12px; background: var(--text); color: var(--page); font-weight: 800; letter-spacing: .2em; text-align: center;
+}
+.snapshot dl { margin: 0; }
+.snapshot dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 14px; border-bottom: 1px dashed var(--border); }
+.snapshot dt { color: var(--text-2); flex: none; }
+.snapshot dd { margin: 0; font-weight: 800; text-align: right; }
+.snapshot dl div:first-child { align-items: center; }
+.snapshot dl div:first-child dt { flex: 0 1 auto; } /* the label may wrap; the big date never does */
+.snapshot dl div:first-child dd { flex: none; white-space: nowrap; }
+.snapshot dl div:first-child dd { font-size: 22px; line-height: 1.05; color: var(--ink); text-shadow: var(--glow); letter-spacing: -0.01em; }
+.snapshot-note {
+  margin: 0; padding: 12px 18px 14px; font: italic 18px/1.25 var(--hand); text-transform: none; letter-spacing: 0; color: var(--ink);
+  text-align: center; transform: rotate(-1.5deg);
+}
+.snapshot-note a { display: table; margin: 0 auto; font-size: 14.5px; white-space: nowrap; } /* centred */
+.sources { margin: 0 0 18px; padding: 0; list-style: none; counter-reset: rx; }
+.sources li { margin-bottom: 8px; padding-left: 46px; position: relative; counter-increment: rx; }
+.sources li:target { background: var(--hl); } /* reached from a chart's source credit */
+.sources li::before {
+  content: "Rx" counter(rx); position: absolute; left: 0; top: 1px; font: 700 13px/1 var(--mono); color: var(--ink);
+  border: 1.5px solid var(--ink); padding: 3px 4px; border-radius: 3px;
+}
+.sources code { font: 14px var(--mono); background: var(--wash); padding: 1px 4px; }
+
+/* Decorations every entry header may use */
+.chart-head {
+  position: relative; padding: 26px 0 8px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 320px; column-gap: 48px; align-items: start;
+}
+.chart-head > * { grid-column: 1; justify-self: start; }
+.chart-head > .snapshot { grid-column: 2; grid-row: 1 / span 5; justify-self: stretch; align-self: end; }
+
+@media (max-width: 960px) {
+  .chart-head { grid-template-columns: minmax(0, 1fr); }
+  .chart-head > .snapshot { grid-column: 1; grid-row: auto; justify-self: start; width: min(100%, 420px); margin: 28px 0 0 4px; transform: rotate(1deg); }
+}
+@media (max-width: 600px) {
+  .site-header, .site-footer { padding-left: 16px; padding-right: 16px; }
+  /* Header on one row: the theme switch shows its icon only (it keeps its label for screen readers),
+     the links drop their decorative brackets */
+  .site-header { gap: 8px; }
+  .site-header nav { gap: 0; letter-spacing: .06em; }
+  .site-header nav a { padding: 0 8px; }
+  .site-header nav a::before, .site-header nav a::after { content: none; }
+  .theme-switch .tw { display: none; }
+  .theme-switch { font-size: 17px; min-width: 40px; justify-content: center; margin-left: 4px; }
+  /* The tilted snapshot sheet and its shadow stay inside the screen */
+  .chart-head > .snapshot { width: calc(100% - 14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand::before { animation: none; }
+}
+/* Touch screens: every control is at least 44px tall (Apple's 44pt, close to Material's 48dp; WCAG 2.2
+   asks for 24px). Links inside running text keep their size. */
+@media (pointer: coarse) {
+  .brand { padding: 8px 0; }
+  .site-header nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; }
+  .theme-switch { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }
+  .eyebrow a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; }
+  .snapshot-note a { padding: 10px 6px; margin-top: 4px; }
+  .site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  a, button, summary, select, input { -webkit-tap-highlight-color: transparent; }
+}
+/* Monitor mode: scanlines over everything */
+:root[data-theme="dark"] body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 40;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 40;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px);
+  }
+}
+
+/* Components shared by entry pages: filters, tiles, cards, chart axes, table, tooltip, notes.
+   Pasted inline at build time, after shell.css. Filters are a control panel of physical keys,
+   key figures a bedside monitor, cards tractor-feed printouts, the table bluebar paper,
+   the tooltip embossed label tape, and the notes a lined case-notes sheet. */
+
+/* Filters: the bedside monitor, a dark screen in its bezel in both modes, above everything they scope.
+   Every control has the same height (--ctl-h) and type; on phones the toggles share one row that scrolls
+   sideways, the year slider gets its own row, and the text labels are kept for screen readers only. */
+.filters {
+  --ctl-h: 30px;
+  --scr-text: #d3ddff; --scr-dim: #8fa3d6; --scr-line: rgba(111, 157, 255, .45); --scr-key: #6f9dff; --scr-gold: #ffd23d;
+  position: sticky; top: 0; z-index: 5; color-scheme: dark; color: var(--scr-text);
+  display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+  /* Full width of the page: the controls line up with the content column (main: max 1440px, 24px padding) */
+  margin: 26px calc(50% - 50vw) 22px; padding: 10px max(24px, calc(50vw - 696px));
+  background: var(--screen); border: 8px solid var(--bezel); border-width: 8px 0; border-radius: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), 0 14px 26px -18px rgba(0, 0, 0, .7);
+}
+.filters::after { /* screen glare and scanlines */
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 6px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .06), transparent 40%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px);
+}
+.filters::before {
+  content: "CONTROLS"; font: 800 10px/1 var(--mono); letter-spacing: .22em; color: var(--screen); background: var(--scr-key);
+  padding: 4px 5px; writing-mode: vertical-rl; transform: rotate(180deg); align-self: stretch; text-align: center; margin: -2px 0;
+}
+.filter-row { display: contents; } /* one wrapping line with the year on desktop; its own row on phones */
+.filter { display: flex; align-items: center; gap: 7px; }
+.filter > .label { font: 700 11.5px/1 var(--mono); color: var(--scr-dim); text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; }
+.seg { display: inline-flex; gap: 4px; padding: 0; }
+.seg button {
+  height: var(--ctl-h, 30px); display: inline-flex; align-items: center; white-space: nowrap;
+  border: 1.5px solid var(--scr-line); background: transparent; color: var(--scr-text); font: 600 12.5px/1 var(--mono);
+  text-transform: uppercase; letter-spacing: .03em; padding: 0 9px; border-radius: 4px; cursor: pointer;
+  transition: background .1s, box-shadow .1s;
+}
+@media (hover: hover) { .seg button:hover { background: rgba(111, 157, 255, .14); } }
+.seg button[aria-pressed="true"] {
+  background: var(--scr-key); color: var(--screen); border-color: var(--scr-key); box-shadow: 0 0 12px rgba(111, 157, 255, .55);
+}
+select {
+  height: var(--ctl-h, 30px); max-width: 220px; text-overflow: ellipsis;
+  font: 700 12.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .03em; color: var(--scr-text); background: rgba(111, 157, 255, .1);
+  border: 1.5px solid var(--scr-line); border-radius: 4px; padding: 0 8px; cursor: pointer;
+}
+.year { flex: 1 1 240px; min-width: 200px; }
+.year input { flex: 1; accent-color: var(--scr-key); min-width: 100px; margin: 0; }
+.year output {
+  font: 800 16px/1 var(--mono); font-variant-numeric: tabular-nums; min-width: 2.8em; color: var(--scr-gold); text-shadow: 0 0 10px rgba(255, 210, 61, .45);
+}
+.icon-btn {
+  width: var(--ctl-h, 30px); height: var(--ctl-h, 30px); flex: none; display: grid; place-items: center; cursor: pointer;
+  border: 1.5px solid var(--scr-key); border-radius: 50%; background: var(--scr-key); color: var(--screen); box-shadow: 0 0 10px rgba(111, 157, 255, .45);
+}
+@media (hover: hover) { .icon-btn:hover { filter: brightness(1.1); } }
+.icon-btn:active { transform: translateY(1px); }
+.icon-btn svg { width: 11px; height: 11px; fill: currentColor; }
+button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.filters :focus-visible { outline-color: var(--scr-gold); }
+/* Decoration, not a control: a dim heart trace sweeping in the room right of the controls (as in the
+   header, with its red dot), behind a thin divider; no frame, no label, no pointer, hidden from screen
+   readers. Still for reduced motion. */
+.monitor-deco { flex: 1 1 160px; min-width: 120px; align-self: stretch; min-height: 30px; position: relative; overflow: hidden;
+  border-left: 1px solid rgba(111, 157, 255, .22); margin-left: 4px; opacity: .45; pointer-events: none; }
+.monitor-deco[hidden] { display: none; } /* no room left in the controls' row: see site.TRACE_JS */
+.monitor-deco svg { position: absolute; left: 6px; top: 2px; width: calc(100% - 6px); height: calc(100% - 4px); overflow: visible; }
+.mon-trace .beat-line { stroke: var(--scr-key); filter: drop-shadow(0 0 3px rgba(111, 157, 255, .6)); }
+.monitor-deco .beat-dot { fill: #ff4d61; filter: drop-shadow(0 0 5px #ff4d61); }
+
+/* Key figures: a patient wristband. One band with rounded ends, a snap button at the left and a barcode
+   at the right, the four readings side by side with dotted lines between them. */
+.tiles {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-bottom: 30px;
+  border-radius: 999px; padding: 4px 76px 4px 52px; background: var(--surface);
+  border: 1.5px solid var(--border); box-shadow: var(--paper-shadow); position: relative;
+}
+.tiles::before { /* the snap */
+  content: ""; position: absolute; left: 16px; top: 50%; width: 20px; height: 20px; margin-top: -10px;
+  border-radius: 50%; background: var(--ink); box-shadow: inset 0 0 0 5px var(--surface), 0 0 0 1.5px var(--ink);
+}
+.tiles::after { /* the barcode */
+  content: ""; position: absolute; right: 26px; top: 24%; bottom: 24%; width: 34px; opacity: .75;
+  background: repeating-linear-gradient(90deg, var(--text) 0 2px, transparent 2px 3px, var(--text) 3px 4px, transparent 4px 7px,
+    var(--text) 7px 10px, transparent 10px 12px);
+}
+.tile { background: transparent; padding: 14px 18px 12px; min-width: 0; color: var(--ink); position: relative; }
+.tile + .tile { border-left: 1.5px dotted var(--border); }
+/* Two readings per row on narrower screens: a band with softer ends, no barcode, dotted lines between the rows */
+@media (max-width: 960px) {
+  .tiles { border-radius: 30px; padding: 4px 16px 4px 46px; }
+  .tiles::after { display: none; }
+  .tile:nth-child(3) { border-left: 0; }
+  .tile:nth-child(n+3) { border-top: 1.5px dotted var(--border); }
+}
+.tile .k { font: 700 12px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .12em; margin: 0 0 4px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .v { font: 700 34px/1.15 var(--mono); letter-spacing: -0.04em; margin: 0; color: var(--text); font-variant-numeric: tabular-nums; }
+.tile .v small { font-size: 14px; font-weight: 500; opacity: .85; margin-left: 4px; letter-spacing: 0; }
+.tile .s { font: 13px/1.5 var(--mono); color: var(--text-2); margin: 4px 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Tiles are filled by the script: each line keeps its height from the start (no layout shift). */
+.tile .k, .tile .s { min-height: 1.5em; }
+.tile .v { min-height: 1.2em; }
+
+/* Insights under each chart, as lightbulb bullets. Whose number a sentence is about is highlighted in it:
+   the EU-27 (or Europe) on a blue tint, the selected country on the selection red's tint. The EU-27's bullets
+   come first, then the selected country's; two of each show, "Show more insights" opens the rest in place. */
+.insights { margin: 16px 0 0; padding-top: 14px; border-top: 1.5px dashed var(--border); }
+.ins-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.ins-list + .ins-list { margin-top: 14px; } /* the EU-27's bullets, then the selected country's */
+.ins-list li { position: relative; padding-left: 1.6em; font: 16.5px/1.55 var(--serif); color: var(--text); } /* the full width of the chart */
+.ins-list li::before {
+  content: ""; position: absolute; left: 0; top: .22em; width: 1.1em; height: 1.1em; background: var(--ink); transform: rotate(-14deg);
+  -webkit-mask: var(--bulb) center / contain no-repeat; mask: var(--bulb) center / contain no-repeat;
+}
+.ins-list li.extra { display: none; }
+.insights.open .ins-list li.extra { display: block; }
+.ins-list mark.hl { color: var(--text); font-weight: 700; padding: 0 .22em; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ins-list mark.eu { background: color-mix(in srgb, var(--series-1) 24%, transparent); }
+.ins-list mark.sel { background: color-mix(in srgb, var(--mark) 22%, transparent); }
+.ins-more { margin: 10px 0 0 1.6em; padding: 0; border: 0; background: none; cursor: pointer; color: var(--ink);
+  font: italic 15.5px var(--serif); text-decoration: underline; text-decoration-color: var(--ink); text-underline-offset: 3px; }
+.ins-more .c, .insights.open .ins-more .o { display: none; }
+.insights.open .ins-more .c { display: inline; }
+@media (pointer: coarse) { .ins-more { min-height: 44px; } }
+
+/* Hints inside a chart card (a term explained, e.g. "Pension or retirement?"): the full width of the chart,
+   on a wash with an ink bar at the left */
+.term-note { margin: 4px 0 14px; padding: 8px 12px; max-width: none; font: 14px/1.4 var(--serif); color: var(--text-2);
+  background: var(--wash); border-left: 4px solid var(--ink); }
+.term-note strong { font: 700 13px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink); }
+
+/* A chart's source credit, in its bottom-right corner: the sources it uses, numbered as in the sources
+   list at the bottom of the page (Rx1, Rx2, …), each a link to its item there */
+.chart-source { margin: 8px 0 0; text-align: right; font: 12px/1.6 var(--mono); color: var(--text-2); }
+.chart-source a { color: inherit; text-decoration: none; white-space: nowrap; }
+@media (hover: hover) { .chart-source a:hover { color: var(--ink); text-decoration: underline; } }
+.chart-source .rx { font-weight: 700; color: var(--ink); border: 1px solid var(--ink); border-radius: 3px; padding: 0 3px; }
+@media (pointer: coarse) { .chart-source a { display: inline-block; padding: 10px 0; } }
+
+/* Cards: continuous tractor-feed printouts, sprocket holes down both edges */
+.card {
+  background: var(--surface); padding: 22px 46px 22px; position: relative;
+  box-shadow: var(--paper-shadow);
+}
+.card::before, .card::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 30px; pointer-events: none;
+  background: radial-gradient(circle at 15px 15px, var(--hole) 0 5px, transparent 5.5px) 0 0 / 30px 30px repeat-y;
+}
+.card::before { left: 0; border-right: 1.5px dashed var(--border); }
+.card::after { right: 0; border-left: 1.5px dashed var(--border); }
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; margin-bottom: 14px; }
+.card-head h2, .card > h2 { font: 700 22px/1.2 var(--serif); letter-spacing: -0.01em; }
+.card-head > div:first-child { flex: 1 1 auto; min-width: 0; } /* titles use the width up to the tools: no early line breaks */
+.card-head h2::before { content: "§ "; color: var(--ink); font-style: italic; }
+.card-head p { margin: 6px 0 0; max-width: 92ch; }
+.card-head .small.muted { color: var(--text-2); font-size: 14.5px; }
+/* Chart info: an (i) at the right of the chart's title opens its description in a popup */
+.card-head:has(> .card-tools) { flex-wrap: nowrap; }
+.card-tools { display: flex; gap: 8px; flex: none; align-self: flex-start; }
+.info { position: relative; }
+.info summary {
+  list-style: none; cursor: pointer; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  border: 1.5px solid var(--text); background: var(--surface); color: var(--ink); box-shadow: 0 2px 0 var(--text);
+  font: italic 700 17px/1 var(--serif);
+}
+.info summary::-webkit-details-marker { display: none; }
+.info[open] summary { background: var(--ink); color: var(--on-ink); transform: translateY(2px); box-shadow: none; }
+.card-head .info-pop {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 6; width: min(400px, calc(100vw - 48px)); margin: 0;
+  padding: 12px 14px; background: var(--surface); border: 1.5px solid var(--text); box-shadow: 5px 5px 0 var(--text);
+  font: 14.5px/1.5 var(--sans); color: var(--text-2);
+}
+.grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 22px; margin-bottom: 22px; }
+
+/* Legend keys */
+.key { display: inline-flex; align-items: center; gap: 6px; font: 12.5px var(--mono); color: var(--text-2); text-transform: uppercase; letter-spacing: .03em; }
+.key i { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+.keys { font-family: var(--mono) !important; text-transform: uppercase; letter-spacing: .03em; font-size: 12.5px !important; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.find input {
+  width: 100%; font: 600 14px var(--mono); text-transform: uppercase; color: var(--text); background: var(--page);
+  border: 1.5px solid var(--text); border-radius: 0; padding: 8px 10px; box-shadow: inset 3px 3px 0 var(--wash);
+}
+.find input:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
+
+/* Small charts */
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 12.5px var(--mono); color: var(--text-2); text-transform: uppercase; }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend i { width: 14px; height: 2px; border-radius: 1px; display: inline-block; }
+svg text { font-family: var(--sans); }
+.tick { font: 11.5px var(--mono); fill: var(--muted); font-variant-numeric: tabular-nums; }
+.gridline { stroke: var(--grid); stroke-width: 1; stroke-dasharray: 2 3; }
+.baseline { stroke: var(--axis); stroke-width: 1; }
+.endlabel { font-size: 12.5px; fill: var(--text-2); }
+.endlabel tspan.v { fill: var(--text); font-weight: 600; }
+.col-head, .axis-title { font-family: var(--mono) !important; text-transform: uppercase; letter-spacing: .06em; }
+svg[role="img"] { cursor: crosshair; }
+
+/* Table view: bluebar printout (blue instead of green: the room stays EU blue) */
+details.card summary {
+  cursor: pointer; font: 800 14px/1 var(--mono); text-transform: uppercase; letter-spacing: .12em; list-style: none;
+  display: flex; align-items: center; gap: 12px;
+}
+details.card summary::-webkit-details-marker { display: none; }
+details.card summary::before {
+  content: "+"; display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid var(--text);
+  font-size: 16px; background: var(--page); transition: transform .15s;
+}
+details.card[open] summary::before { content: "−"; background: var(--ink); color: var(--on-ink); }
+details.card summary::after { content: "· print to screen"; color: var(--muted); font-weight: 500; letter-spacing: .06em; }
+.table-wrap { overflow-x: auto; margin-top: 16px; max-height: 560px; overflow-y: auto; border-top: 2px solid var(--text); }
+table { border-collapse: collapse; width: 100%; font: 13.5px var(--mono); }
+th, td { text-align: left; padding: 6px 10px; white-space: nowrap; }
+tbody tr:nth-child(4n+1) td, tbody tr:nth-child(4n+2) td { background: rgba(29, 63, 154, .07); }
+th { position: sticky; top: 0; background: var(--surface); color: var(--text); font-weight: 800; text-transform: uppercase;
+  letter-spacing: .06em; font-size: 12px; border-bottom: 1.5px solid var(--text); }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+tr.hl td { background: var(--mark) !important; color: var(--on-mark); }
+/* The table view's key: what the red rows mean */
+.table-key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 10px; font: 13px/1.5 var(--mono); color: var(--text-2); }
+.table-key span { display: inline-flex; align-items: center; gap: 7px; }
+.table-key i { width: 22px; height: 12px; flex: none; border-radius: 2px; }
+.table-key .tk-sel { background: var(--mark); }
+tr.hl td button { color: var(--on-mark); }
+td button { font: inherit; font-weight: 700; color: var(--text); background: none; border: 0; padding: 0; cursor: pointer; text-align: left;
+  text-decoration: underline; text-decoration-color: var(--ink); text-underline-offset: 3px; }
+@media (hover: hover) { td button:hover { color: var(--ink); } }
+
+/* Tooltip: embossed label tape */
+.tip {
+  position: fixed; z-index: 20; pointer-events: none; opacity: 0; transition: opacity .1s;
+  background: #1d3f9a; color: #f4f6ff; border-radius: 3px; transform: rotate(-1.2deg);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 -1px 0 rgba(0, 0, 0, .6) inset, 4px 6px 0 rgba(0, 0, 0, .18);
+  padding: 9px 12px 9px 16px; font: 600 12.5px/1.55 var(--mono); text-transform: uppercase; letter-spacing: .04em; max-width: 280px;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .8), 0 -1px 0 rgba(255, 255, 255, .25);
+  background-image: radial-gradient(circle at 6px 50%, #14306f 0 2px, transparent 2.5px);
+}
+:root[data-theme="dark"] .tip { background-color: #0c1a3d; color: #d3ddff; box-shadow: 0 0 0 1px #6f9dff, 0 0 18px rgba(111, 157, 255, .3); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tip { background-color: #0c1a3d; color: #d3ddff; box-shadow: 0 0 0 1px #6f9dff, 0 0 18px rgba(111, 157, 255, .3); } }
+.tip.on { opacity: 1; }
+.tip .tv { font-size: 15px; font-weight: 800; display: block; letter-spacing: 0; }
+.tip .tn { display: block; color: #ffd84d; }
+/* Every fact in a tooltip is its own bullet point */
+.tip .tm { display: block; opacity: .82; text-transform: none; font-weight: 500; position: relative; padding-left: 1em; }
+.tip .tm::before { content: "•"; position: absolute; left: 0; }
+.tip .row { display: flex; align-items: center; gap: 8px; }
+.tip .row i { width: 12px; height: 3px; border-radius: 1px; flex: none; }
+.tip .row b { font-variant-numeric: tabular-nums; min-width: 2.6em; }
+
+/* Notes: a lined case-notes sheet with a margin rule */
+.notes {
+  margin: 40px auto 0; color: var(--text-2); max-width: 96ch; position: relative;
+  background: var(--surface); box-shadow: var(--paper-shadow); padding: 34px 34px 26px 92px;
+  font: 16px/28px var(--serif);
+  background-image: linear-gradient(90deg, transparent 70px, var(--mark-soft) 70px, var(--mark-soft) 72px, transparent 72px),
+    repeating-linear-gradient(transparent 0 27px, rgba(60, 110, 200, .16) 27px 28px);
+  background-position: 0 0, 0 33px;
+  transform: rotate(-.35deg);
+}
+.notes::before {
+  content: "case notes"; position: absolute; left: 14px; top: 32px; font: italic 22px/1 var(--hand); color: var(--ink);
+  writing-mode: vertical-rl; transform: rotate(180deg);
+}
+.notes h2 { font: 800 14px/28px var(--mono); text-transform: uppercase; letter-spacing: .2em; color: var(--ink); margin: 0; }
+.notes p { margin: 0 0 28px; }
+.notes .sources { font-size: 15px; line-height: 1.6; margin-bottom: 28px; }
+
+@media (max-width: 960px) {
+  .grid { grid-template-columns: 1fr; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  main { padding: 20px 16px 40px; }
+  .filters { --ctl-h: 28px; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 6px; margin: 18px -16px 16px; padding: 8px 0; border-width: 6px 0; }
+  .monitor-deco { display: none; }
+  .filters::before { display: none; }
+  .filter-row {
+    display: flex; gap: 8px; overflow-x: auto; padding: 0 10px 2px; scrollbar-width: none; overscroll-behavior-x: contain;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+            mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+  }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .filter { flex: none; }
+  .filter > .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .year { flex: none; min-width: 0; padding: 0 10px; }
+  .seg button { padding: 0 8px; font-size: 12px; }
+  select { max-width: 150px; font-size: 12px; }
+  /* Filters scroll away with the page on phones: pinned, two rows of 44px keys took a sixth of the
+     screen. Charts have their own full-screen view for a closer look. */
+  .filters { position: relative; }
+  /* The (i) and full-screen buttons sit in their own row above the title, which keeps the full width */
+  .card-head:has(> .card-tools) { flex-wrap: wrap; }
+  .card-tools { order: -1; margin-left: auto; }
+  /* Key figures: labels and sublines wrap instead of being cut off (up to 2 and 3 lines, reserved
+     before the script fills them, so nothing shifts) */
+  .tile { padding: 12px 12px 10px; }
+  .tile .k, .tile .s { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+  .tile .k { min-height: 3em; }
+  .tile .s { min-height: 4.5em; font-size: 12px; }
+  .tile .v { font-size: 24px; }
+  .card { padding: 18px 22px; }
+  .card::before, .card::after { width: 16px; background-size: 16px 22px;
+    background-image: radial-gradient(circle at 8px 11px, var(--hole) 0 3.5px, transparent 4px); }
+  .notes { padding: 26px 18px 18px 30px; transform: none;
+    background-image: linear-gradient(90deg, transparent 18px, var(--mark-soft) 18px, var(--mark-soft) 20px, transparent 20px),
+      repeating-linear-gradient(transparent 0 27px, rgba(60, 110, 200, .16) 27px 28px); }
+  .notes::before { display: none; }
+}
+/* Full screen: the chart's card covers the browser window (an overlay, not the browser's own full
+   screen). The button says what it does: "Full screen", then "Exit full screen". The page's filters
+   move into the card under the title (site.PAGE_JS) and --full-ctl holds their height. */
+.full-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px 0 9px; cursor: pointer;
+  border-radius: 999px; white-space: nowrap; font: 700 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em;
+  border: 1.5px solid var(--text); background: var(--surface); color: var(--ink); box-shadow: 0 2px 0 var(--text);
+}
+.full-btn svg { width: 13px; height: 13px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.full-btn .i-close, .full-btn .l-close, .full-btn.on .i-open, .full-btn.on .l-open { display: none; }
+.full-btn.on .i-close, .full-btn.on .l-close { display: inline; }
+.full-btn.on { background: var(--ink); color: var(--on-ink); }
+.card.is-full {
+  position: fixed; inset: 0; z-index: 50; margin: 0 !important; width: auto; max-width: none; overflow: auto;
+  transform: none; border-radius: 0; background-color: var(--surface); overscroll-behavior: contain;
+  padding: max(16px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+}
+.card.is-full::before, .card.is-full::after { display: none; }
+html.has-full { overflow: hidden; }
+/* The filters in the card: the screen across the card's width, pinned to its top while it scrolls (not on phones,
+   where they would take too much of the screen, as on the page) */
+.card.is-full > .filters { margin: 0 0 12px; padding: 10px 16px; border-width: 8px; border-radius: 14px; }
+@media (min-width: 601px) { .card.is-full > .filters { position: sticky; top: 0; } }
+/* Heights use the small viewport (svh): with dvh, charts resized whenever the browser's bars slid in or
+   out, which happens constantly around a turn of the phone. The filters' height comes off too. */
+.card.is-full #scatter { height: calc(100vh - 202px - var(--full-ctl, 0px)); min-height: 320px; }
+/* The map: its frame (with the zoom button and credit) is as wide as fits the screen's height at the
+   map's proportions, and the map fills it at full width (an <svg> sized by height alone with width:
+   auto falls back to 300px). Room is left for the title, filters, legend and outermost regions; at
+   least 320px wide when a phone is held sideways (the card then scrolls). */
+.card.is-full .map-wrap { width: min(100%, max(calc((100vh - 252px - var(--full-ctl, 0px)) * var(--map-ratio)), 320px)); margin: 0 auto; }
+@supports (height: 100svh) {
+  .card.is-full #scatter { height: calc(100svh - 202px - var(--full-ctl, 0px)); }
+  .card.is-full .map-wrap { width: min(100%, max(calc((100svh - 252px - var(--full-ctl, 0px)) * var(--map-ratio)), 320px)); }
+}
+.card.is-full .tip { z-index: 60; }
+
+/* Touch screens: 44px controls (see shell.css), and 16px text in form fields so iOS Safari doesn't
+   zoom the page when one is tapped. Comes after the phone rules so it wins on small screens too. */
+@media (pointer: coarse) {
+  .filters { --ctl-h: 44px; }
+  .seg { gap: 6px; }
+  .seg button { min-width: 44px; justify-content: center; padding: 0 12px; }
+  select { font-size: 16px; }
+  .year input { height: var(--ctl-h); }
+  .icon-btn svg { width: 14px; height: 14px; }
+  .find input { font-size: 16px; min-height: 44px; }
+  details.card summary { min-height: 44px; }
+  .info summary { width: 44px; height: 44px; }
+  .full-btn { height: 44px; padding: 0 14px 0 12px; }
+  details.card summary::before { width: 32px; height: 32px; }
+  td button { padding: 12px 0; margin: -12px 0; }
+  .seg button:active, .icon-btn:active { transform: translateY(2px); box-shadow: 0 0 0 var(--text); }
+}
+@media (prefers-reduced-motion: reduce) { .seg button, details.card summary::before { transition: none; } }
+
+/* Below the fold: the browser skips rendering these until they come near the viewport. */
+.notes { content-visibility: auto; contain-intrinsic-size: auto 480px; }
+
+
+/* The chart: every country as a tile, stacked in the column of its nights per person (one decimal).
+   EU members blue, other European countries outlined, the EU average dark, the selected country red. */
+#nights { display: block; width: 100%; }
+.chip rect { fill: var(--seq-3); }
+.chip text { fill: #fff; }
+.chip.other rect { fill: var(--surface); stroke: var(--seq-3); stroke-width: 1.5; }
+.chip.other text { fill: var(--text); }
+.chip.avg rect { fill: var(--text); }
+.chip.avg text { fill: var(--surface); }
+.chip.hl rect { fill: var(--mark); stroke: none; }
+.chip.hl text { fill: var(--on-mark); }
+.chip .cv { font: 800 13px var(--mono); font-variant-numeric: tabular-nums; }
+.chip .cn { font: 600 12px var(--sans); }
+.chip { cursor: pointer; }
+.chip.avg { cursor: default; }
+.col-base { stroke: var(--text-2); stroke-width: 1.5; }
+.col-tick { font: 700 12px var(--mono); fill: var(--text-2); }
+.col-tick.empty { fill: var(--axis); }
+.axis-note { font: 600 11.5px var(--mono); fill: var(--muted); }
+.row-rule { stroke: var(--grid); }
+.keys { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 6px 0 10px; font-size: 13.5px; color: var(--text-2); }
+.keys span { display: inline-flex; align-items: center; gap: 6px; }
+.keys span[hidden] { display: none; }
+.keys i { display: inline-block; width: 16px; height: 12px; border-radius: 3px; }
+@media (max-width: 600px) { #nights { height: 950px; } }
+</style>
+</head>
+<body>
+<div class="drip" aria-hidden="true"></div><header class="site-header"><a class="brand" href="../">healthviz</a><nav aria-label="Site"><a href="../#assessments">Assessments</a><a href="../#about">About</a><button type="button" class="theme-switch" onclick="var r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=d?'light':'dark';try{localStorage.setItem('hv-theme',r.dataset.theme)}catch(e){}" aria-label="Switch between paper and monitor"><span class="t-light">◐<span class="tw"> Monitor</span></span><span class="t-dark">◑<span class="tw"> Paper</span></span></button></nav></header>
+<main>
+  <header class="chart-head">
+    <p class="eyebrow"><a href="../#assessments">← Assessments</a>Hospitals</p>
+    <h1>Who spends the most nights in hospital<span class="qm">?</span></h1>
+    <p class="intro">How many nights people in each European country spend in a hospital bed in a year, on average: all the nights hospitals counted, shared out over everyone, including the many who never went.</p>
+    <aside class="snapshot" aria-label="Data snapshot"><p class="snapshot-k">Data snapshot</p><dl><div><dt>Source last updated</dt><dd><time datetime="2026-11-26">26 Nov 2026</time></dd></div><div><dt>Source</dt><dd>Eurostat</dd></div><div><dt>Covers</dt><dd>2024 · 33 countries</dd></div></dl><p class="snapshot-note"><a href="#sources">Sources and notes</a></p></aside>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filters">
+    <div class="filter-row">
+      <div class="filter">
+        <label class="label" for="country">Country</label>
+        <select id="country"></select>
+      </div>
+      <div class="filter">
+        <span class="label" id="scope-label">Compare</span>
+        <div class="seg" id="scope" role="group" aria-labelledby="scope-label">
+          <button type="button" data-v="eu">EU-27</button>
+          <button type="button" data-v="all">All of Europe</button>
+        </div>
+      </div>
+    </div>
+    <div class="monitor-deco" aria-hidden="true"><svg class="mon-trace beat" aria-hidden="true"><defs><clipPath id="clip-mon-trace"><rect width="0" height="0"/></clipPath></defs><path class="beat-line" clip-path="url(#clip-mon-trace)"/><circle class="beat-dot" r="4" cx="-10" cy="-10"/></svg></div>
+  </div>
+
+  <section class="card" aria-labelledby="nights-title">
+    <div class="card-head">
+      <div>
+        <h2 id="nights-title">Nights in a hospital bed per person, 2024</h2>
+      </div>
+      <div class="card-tools">
+        <details class="info">
+          <summary aria-label="About this chart"><span aria-hidden="true">i</span></summary>
+          <p class="info-pop" id="nights-sub">Every tile is a country, stacked in the column of its nights in a hospital bed per person in 2024, rounded to one decimal: further right, more nights. The nights are all those hospitals counted, shared out over the whole population. Hover over or tap a tile for its hospital stays and their length; tap or click it to pick a country.</p>
+        </details>
+        <button type="button" class="full-btn"><svg viewBox="0 0 14 14" aria-hidden="true"><path class="i-open" d="M1 5V1h4M9 1h4v4M13 9v4H9M5 13H1V9"/><path class="i-close" d="M5 1v4H1M9 1v4h4M13 9H9v4M1 9h4v4"/></svg><span class="l-open">Full screen</span><span class="l-close">Exit full screen</span></button>
+      </div>
+    </div>
+    <div class="keys" aria-hidden="true">
+      <span><i style="background:var(--seq-3)"></i>EU member</span>
+      <span><i style="background:var(--text)"></i>EU average (25 countries with figures)</span>
+      <span><i style="background:var(--mark)"></i>Selected country</span>
+      <span id="key-other" hidden><i style="box-shadow:inset 0 0 0 1.5px var(--seq-3)"></i>Other European country</span>
+    </div>
+    <svg id="nights" role="img" aria-labelledby="nights-title nights-sub" height="364"></svg>
+    <p class="chart-source">Source: <a href="#src-1"><span class="rx">Rx1</span> Eurostat · hlth_co_inpagg</a>, <a href="#src-2"><span class="rx">Rx2</span> Eurostat · tps00001</a></p>
+    <div class="insights" id="nights-ins" aria-label="Insights from this chart"><ul class="ins-list"><li>Across the <mark class="hl eu">EU-27</mark>, people spent the most nights in hospital in <strong>Bulgaria and Germany</strong>: 1.5 nights per person in 2024, spread over everyone, including people who never went.</li><li>Across the <mark class="hl eu">EU-27</mark>, people spent the fewest nights in hospital in <strong>Sweden</strong>, 0.6 per person.</li><li class="extra">On average across the <strong>25 countries</strong> of the <mark class="hl eu">EU-27</mark> with figures, people spent 1.0 nights in hospital: 15.5 hospital stays for every 100 people, each 6.2 nights long.</li><li class="extra">Across the <mark class="hl eu">EU-27</mark>, <strong>Germany</strong> and <strong>Bulgaria</strong> reach the most nights in different ways: Germany with fewer, longer stays (20.4 per 100 people, 7.4 nights each), Bulgaria with many short ones (34.2 per 100 people, 4.4 nights each).</li></ul><ul class="ins-list"><li>In <mark class="hl sel">Germany</mark>, people spent <strong>1.5 nights</strong> in a hospital bed on average in 2024: 1.6 times the EU average.</li><li>In <mark class="hl sel">Germany</mark>, hospitals counted <strong>20.4 stays</strong> for every 100 people, 7.4 nights each: people went more often than the EU average, and stayed longer.</li></ul><button class="ins-more" type="button" aria-expanded="false"><span class="o">Show more insights</span><span class="c">Show fewer insights</span></button></div>
+  </section>
+
+  <details class="card" id="table-card" style="margin-top:16px">
+    <summary>Table view: all countries</summary>
+    <p class="table-key"><span><i class="tk-sel"></i>The selected country</span></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="r">Rank</th><th>Country</th><th class="r">Nights per person</th><th class="r">Hospital stays per 100 people</th><th class="r">Nights per stay</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <section class="notes" id="sources">
+    <h2>Sources</h2>
+    <ul class="sources"><li id="src-1"><a href="https://ec.europa.eu/eurostat/databrowser/view/hlth_co_inpagg/default/table">Eurostat: Hospital discharges and length of stay for inpatient curative care</a> (<code>hlth_co_inpagg</code>). CC BY 4.0, © European Union. <span class="muted">Last updated <time datetime="2026-11-26">26 Nov 2026</time>.</span></li><li id="src-2"><a href="https://ec.europa.eu/eurostat/databrowser/view/tps00001/default/table">Eurostat: Population on 1 January</a> (<code>tps00001</code>). CC BY 4.0, © European Union. <span class="muted">Last updated <time datetime="2026-11-26">26 Nov 2026</time>.</span></li><li>The data on this page: <a href="data.csv" download>CSV</a>, same licence and credit.</li></ul>
+    <h2>Notes</h2>
+    <p>Nights per person are all the nights patients spent in a hospital bed for curative care in 2024 (bed-days), divided by the population on 1 January. They are shared out over everyone: most people spent no night in hospital, a few spent many. They are made of two parts, how often people go to hospital (stays per 100 people, counted when the patient leaves, so one person can stand for several stays) and how long they stay (nights per stay). The EU average is computed here from the 25 EU members with figures, weighted by population; Eurostat publishes no EU-27 total for this table. Denmark has no 2024 figures: it reports none to this table. Netherlands has no 2024 figures (its latest are from 2021).</p>
+    <p>Countries count hospital stays a little differently, for example which short stays count as day cases rather than nights in hospital, so small differences say little. Many nights don't have to mean a sicker population: they also depend on how many beds a country has, how much care it gives outside hospital, and how long patients stay before they go home or into a care home. The figures show where people spend the most nights in hospital, not why.</p>
+  </section>
+</main>
+<footer class="site-footer"><p><span class="sig" aria-hidden="true">healthviz</span><a href="../">healthviz.eu</a><span>A personal playground for open European health data</span><a href="../feed.xml">RSS feed</a></p></footer><script>addEventListener("pointerdown",e=>{for(const d of document.querySelectorAll("details.info[open]"))if(!d.contains(e.target))d.open=false});let hvSpot=null;const hvCtl=()=>{const c=document.querySelector(".card.is-full"),f=c&&c.querySelector(".filters");if(c)c.style.setProperty("--full-ctl",f?f.offsetHeight+"px":"0px")};const hvFull=(card,on)=>{const b=card.querySelector(".full-btn"),tip=document.getElementById("tip"),f=document.querySelector(".filters");if(tip)tip.classList.remove("on");if(on){card.scrollTop=0;card.hvTurn=0}if(f&&on){hvSpot=document.createComment("filters");f.before(hvSpot);b.closest(".card-head").after(f)}else if(f&&hvSpot){hvSpot.replaceWith(f);hvSpot=null}card.classList.toggle("is-full",on);document.documentElement.classList.toggle("has-full",on);b.classList.toggle("on",on);if(tip)(on?card:document.body).append(tip);if(on)hvCtl();else{card.style.removeProperty("--full-ctl");if(card.hvTurn)card.scrollIntoView({block:"center"})}};addEventListener("resize",hvCtl);addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".full-btn");if(b){const c=b.closest(".card");hvFull(c,!c.classList.contains("is-full"))}});window.matchMedia?.("(orientation: portrait)").addEventListener?.("change",()=>{const t=document.getElementById("tip");if(t)t.classList.remove("on");for(const c of document.querySelectorAll(".card.is-full")){c.scrollTop=0;c.hvTurn=1}});addEventListener("keydown",e=>{if(e.key!=="Escape")return;for(const d of document.querySelectorAll("details.info[open]")){d.open=false;d.querySelector("summary").focus()}for(const c of document.querySelectorAll(".card.is-full")){hvFull(c,false);c.querySelector(".full-btn").focus()}});(()=>{const BEAT=100,SPEED=BEAT*70/60;
+// The monitor's trace only shares the controls' row: where the controls fill the row, it would wrap
+// into a row of its own, so it is left out (checked again whenever the bar changes width).
+const decos=[...document.querySelectorAll(".monitor-deco")];
+const placeDeco=()=>{for(const d of decos){d.hidden=false;const f=d.parentElement.querySelector(".filter");if(f&&d.getBoundingClientRect().top>=f.getBoundingClientRect().bottom-2)d.hidden=true}};
+placeDeco();if(window.ResizeObserver){const ro=new ResizeObserver(placeDeco);for(const d of decos)ro.observe(d.parentElement)}else addEventListener("resize",placeDeco);
+// One beat, 100px wide: P wave (small bump), Q (short dip), R (tall spike), S (dip below the line), T wave
+// (rounder bump). Negative is up, as in SVG; 1 is the spike's height.
+const SHAPE=[[0,0],[30,0],[33,-.12],[36,-.2],[39,-.2],[42,-.12],[45,0],[54,0],[56,.12],[60,-1],[64,.28],[67,0],[76,0],[80,-.18],[84,-.3],[88,-.3],[92,-.18],[96,0]];
+const still=!!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+const T=[...document.querySelectorAll("svg.beat")].map(svg=>({svg,line:svg.querySelector(".beat-line"),dot:svg.querySelector(".beat-dot"),clip:svg.querySelector("clipPath rect"),pts:[],W:0,H:0}));
+const fit=t=>{const W=t.svg.clientWidth,H=t.svg.clientHeight;if(!W||!H||(W===t.W&&H===t.H))return;t.W=W;t.H=H;
+t.svg.setAttribute("viewBox",`0 0 ${W} ${H}`);const base=H*.68,A=H*.6,p=[];
+for(let x0=0;x0<W+BEAT;x0+=BEAT)for(const[x,v]of SHAPE)p.push([x0+x,base+v*A]);
+t.pts=p;t.line.setAttribute("d","M"+p.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join("L"));t.clip.setAttribute("height",H)};
+const yAt=(p,x)=>{for(let i=1;i<p.length;i++)if(p[i][0]>=x){const[a,b]=p[i-1],[c,d]=p[i];return b+(d-b)*(x-a)/((c-a)||1)}return p[p.length-1][1]};
+const draw=now=>{for(const t of T){fit(t);if(!t.W)continue;
+if(still||now==null){t.clip.setAttribute("x",0);t.clip.setAttribute("width",t.W);t.dot.style.opacity=0;continue}
+const D=t.W/SPEED*1000,ph=(now%(2*D))/D;
+if(ph<1){const x=ph*t.W;t.clip.setAttribute("x",0);t.clip.setAttribute("width",x);t.dot.setAttribute("cx",x);t.dot.setAttribute("cy",yAt(t.pts,x));t.dot.style.opacity=1}
+else{const x=(ph-1)*t.W;t.clip.setAttribute("x",x);t.clip.setAttribute("width",t.W-x);t.dot.style.opacity=0}}};
+if(still||!window.IntersectionObserver){draw(null);addEventListener("resize",()=>draw(null));return}let on=0,raf=0;const loop=now=>{draw(now);raf=on?requestAnimationFrame(loop):0};const io=new IntersectionObserver(es=>{for(const e of es)e.target.hvOn=e.isIntersecting;on=T.filter(t=>t.svg.hvOn).length;if(on&&!raf)raf=requestAnimationFrame(loop)});for(const t of T)io.observe(t.svg)})();;const HV=(()=>{const SHOWN=2;
+const r1=v=>(Math.round(v*10)/10).toFixed(1),r0=v=>String(Math.round(v));
+const signed1=v=>`${v>0?"+":v<0?"−":"±"}${r1(Math.abs(v))}`;
+const byName=(a,b)=>a<b?-1:a>b?1:0;
+const joinNames=ns=>ns.length>3?`${ns.slice(0,2).join(", ")} and ${ns.length-2} others`:ns.length>1?`${ns.slice(0,-1).join(", ")} and ${ns[ns.length-1]}`:ns[0];
+const B=t=>({b:t}),EU=t=>({eu:t}),SEL=t=>({sel:t}),ins=(eu,...parts)=>({eu,parts});
+const area=scope=>scope==="eu"?["the ",EU("EU-27")]:[EU("Europe")];
+const el=(tag,cls,text,parent)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;parent.appendChild(n);return n};
+function render(id,list){const box=document.getElementById(id);box.replaceChildren();
+const groups=[list.filter(it=>it.eu),list.filter(it=>!it.eu)].filter(g=>g.length);
+for(const group of groups){const ul=el("ul","ins-list",null,box);
+group.forEach((it,i)=>{const li=el("li",i>=SHOWN?"extra":"",null,ul);
+for(const p of it.parts){if(typeof p==="string")li.append(p);else if(p.b!=null)el("strong","",p.b,li);else el("mark",`hl ${p.eu!=null?"eu":"sel"}`,p.eu??p.sel,li)}})}
+if(groups.some(g=>g.length>SHOWN)){const bt=el("button","ins-more",null,box);bt.type="button";
+bt.setAttribute("aria-expanded",box.classList.contains("open"));el("span","o","Show more insights",bt);el("span","c","Show fewer insights",bt)}}
+document.addEventListener("click",e=>{const m=e.target.closest&&e.target.closest(".ins-more");if(!m)return;
+const box=m.closest(".insights"),open=box.classList.toggle("open");m.setAttribute("aria-expanded",open)});
+return{SHOWN,r1,r0,signed1,byName,joinNames,B,EU,SEL,ins,area,render}})();</script>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+const D = {"year":2024,"areas":{"AT":{"name":"Austria","eu":true,"nights":1.1930224102634093,"stays":19.5022464856012,"length":6.117358895777651},"BE":{"name":"Belgium","eu":true,"nights":0.8682832905817132,"stays":14.826129871501426,"length":5.856439260327234},"BG":{"name":"Bulgaria","eu":true,"nights":1.4950041742423879,"stays":34.15304459046579,"length":4.377367207431151},"CH":{"name":"Switzerland","eu":false,"nights":0.9616217252393314,"stays":14.542785980943643,"length":6.612362490236787},"CY":{"name":"Cyprus","eu":true,"nights":0.7123923155329508,"stays":13.6469139507329,"length":5.220171520863822},"CZ":{"name":"Czechia","eu":true,"nights":0.9057976405788513,"stays":15.814304867963145,"length":5.727710753912615},"DE":{"name":"Germany","eu":true,"nights":1.5085807984310784,"stays":20.393449030564533,"length":7.397379404386692},"DK":{"name":"Denmark","eu":true,"nights":null,"latest":null},"EE":{"name":"Estonia","eu":true,"nights":0.7821802344824677,"stays":12.428865625411458,"length":6.293255217783188},"EL":{"name":"Greece","eu":true,"nights":0.7188664853980873,"stays":14.004828945608248,"length":5.13299011498113},"ES":{"name":"Spain","eu":true,"nights":0.65511352960976,"stays":11.202135266377134,"length":5.848113007312661},"FI":{"name":"Finland","eu":true,"nights":0.7995806812136868,"stays":12.215314075980963,"length":6.545723476614543},"FR":{"name":"France","eu":true,"nights":0.7464867526032702,"stays":13.601836034363126,"length":5.488132269183192},"HR":{"name":"Croatia","eu":true,"nights":0.831491309998247,"stays":13.860864165851236,"length":5.998841775296936},"HU":{"name":"Hungary","eu":true,"nights":0.8084865483028186,"stays":14.086724501642056,"length":5.739350891746163},"IE":{"name":"Ireland","eu":true,"nights":0.9433624687271158,"stays":16.309305431321487,"length":5.784197694375257},"IS":{"name":"Iceland","eu":false,"nights":0.5805322147108588,"stays":9.05552354608191,"length":6.410807853975931},"IT":{"name":"Italy","eu":true,"nights":0.6762525726528004,"stays":9.620871058650126,"length":7.029016068610354},"LI":{"name":"Liechtenstein","eu":false,"nights":0.45722853929776336,"stays":5.1730601024615765,"length":8.83864734299517},"LT":{"name":"Lithuania","eu":true,"nights":1.0300849893499096,"stays":16.055492047343435,"length":6.4157796367277875},"LU":{"name":"Luxembourg","eu":true,"nights":0.8365731716390149,"stays":12.51618183170895,"length":6.683932711169232},"LV":{"name":"Latvia","eu":true,"nights":0.7721714597500765,"stays":13.22411934578071,"length":5.839114420851364},"MD":{"name":"Moldova","eu":false,"nights":1.6579856203578032,"stays":24.134532971125584,"length":6.869764674300546},"ME":{"name":"Montenegro","eu":false,"nights":0.7414331067213956,"stays":11.211037711646998,"length":6.613420860685631},"MT":{"name":"Malta","eu":true,"nights":0.8148543863354412,"stays":12.361498856139841,"length":6.591873653984207},"NL":{"name":"Netherlands","eu":true,"nights":null,"latest":2021},"NO":{"name":"Norway","eu":false,"nights":0.8315014784143931,"stays":14.471434648426374,"length":5.745812344215719},"PL":{"name":"Poland","eu":true,"nights":1.0885910995803771,"stays":22.4596126208563,"length":4.846882793381291},"PT":{"name":"Portugal","eu":true,"nights":0.929178380498212,"stays":9.945836200895956,"length":9.342385715285642},"RO":{"name":"Romania","eu":true,"nights":0.9467639725154366,"stays":17.94479801732533,"length":5.275980100758759},"RS":{"name":"Serbia","eu":false,"nights":1.2094484197828126,"stays":12.82566923354561,"length":9.429904964487102},"SE":{"name":"Sweden","eu":true,"nights":0.5601566646988966,"stays":11.048127094507079,"length":5.070150441855398},"SI":{"name":"Slovenia","eu":true,"nights":0.8349371854032277,"stays":12.779638305816194,"length":6.533339719194055},"SK":{"name":"Slovakia","eu":true,"nights":0.9776047908386235,"stays":15.020295180164311,"length":6.5085591136027805},"TR":{"name":"Türkiye","eu":false,"nights":0.6725711526106389,"stays":16.059121792989316,"length":4.1880942263247105}},"eu":{"name":"EU average","count":25,"nights":0.952858889511215,"stays":15.492262762546694,"length":6.150546915682312},"columns":[0.5,0.6,0.7,0.8,0.9,1.0,1.1,1.2,1.3,1.4,1.5,1.6,1.7]};
+// Chart geometry; the build reserves the same heights for the default view (chart_height, chart_height_narrow).
+const TOP = 6, CHIP = 36, GAP = 4, AXIS = 38, NLAB = 56, NCHIP = 2;
+const NS = "http://www.w3.org/2000/svg";
+const PHONE = "(max-width: 600px)";
+const state = { country: "DE", scope: "eu" };
+
+const $ = id => document.getElementById(id);
+const el = (tag, attrs = {}, parent) => {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+};
+const html = (tag, cls, text, parent) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  if (parent) parent.appendChild(n);
+  return n;
+};
+const A = g => g === "EU" ? D.eu : D.areas[g];
+const name = g => A(g).name;
+const has = g => A(g).nights != null;
+const n1 = v => (Math.round(v * 10) / 10).toFixed(1);
+const column = v => Math.round(v * 10) / 10;
+const inScope = g => state.scope === "all" || A(g).eu;
+const noFigures = g => `No ${D.year} figures${A(g).latest ? ` (latest ${A(g).latest})` : ""}`;
+
+// Countries in scope with figures, most nights first; ties by name. Equal values share a rank.
+let rows = [];
+function computeRows() {
+  rows = Object.keys(D.areas).filter(g => inScope(g) && has(g))
+    .sort((a, b) => A(b).nights - A(a).nights || name(a).localeCompare(name(b)));
+}
+const rankOf = g => 1 + rows.filter(o => A(o).nights > A(g).nights).length;
+// The view's columns: every country in scope plus the EU average, lowest at the bottom of its column.
+function stacks() {
+  const s = new Map(D.columns.map(c => [c, []]));
+  for (const g of [...rows, "EU"].sort((a, b) => A(a).nights - A(b).nights)) s.get(column(A(g).nights)).push(g);
+  return s;
+}
+
+/* ---------- Tooltip ---------- */
+const tip = $("tip");
+function placeTip(evt) {
+  const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = evt.clientX + pad, y = evt.clientY + pad;
+  if (x + w > innerWidth - 8) x = evt.clientX - w - pad;
+  if (y + h > innerHeight - 8) y = evt.clientY - h - pad;
+  tip.style.left = `${Math.max(8, x)}px`;
+  tip.style.top = `${Math.max(8, y)}px`;
+}
+const hideTip = () => tip.classList.remove("on");
+addEventListener("scroll", hideTip, { passive: true });
+let touch = false;
+addEventListener("pointerdown", e => {
+  touch = e.pointerType !== "mouse";
+  if (touch && !e.target.closest?.("svg[role=img]")) hideTip();
+}, { capture: true, passive: true });
+function chipTip(evt, g) {
+  const a = A(g);
+  tip.replaceChildren();
+  html("span", "tv", `${n1(a.nights)} nights per person`, tip);
+  html("span", "tn", g === "EU" ? `EU average (${a.count} countries with figures)` : name(g), tip);
+  if (g !== "EU") html("span", "tm", `#${rankOf(g)} of ${rows.length}, most nights first`, tip);
+  html("span", "tm", `${n1(a.stays)} hospital stays per 100 people`, tip);
+  html("span", "tm", `${n1(a.length)} nights per stay`, tip);
+  tip.classList.add("on");
+  placeTip(evt);
+}
+
+/* ---------- The chart ---------- */
+function chip(svg, g, x, y, w) {
+  const cls = g === "EU" ? "avg" : g === state.country ? "hl" : A(g).eu ? "" : "other";
+  const gr = el("g", { class: `chip ${cls}`, "data-g": g }, svg);
+  el("rect", { x, y, width: w, height: CHIP, rx: 4 }, gr);
+  el("text", { class: "cv", x: x + 6, y: y + 15 }, gr).textContent = n1(A(g).nights);
+  const label = g === "EU" ? "EU average" : name(g), room = Math.floor((w - 12) / 6.6);
+  el("text", { class: "cn", x: x + 6, y: y + 29 }, gr).textContent = label.length > room ? label.slice(0, Math.max(1, room - 1)) + "…" : label;
+}
+function renderChart() {
+  const svg = $("nights");
+  svg.replaceChildren();
+  const W = svg.clientWidth || 900, s = stacks(), cols = D.columns;
+  if (window.matchMedia?.(PHONE).matches) {
+    // Phones: one row per column, highest first, NCHIP tiles to a line
+    let y = TOP;
+    const w = (W - NLAB) / NCHIP;
+    for (const c of [...cols].reverse()) {
+      const list = [...s.get(c)].reverse(), lines = Math.max(1, Math.ceil(list.length / NCHIP)), h = lines * (CHIP + GAP);
+      el("text", { class: "col-tick" + (list.length ? "" : " empty"), x: 4, y: y + CHIP / 2 + 5 }, svg).textContent = n1(c);
+      list.forEach((g, i) => chip(svg, g, NLAB + (i % NCHIP) * w, y + Math.floor(i / NCHIP) * (CHIP + GAP), w - GAP));
+      y += h + 8;
+      el("line", { class: "row-rule", x1: 0, x2: W, y1: y - 4, y2: y - 4 }, svg);
+    }
+    svg.setAttribute("viewBox", `0 0 ${W} ${y}`);
+    svg.setAttribute("height", y);
+    svg.style.height = `${y}px`;
+    return;
+  }
+  svg.style.height = "";
+  const most = Math.max(...[...s.values()].map(l => l.length));
+  const H = TOP + most * (CHIP + GAP) + AXIS, base = H - AXIS, cw = W / cols.length;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("height", H);
+  cols.forEach((c, i) => {
+    const list = s.get(c), x = i * cw;
+    list.forEach((g, k) => chip(svg, g, x + 2, base - (k + 1) * (CHIP + GAP) + GAP / 2, cw - 4));
+    el("line", { class: "col-base", x1: x + 2, x2: x + cw - 2, y1: base + 1, y2: base + 1 }, svg);
+    el("text", { class: "col-tick" + (list.length ? "" : " empty"), x: x + cw / 2, y: base + 17, "text-anchor": "middle" }, svg).textContent = n1(c);
+  });
+  el("text", { class: "axis-note", x: W, y: H - 1, "text-anchor": "end" }, svg).textContent = "nights per person →";
+}
+const chart = $("nights");
+const chipOf = evt => evt.target.closest?.(".chip")?.getAttribute("data-g");
+chart.addEventListener("pointermove", evt => { const g = chipOf(evt); if (g) chipTip(evt, g); else hideTip(); });
+chart.addEventListener("pointerleave", hideTip);
+chart.addEventListener("click", evt => {
+  const g = chipOf(evt);
+  if (g && g !== "EU") setCountry(g);
+  if (g && touch) chipTip(evt, g);
+});
+
+/* ---------- Insights under the chart (the build writes the default view's: nights_insights) ---------- */
+function nightsInsights() {
+  const { B, EU, SEL, ins, r1, joinNames, byName } = HV, g = state.country, out = [], area = HV.area(state.scope), e = D.eu;
+  const col = c => column(A(c).nights);
+  const hi = col(rows[0]), lo = col(rows.at(-1));
+  const topG = rows.filter(c => col(c) === hi), top = topG.map(name).sort(byName), low = rows.filter(c => col(c) === lo).map(name).sort(byName);
+  out.push(ins(true, "Across ", ...area, ", people spent the most nights in hospital in ", B(joinNames(top)),
+    `: ${n1(hi)} nights per person in ${D.year}, spread over everyone, including people who never went.`));
+  out.push(ins(true, "Across ", ...area, ", people spent the fewest nights in hospital in ", B(joinNames(low)), `, ${n1(lo)} per person.`));
+  out.push(ins(true, "On average across the ", B(`${e.count} countries`), " of the ", EU("EU-27"),
+    ` with figures, people spent ${n1(e.nights)} nights in hospital: ${r1(e.stays)} hospital stays for every 100 people, each ${r1(e.length)} nights long.`));
+  if (topG.length >= 2) {
+    const [x, y] = [...topG].sort((a, b) => A(b).length - A(a).length);
+    out.push(ins(true, "Across ", ...area, ", ", B(name(x)), " and ", B(name(y)),
+      ` reach the most nights in different ways: ${name(x)} with fewer, longer stays (${r1(A(x).stays)} per 100 people, ${r1(A(x).length)} nights each), ${name(y)} with many short ones (${r1(A(y).stays)} per 100 people, ${r1(A(y).length)} nights each).`));
+  }
+  if (!has(g)) {
+    out.push(ins(false, `Eurostat has no ${D.year} figures on hospital stays in `, SEL(name(g)), A(g).latest ? `; its latest are from ${A(g).latest}.` : "."));
+    return out;
+  }
+  const a = A(g), ratio = a.nights / e.nights, t = Math.round(ratio * 10);
+  const cmp = t > 10 ? `${r1(ratio)} times the EU average` : t === 10 ? "about the EU average" : `fewer than the EU average of ${n1(e.nights)}`;
+  out.push(ins(false, "In ", SEL(name(g)), ", people spent ", B(`${n1(a.nights)} nights`), ` in a hospital bed on average in ${D.year}: ${cmp}.`));
+  out.push(ins(false, "In ", SEL(name(g)), ", hospitals counted ", B(`${r1(a.stays)} stays`),
+    ` for every 100 people, ${r1(a.length)} nights each: people went ${a.stays > e.stays ? "more often" : "less often"} than the EU average, and stayed ${a.length > e.length ? "longer" : "shorter"}.`));
+  return out;
+}
+
+/* ---------- Table view ---------- */
+function renderTable() {
+  if (!$("table-card").open) return;
+  const tb = $("tbody");
+  tb.replaceChildren();
+  const nodata = Object.keys(D.areas).filter(g => inScope(g) && !has(g)).sort((a, b) => name(a).localeCompare(name(b)));
+  for (const g of [...rows, "EU", ...nodata]) {
+    const tr = html("tr", g === state.country ? "hl" : "", null, tb), a = A(g);
+    html("td", "r", g === "EU" || !has(g) ? "" : `#${rankOf(g)}`, tr);
+    const td = html("td", "", null, tr);
+    if (g === "EU") html("strong", "", `EU average (${a.count} countries)`, td);
+    else { const btn = html("button", "", name(g), td); btn.type = "button"; btn.addEventListener("click", () => setCountry(g)); }
+    html("td", "r", has(g) ? n1(a.nights) : noFigures(g), tr);
+    html("td", "r", has(g) ? n1(a.stays) : "–", tr);
+    html("td", "r", has(g) ? n1(a.length) : "–", tr);
+  }
+}
+$("table-card").addEventListener("toggle", renderTable);
+
+/* ---------- Controls ---------- */
+function render() {
+  computeRows();
+  for (const b of $("scope").children) b.setAttribute("aria-pressed", b.dataset.v === state.scope);
+  $("key-other").hidden = state.scope !== "all";
+  renderChart(); renderTable(); HV.render("nights-ins", nightsInsights());
+}
+function setCountry(g) { state.country = g; $("country").value = g; render(); }
+function fillCountries() {
+  const s = $("country");
+  s.replaceChildren();
+  Object.keys(D.areas).filter(inScope).sort((a, b) => name(a).localeCompare(name(b)))
+    .forEach(g => { const o = html("option", "", name(g), s); o.value = g; });
+  s.value = state.country;
+}
+$("scope").addEventListener("click", e => {
+  const v = e.target.dataset?.v;
+  if (!v) return;
+  state.scope = v;
+  if (!inScope(state.country)) state.country = "DE";
+  fillCountries(); render();
+});
+$("country").addEventListener("change", e => setCountry(e.target.value));
+
+let lastW = 0;
+new ResizeObserver(() => {
+  const w = chart.clientWidth;
+  if (Math.abs(w - lastW) < 2) return;
+  lastW = w;
+  renderChart();
+}).observe(document.querySelector("main"));
+
+fillCountries();
+render();
+</script>
+</body>
+</html>
