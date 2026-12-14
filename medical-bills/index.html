@@ -1,0 +1,1055 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where is paying for medical care a heavy burden? · healthviz</title>
+<meta name="description" content="How many people whose household needed medical care find paying for it a heavy burden, in every EU country, by household and income: an interactive sorting machine with Eurostat data.">
+<link rel="canonical" href="https://healthviz.eu/medical-bills/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="healthviz">
+<link rel="alternate" type="application/rss+xml" title="healthviz: new assessments" href="https://healthviz.eu/feed.xml">
+<meta name="theme-color" content="#fbeee8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#030605" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem('hv-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="healthviz">
+<meta property="og:title" content="Where is paying for medical care a heavy burden? · healthviz">
+<meta property="og:description" content="How many people whose household needed medical care find paying for it a heavy burden, in every EU country, by household and income: an interactive sorting machine with Eurostat data.">
+<meta property="og:url" content="https://healthviz.eu/medical-bills/">
+<meta property="og:image" content="https://healthviz.eu/medical-bills/og.png?v=b305db4493">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Where is paying for medical care a heavy burden? A healthviz chart of the data on a bedside monitor.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Dataset", "name": "Where is paying for medical care a heavy burden?", "description": "How many people whose household needed medical care find paying for it a heavy burden, in every EU country, by household and income: an interactive sorting machine with Eurostat data.", "url": "https://healthviz.eu/medical-bills/", "keywords": ["cost of health care", "medical bills", "financial burden", "affordability", "EU-SILC", "poverty", "Europe", "EU", "Eurostat"], "variableMeasured": ["Financial burden of medical care: heavy, some, none"], "temporalCoverage": "2025", "spatialCoverage": {"@type": "Place", "name": "Europe: EU-27 and other European countries"}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "datePublished": "2026-12-14", "dateModified": "2026-10-20", "isBasedOn": ["https://ec.europa.eu/eurostat/databrowser/view/ilc_hch01/default/table"], "creditText": "Eurostat (ilc_hch01)", "distribution": {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://healthviz.eu/medical-bills/data.csv"}, "sourceOrganization": {"@type": "Organization", "name": "Eurostat", "url": "https://ec.europa.eu/eurostat"}, "@id": "https://healthviz.eu/medical-bills/#dataset"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "healthviz", "item": "https://healthviz.eu/"}, {"@type": "ListItem", "position": 2, "name": "Where is paying for medical care a heavy burden?", "item": "https://healthviz.eu/medical-bills/"}]}]}</script>
+<style>
+/* Shared by every healthviz page. Pasted inline at build time.
+   Design: "the patient chart", tilted towards the EU's blue and gold. In light mode every
+   page is a printout on ECG paper (red millimetre grid, tractor-feed paper) written on in
+   blue ballpoint with a gold highlighter; in dark mode it is a bedside monitor (blue
+   phosphor on navy black, gold accents, scanlines). --ink is the room's accent (blue / gold);
+   --mark marks the selection inside charts (red in both, apart from the blue data). Data colours (--series-*, --seq-*)
+   are the validated palette and stay the same in both: only the room around them changes. */
+:root {
+  /* The lightbulb that marks opening sentences and insights (an SVG mask in the ink colour) */
+  --bulb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 30 30' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4a6 6 0 0 0-3.5 10.9c.7.5 1.1 1.3 1.1 2.1v.5h4.8V17c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 4z'/%3E%3Cpath d='M10 20.2h4M10.8 22.6h2.4M10.6 12.8l1.4-2 1.4 2'/%3E%3Cpath d='M12 .2v1.3M3.4 3.6l1 1M20.6 3.6l-1 1M.6 10.4h1.4M22 10.4h1.4'/%3E%3C/svg%3E");
+  color-scheme: light;
+  --page: #f9f0e9;
+  --surface: #fffdf7;
+  --text: #141a3a;
+  --text-2: #434865;
+  --muted: #68647e;
+  --grid: #f1d3cc;
+  --axis: #d6a79e;
+  --border: rgba(20, 26, 58, 0.16);
+  --land: #efe7e0;
+  --out: #ddd4cb;
+  --hatch: #c4b8ae;
+  --series-1: #2d58d0;
+  --series-2: #eb6834;
+  --series-3: #1baf7a; --series-4: #eda100; --series-5: #e87ba4;
+  --wash: rgba(29, 63, 154, 0.07);
+  --seq-1: #8aa5ee; --seq-2: #6688e6; --seq-3: #4a6dda;
+  --seq-4: #3456c4; --seq-5: #22409e; --seq-6: #142b70;
+  /* The room: ink, paper, grid */
+  --ink: #1d3f9a;
+  --ink-soft: rgba(29, 63, 154, 0.14);
+  --on-ink: #fff;
+  --hl: rgba(255, 204, 0, 0.5);
+  --mark: #d0283a; --mark-soft: rgba(208, 40, 58, 0.12); --alert: #d0283a; --on-mark: #fff;
+  --flip: #ffcc00; /* accent on an inverted (text-coloured) background */
+  --ecg-minor: rgba(222, 72, 72, 0.10);
+  --ecg-major: rgba(222, 72, 72, 0.22);
+  --hole: #f3ddd5;
+  --bar-paper: rgba(29, 63, 154, 0.06);
+  --glow: none;
+  --paper-shadow: 0 1px 0 rgba(27, 22, 38, .06), 0 14px 30px -18px rgba(90, 20, 30, .35);
+  /* The monitor strip (key figures) is a screen in both modes */
+  --screen: #020a12; --bezel: #16213f;
+  --ch-1: #6f9dff; --ch-2: #ffd23d; --ch-3: #3fd6ff; --ch-4: #ff6b86;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --serif: ui-serif, "New York", "Iowan Old Style", Charter, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: var(--serif); /* notes in the margin: always set in italic */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #02040b; --surface: #060d18; --text: #e2e9ff; --text-2: #a9bbef;
+    --muted: #7b8ab3; --grid: #0f1a30; --axis: #1e2d52; --border: rgba(111, 157, 255, 0.2);
+    --land: #0d1820; --out: #13212c; --hatch: #2a424c;
+    --series-1: #4a78ec; --series-2: #d95926; --wash: rgba(111, 157, 255, 0.08);
+    --series-3: #199e70; --series-4: #c98500; --series-5: #d55181;
+    --seq-1: #25439f; --seq-2: #3459c8; --seq-3: #4f75e2;
+    --seq-4: #7d9df0; --seq-5: #abc0f7; --seq-6: #d9e3fd;
+    --ink: #ffcc33; --ink-soft: rgba(255, 204, 51, 0.18); --on-ink: #0a1024; --hl: rgba(255, 204, 51, 0.24);
+    --mark: #ff4d61; --mark-soft: rgba(255, 77, 97, 0.16); --alert: #ff4d61; --on-mark: #0a1024; --flip: #1d3f9a;
+    --ecg-minor: rgba(111, 157, 255, 0.04); --ecg-major: rgba(111, 157, 255, 0.09);
+    --hole: #000; --bar-paper: rgba(111, 157, 255, 0.06);
+    --glow: 0 0 10px rgba(111, 157, 255, 0.45);
+    --paper-shadow: 0 0 0 1px rgba(111, 157, 255, .14), 0 0 28px -8px rgba(111, 157, 255, .2);
+    --screen: #01040c; --bezel: #101a36;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #02040b; --surface: #060d18; --text: #e2e9ff; --text-2: #a9bbef;
+  --muted: #7b8ab3; --grid: #0f1a30; --axis: #1e2d52; --border: rgba(111, 157, 255, 0.2);
+  --land: #0d1820; --out: #13212c; --hatch: #2a424c;
+  --series-1: #4a78ec; --series-2: #d95926; --wash: rgba(111, 157, 255, 0.08);
+  --series-3: #199e70; --series-4: #c98500; --series-5: #d55181;
+  --seq-1: #25439f; --seq-2: #3459c8; --seq-3: #4f75e2;
+  --seq-4: #7d9df0; --seq-5: #abc0f7; --seq-6: #d9e3fd;
+  --ink: #ffcc33; --ink-soft: rgba(255, 204, 51, 0.18); --on-ink: #0a1024; --hl: rgba(255, 204, 51, 0.24);
+  --mark: #ff4d61; --mark-soft: rgba(255, 77, 97, 0.16); --alert: #ff4d61; --on-mark: #0a1024; --flip: #1d3f9a;
+  --ecg-minor: rgba(111, 157, 255, 0.04); --ecg-major: rgba(111, 157, 255, 0.09);
+  --hole: #000; --bar-paper: rgba(111, 157, 255, 0.06);
+  --glow: 0 0 10px rgba(111, 157, 255, 0.45);
+  --paper-shadow: 0 0 0 1px rgba(111, 157, 255, .14), 0 0 28px -8px rgba(111, 157, 255, .2);
+  --screen: #01040c; --bezel: #101a36;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--text); background-color: var(--page);
+  /* ECG paper: 1 mm minor lines, 5 mm major lines */
+  background-image:
+    linear-gradient(var(--ecg-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ecg-major) 1px, transparent 1px),
+    linear-gradient(var(--ecg-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ecg-minor) 1px, transparent 1px);
+  background-size: 30px 30px, 30px 30px, 6px 6px, 6px 6px;
+  font: 15px/1.5 var(--sans);
+  overflow-x: clip;
+}
+::selection { background: var(--hl); color: var(--text); }
+main { max-width: 1440px; margin: 0 auto; padding: 8px 24px 48px; position: relative; }
+h1 {
+  font-family: var(--mono); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(30px, 5.4vw, 70px); line-height: .98; letter-spacing: -0.055em;
+  margin: 14px 0 22px; text-shadow: var(--glow); max-width: 17ch; text-wrap: balance;
+}
+/* An entry's introduction under its title: what it explores, in a sentence or three */
+/* On a slip of paper over the grid, so the ECG lines don't run through the text */
+.chart-head .intro { margin: -6px 0 8px; max-width: 64ch; padding: 10px 16px 11px; font: 18.5px/1.55 var(--serif); color: var(--text);
+  background: var(--surface); border-left: 3px solid var(--ink); border-radius: 2px; box-shadow: var(--paper-shadow); text-wrap: pretty; }
+.chart-head .intro::before { /* a small label, like a heading on a chart's notes */
+  content: "What's it about"; display: block; margin-bottom: 4px; font: 800 10.5px/1.3 var(--mono);
+  letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+@media (max-width: 600px) { .chart-head .intro { font-size: 17px; } }
+h1 .qm {
+  color: var(--ink); display: inline-block; font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: 1.5em; line-height: 0; transform: rotate(10deg) translateY(.06em); margin-left: .04em; letter-spacing: 0;
+}
+h2 { font-size: 16px; margin: 0; }
+.eyebrow {
+  margin: 0; display: inline-flex; gap: 0; font: 600 12.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .12em;
+  border: 1.5px solid var(--text); background: var(--surface);
+}
+.eyebrow a { background: var(--text); color: var(--page); padding: 6px 9px; text-decoration: none; margin-right: 9px; }
+@media (hover: hover) { .eyebrow a:hover { background: var(--ink); color: var(--on-ink); } }
+.eyebrow { padding-right: 10px; align-items: center; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.num { font-variant-numeric: tabular-nums; }
+a { color: inherit; text-decoration-color: var(--ink); text-underline-offset: 3px; }
+
+/* Site header: brand, nav, theme switch */
+.site-header {
+  max-width: 1440px; margin: 0 auto; padding: 18px 24px 0; position: relative;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand {
+  font: 800 19px/1 var(--mono); letter-spacing: -0.04em; text-decoration: none; text-transform: lowercase;
+  display: inline-flex; align-items: center; gap: 10px; text-shadow: var(--glow);
+}
+.brand::before {
+  content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--alert);
+  box-shadow: 0 0 0 3px var(--mark-soft); animation: hv-beat 1.1s infinite;
+}
+@keyframes hv-beat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.45); } 24% { transform: scale(.95); } 36% { transform: scale(1.2); } }
+.site-header nav { display: flex; gap: 6px; font: 600 13px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; align-items: center; }
+.site-header nav a { color: var(--text); text-decoration: none; padding: 7px 9px; border: 1.5px solid transparent; }
+.site-header nav a::before { content: "["; color: var(--ink); }
+.site-header nav a::after { content: "]"; color: var(--ink); }
+@media (hover: hover) { .site-header nav a:hover { border-color: var(--text); background: var(--surface); } }
+.theme-switch {
+  font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; cursor: pointer;
+  color: var(--text); background: var(--surface); border: 1.5px solid var(--text); padding: 6px 8px; margin-left: 6px;
+  box-shadow: 2px 2px 0 var(--text);
+}
+.theme-switch:active { transform: translate(2px, 2px); box-shadow: none; }
+.theme-switch .t-dark { display: none; }
+:root[data-theme="dark"] .theme-switch .t-dark { display: inline; }
+:root[data-theme="dark"] .theme-switch .t-light { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-switch .t-dark { display: inline; }
+  :root:not([data-theme="light"]) .theme-switch .t-light { display: none; }
+}
+/* Heart traces (the control monitor's): drawn by site.TRACE_JS, a 2px line with a red dot at its tip */
+.beat-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.beat-dot { fill: var(--alert); filter: drop-shadow(0 0 4px var(--alert)); }
+/* Reading progress: an IV line down the right edge, filling as you scroll */
+.drip { position: fixed; top: 0; right: 0; width: 5px; height: 100vh; z-index: 30; pointer-events: none;
+  background: var(--ink); transform-origin: top; transform: scaleY(0); animation: hv-drip linear both; animation-timeline: scroll(root); }
+@keyframes hv-drip { to { transform: scaleY(1); } }
+
+.site-footer {
+  max-width: 1440px; margin: 40px auto 0; padding: 26px 24px 56px; font: 13px/1.7 var(--mono); color: var(--text-2);
+  text-transform: uppercase; letter-spacing: .06em; position: relative;
+}
+.site-footer::before {
+  content: "— — — end of report — — —"; display: block; text-align: center; letter-spacing: .3em; color: var(--ink); margin-bottom: 22px;
+}
+.site-footer p { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+.site-footer .sig { font: italic 26px/1 var(--hand); text-transform: none; letter-spacing: 0; color: var(--ink); transform: rotate(-4deg);
+  display: inline-block; border-bottom: 1px solid var(--text-2); padding: 0 18px 4px 4px; margin-right: 10px; }
+
+/* Data snapshot: an admission-style sheet beside an entry's title (below it on narrow screens),
+   like the home page's admission sheet: a title bar, ruled rows, one big figure, a handwritten note. */
+.snapshot {
+  margin: 0; font: 13px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .05em; background: var(--surface);
+  border: 1.5px solid var(--text); box-shadow: 6px 6px 0 var(--text); transform: rotate(1.6deg);
+}
+.snapshot-k {
+  margin: 0; padding: 8px 12px; background: var(--text); color: var(--page); font-weight: 800; letter-spacing: .2em; text-align: center;
+}
+.snapshot dl { margin: 0; }
+.snapshot dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 14px; border-bottom: 1px dashed var(--border); }
+.snapshot dt { color: var(--text-2); flex: none; }
+.snapshot dd { margin: 0; font-weight: 800; text-align: right; }
+.snapshot dl div:first-child { align-items: center; }
+.snapshot dl div:first-child dt { flex: 0 1 auto; } /* the label may wrap; the big date never does */
+.snapshot dl div:first-child dd { flex: none; white-space: nowrap; }
+.snapshot dl div:first-child dd { font-size: 22px; line-height: 1.05; color: var(--ink); text-shadow: var(--glow); letter-spacing: -0.01em; }
+.snapshot-note {
+  margin: 0; padding: 12px 18px 14px; font: italic 18px/1.25 var(--hand); text-transform: none; letter-spacing: 0; color: var(--ink);
+  text-align: center; transform: rotate(-1.5deg);
+}
+.snapshot-note a { display: table; margin: 0 auto; font-size: 14.5px; white-space: nowrap; } /* centred */
+.sources { margin: 0 0 18px; padding: 0; list-style: none; counter-reset: rx; }
+.sources li { margin-bottom: 8px; padding-left: 46px; position: relative; counter-increment: rx; }
+.sources li:target { background: var(--hl); } /* reached from a chart's source credit */
+.sources li::before {
+  content: "Rx" counter(rx); position: absolute; left: 0; top: 1px; font: 700 13px/1 var(--mono); color: var(--ink);
+  border: 1.5px solid var(--ink); padding: 3px 4px; border-radius: 3px;
+}
+.sources code { font: 14px var(--mono); background: var(--wash); padding: 1px 4px; }
+
+/* Decorations every entry header may use */
+.chart-head {
+  position: relative; padding: 26px 0 8px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 320px; column-gap: 48px; align-items: start;
+}
+.chart-head > * { grid-column: 1; justify-self: start; }
+.chart-head > .snapshot { grid-column: 2; grid-row: 1 / span 5; justify-self: stretch; align-self: end; }
+
+@media (max-width: 960px) {
+  .chart-head { grid-template-columns: minmax(0, 1fr); }
+  .chart-head > .snapshot { grid-column: 1; grid-row: auto; justify-self: start; width: min(100%, 420px); margin: 28px 0 0 4px; transform: rotate(1deg); }
+}
+@media (max-width: 600px) {
+  .site-header, .site-footer { padding-left: 16px; padding-right: 16px; }
+  /* Header on one row: the theme switch shows its icon only (it keeps its label for screen readers),
+     the links drop their decorative brackets */
+  .site-header { gap: 8px; }
+  .site-header nav { gap: 0; letter-spacing: .06em; }
+  .site-header nav a { padding: 0 8px; }
+  .site-header nav a::before, .site-header nav a::after { content: none; }
+  .theme-switch .tw { display: none; }
+  .theme-switch { font-size: 17px; min-width: 40px; justify-content: center; margin-left: 4px; }
+  /* The tilted snapshot sheet and its shadow stay inside the screen */
+  .chart-head > .snapshot { width: calc(100% - 14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand::before { animation: none; }
+}
+/* Touch screens: every control is at least 44px tall (Apple's 44pt, close to Material's 48dp; WCAG 2.2
+   asks for 24px). Links inside running text keep their size. */
+@media (pointer: coarse) {
+  .brand { padding: 8px 0; }
+  .site-header nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; }
+  .theme-switch { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }
+  .eyebrow a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; }
+  .snapshot-note a { padding: 10px 6px; margin-top: 4px; }
+  .site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  a, button, summary, select, input { -webkit-tap-highlight-color: transparent; }
+}
+/* Monitor mode: scanlines over everything */
+:root[data-theme="dark"] body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 40;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 40;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px);
+  }
+}
+
+/* Components shared by entry pages: filters, tiles, cards, chart axes, table, tooltip, notes.
+   Pasted inline at build time, after shell.css. Filters are a control panel of physical keys,
+   key figures a bedside monitor, cards tractor-feed printouts, the table bluebar paper,
+   the tooltip embossed label tape, and the notes a lined case-notes sheet. */
+
+/* Filters: the bedside monitor, a dark screen in its bezel in both modes, above everything they scope.
+   Every control has the same height (--ctl-h) and type; on phones the toggles share one row that scrolls
+   sideways, the year slider gets its own row, and the text labels are kept for screen readers only. */
+.filters {
+  --ctl-h: 30px;
+  --scr-text: #d3ddff; --scr-dim: #8fa3d6; --scr-line: rgba(111, 157, 255, .45); --scr-key: #6f9dff; --scr-gold: #ffd23d;
+  position: sticky; top: 0; z-index: 5; color-scheme: dark; color: var(--scr-text);
+  display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+  /* Full width of the page: the controls line up with the content column (main: max 1440px, 24px padding) */
+  margin: 26px calc(50% - 50vw) 22px; padding: 10px max(24px, calc(50vw - 696px));
+  background: var(--screen); border: 8px solid var(--bezel); border-width: 8px 0; border-radius: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), 0 14px 26px -18px rgba(0, 0, 0, .7);
+}
+.filters::after { /* screen glare and scanlines */
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 6px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .06), transparent 40%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px);
+}
+.filters::before {
+  content: "CONTROLS"; font: 800 10px/1 var(--mono); letter-spacing: .22em; color: var(--screen); background: var(--scr-key);
+  padding: 4px 5px; writing-mode: vertical-rl; transform: rotate(180deg); align-self: stretch; text-align: center; margin: -2px 0;
+}
+.filter-row { display: contents; } /* one wrapping line with the year on desktop; its own row on phones */
+.filter { display: flex; align-items: center; gap: 7px; }
+.filter > .label { font: 700 11.5px/1 var(--mono); color: var(--scr-dim); text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; }
+.seg { display: inline-flex; gap: 4px; padding: 0; }
+.seg button {
+  height: var(--ctl-h, 30px); display: inline-flex; align-items: center; white-space: nowrap;
+  border: 1.5px solid var(--scr-line); background: transparent; color: var(--scr-text); font: 600 12.5px/1 var(--mono);
+  text-transform: uppercase; letter-spacing: .03em; padding: 0 9px; border-radius: 4px; cursor: pointer;
+  transition: background .1s, box-shadow .1s;
+}
+@media (hover: hover) { .seg button:hover { background: rgba(111, 157, 255, .14); } }
+.seg button[aria-pressed="true"] {
+  background: var(--scr-key); color: var(--screen); border-color: var(--scr-key); box-shadow: 0 0 12px rgba(111, 157, 255, .55);
+}
+select {
+  height: var(--ctl-h, 30px); max-width: 220px; text-overflow: ellipsis;
+  font: 700 12.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .03em; color: var(--scr-text); background: rgba(111, 157, 255, .1);
+  border: 1.5px solid var(--scr-line); border-radius: 4px; padding: 0 8px; cursor: pointer;
+}
+.year { flex: 1 1 240px; min-width: 200px; }
+.year input { flex: 1; accent-color: var(--scr-key); min-width: 100px; margin: 0; }
+.year output {
+  font: 800 16px/1 var(--mono); font-variant-numeric: tabular-nums; min-width: 2.8em; color: var(--scr-gold); text-shadow: 0 0 10px rgba(255, 210, 61, .45);
+}
+.icon-btn {
+  width: var(--ctl-h, 30px); height: var(--ctl-h, 30px); flex: none; display: grid; place-items: center; cursor: pointer;
+  border: 1.5px solid var(--scr-key); border-radius: 50%; background: var(--scr-key); color: var(--screen); box-shadow: 0 0 10px rgba(111, 157, 255, .45);
+}
+@media (hover: hover) { .icon-btn:hover { filter: brightness(1.1); } }
+.icon-btn:active { transform: translateY(1px); }
+.icon-btn svg { width: 11px; height: 11px; fill: currentColor; }
+button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.filters :focus-visible { outline-color: var(--scr-gold); }
+/* Decoration, not a control: a dim heart trace sweeping in the room right of the controls (as in the
+   header, with its red dot), behind a thin divider; no frame, no label, no pointer, hidden from screen
+   readers. Still for reduced motion. */
+.monitor-deco { flex: 1 1 160px; min-width: 120px; align-self: stretch; min-height: 30px; position: relative; overflow: hidden;
+  border-left: 1px solid rgba(111, 157, 255, .22); margin-left: 4px; opacity: .45; pointer-events: none; }
+.monitor-deco[hidden] { display: none; } /* no room left in the controls' row: see site.TRACE_JS */
+.monitor-deco svg { position: absolute; left: 6px; top: 2px; width: calc(100% - 6px); height: calc(100% - 4px); overflow: visible; }
+.mon-trace .beat-line { stroke: var(--scr-key); filter: drop-shadow(0 0 3px rgba(111, 157, 255, .6)); }
+.monitor-deco .beat-dot { fill: #ff4d61; filter: drop-shadow(0 0 5px #ff4d61); }
+
+/* Key figures: a patient wristband. One band with rounded ends, a snap button at the left and a barcode
+   at the right, the four readings side by side with dotted lines between them. */
+.tiles {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-bottom: 30px;
+  border-radius: 999px; padding: 4px 76px 4px 52px; background: var(--surface);
+  border: 1.5px solid var(--border); box-shadow: var(--paper-shadow); position: relative;
+}
+.tiles::before { /* the snap */
+  content: ""; position: absolute; left: 16px; top: 50%; width: 20px; height: 20px; margin-top: -10px;
+  border-radius: 50%; background: var(--ink); box-shadow: inset 0 0 0 5px var(--surface), 0 0 0 1.5px var(--ink);
+}
+.tiles::after { /* the barcode */
+  content: ""; position: absolute; right: 26px; top: 24%; bottom: 24%; width: 34px; opacity: .75;
+  background: repeating-linear-gradient(90deg, var(--text) 0 2px, transparent 2px 3px, var(--text) 3px 4px, transparent 4px 7px,
+    var(--text) 7px 10px, transparent 10px 12px);
+}
+.tile { background: transparent; padding: 14px 18px 12px; min-width: 0; color: var(--ink); position: relative; }
+.tile + .tile { border-left: 1.5px dotted var(--border); }
+/* Two readings per row on narrower screens: a band with softer ends, no barcode, dotted lines between the rows */
+@media (max-width: 960px) {
+  .tiles { border-radius: 30px; padding: 4px 16px 4px 46px; }
+  .tiles::after { display: none; }
+  .tile:nth-child(3) { border-left: 0; }
+  .tile:nth-child(n+3) { border-top: 1.5px dotted var(--border); }
+}
+.tile .k { font: 700 12px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .12em; margin: 0 0 4px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .v { font: 700 34px/1.15 var(--mono); letter-spacing: -0.04em; margin: 0; color: var(--text); font-variant-numeric: tabular-nums; }
+.tile .v small { font-size: 14px; font-weight: 500; opacity: .85; margin-left: 4px; letter-spacing: 0; }
+.tile .s { font: 13px/1.5 var(--mono); color: var(--text-2); margin: 4px 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Tiles are filled by the script: each line keeps its height from the start (no layout shift). */
+.tile .k, .tile .s { min-height: 1.5em; }
+.tile .v { min-height: 1.2em; }
+
+/* Insights under each chart, as lightbulb bullets. Whose number a sentence is about is highlighted in it:
+   the EU-27 (or Europe) on a blue tint, the selected country on the selection red's tint. The EU-27's bullets
+   come first, then the selected country's; two of each show, "Show more insights" opens the rest in place. */
+.insights { margin: 16px 0 0; padding-top: 14px; border-top: 1.5px dashed var(--border); }
+.ins-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.ins-list + .ins-list { margin-top: 14px; } /* the EU-27's bullets, then the selected country's */
+.ins-list li { position: relative; padding-left: 1.6em; font: 16.5px/1.55 var(--serif); color: var(--text); } /* the full width of the chart */
+.ins-list li::before {
+  content: ""; position: absolute; left: 0; top: .22em; width: 1.1em; height: 1.1em; background: var(--ink); transform: rotate(-14deg);
+  -webkit-mask: var(--bulb) center / contain no-repeat; mask: var(--bulb) center / contain no-repeat;
+}
+.ins-list li.extra { display: none; }
+.insights.open .ins-list li.extra { display: block; }
+.ins-list mark.hl { color: var(--text); font-weight: 700; padding: 0 .22em; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ins-list mark.eu { background: color-mix(in srgb, var(--series-1) 24%, transparent); }
+.ins-list mark.sel { background: color-mix(in srgb, var(--mark) 22%, transparent); }
+.ins-more { margin: 10px 0 0 1.6em; padding: 0; border: 0; background: none; cursor: pointer; color: var(--ink);
+  font: italic 15.5px var(--serif); text-decoration: underline; text-decoration-color: var(--ink); text-underline-offset: 3px; }
+.ins-more .c, .insights.open .ins-more .o { display: none; }
+.insights.open .ins-more .c { display: inline; }
+@media (pointer: coarse) { .ins-more { min-height: 44px; } }
+
+/* Hints inside a chart card (a term explained, e.g. "Pension or retirement?"): the full width of the chart,
+   on a wash with an ink bar at the left */
+.term-note { margin: 4px 0 14px; padding: 8px 12px; max-width: none; font: 14px/1.4 var(--serif); color: var(--text-2);
+  background: var(--wash); border-left: 4px solid var(--ink); }
+.term-note strong { font: 700 13px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink); }
+
+/* A chart's source credit, in its bottom-right corner: the sources it uses, numbered as in the sources
+   list at the bottom of the page (Rx1, Rx2, …), each a link to its item there */
+.chart-source { margin: 8px 0 0; text-align: right; font: 12px/1.6 var(--mono); color: var(--text-2); }
+.chart-source a { color: inherit; text-decoration: none; white-space: nowrap; }
+@media (hover: hover) { .chart-source a:hover { color: var(--ink); text-decoration: underline; } }
+.chart-source .rx { font-weight: 700; color: var(--ink); border: 1px solid var(--ink); border-radius: 3px; padding: 0 3px; }
+@media (pointer: coarse) { .chart-source a { display: inline-block; padding: 10px 0; } }
+
+/* Cards: continuous tractor-feed printouts, sprocket holes down both edges */
+.card {
+  background: var(--surface); padding: 22px 46px 22px; position: relative;
+  box-shadow: var(--paper-shadow);
+}
+.card::before, .card::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 30px; pointer-events: none;
+  background: radial-gradient(circle at 15px 15px, var(--hole) 0 5px, transparent 5.5px) 0 0 / 30px 30px repeat-y;
+}
+.card::before { left: 0; border-right: 1.5px dashed var(--border); }
+.card::after { right: 0; border-left: 1.5px dashed var(--border); }
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; margin-bottom: 14px; }
+.card-head h2, .card > h2 { font: 700 22px/1.2 var(--serif); letter-spacing: -0.01em; }
+.card-head > div:first-child { flex: 1 1 auto; min-width: 0; } /* titles use the width up to the tools: no early line breaks */
+.card-head h2::before { content: "§ "; color: var(--ink); font-style: italic; }
+.card-head p { margin: 6px 0 0; max-width: 92ch; }
+.card-head .small.muted { color: var(--text-2); font-size: 14.5px; }
+/* Chart info: an (i) at the right of the chart's title opens its description in a popup */
+.card-head:has(> .card-tools) { flex-wrap: nowrap; }
+.card-tools { display: flex; gap: 8px; flex: none; align-self: flex-start; }
+.info { position: relative; }
+.info summary {
+  list-style: none; cursor: pointer; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  border: 1.5px solid var(--text); background: var(--surface); color: var(--ink); box-shadow: 0 2px 0 var(--text);
+  font: italic 700 17px/1 var(--serif);
+}
+.info summary::-webkit-details-marker { display: none; }
+.info[open] summary { background: var(--ink); color: var(--on-ink); transform: translateY(2px); box-shadow: none; }
+.card-head .info-pop {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 6; width: min(400px, calc(100vw - 48px)); margin: 0;
+  padding: 12px 14px; background: var(--surface); border: 1.5px solid var(--text); box-shadow: 5px 5px 0 var(--text);
+  font: 14.5px/1.5 var(--sans); color: var(--text-2);
+}
+.grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 22px; margin-bottom: 22px; }
+
+/* Legend keys */
+.key { display: inline-flex; align-items: center; gap: 6px; font: 12.5px var(--mono); color: var(--text-2); text-transform: uppercase; letter-spacing: .03em; }
+.key i { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+.keys { font-family: var(--mono) !important; text-transform: uppercase; letter-spacing: .03em; font-size: 12.5px !important; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.find input {
+  width: 100%; font: 600 14px var(--mono); text-transform: uppercase; color: var(--text); background: var(--page);
+  border: 1.5px solid var(--text); border-radius: 0; padding: 8px 10px; box-shadow: inset 3px 3px 0 var(--wash);
+}
+.find input:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
+
+/* Small charts */
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 12.5px var(--mono); color: var(--text-2); text-transform: uppercase; }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend i { width: 14px; height: 2px; border-radius: 1px; display: inline-block; }
+svg text { font-family: var(--sans); }
+.tick { font: 11.5px var(--mono); fill: var(--muted); font-variant-numeric: tabular-nums; }
+.gridline { stroke: var(--grid); stroke-width: 1; stroke-dasharray: 2 3; }
+.baseline { stroke: var(--axis); stroke-width: 1; }
+.endlabel { font-size: 12.5px; fill: var(--text-2); }
+.endlabel tspan.v { fill: var(--text); font-weight: 600; }
+.col-head, .axis-title { font-family: var(--mono) !important; text-transform: uppercase; letter-spacing: .06em; }
+svg[role="img"] { cursor: crosshair; }
+
+/* Table view: bluebar printout (blue instead of green: the room stays EU blue) */
+details.card summary {
+  cursor: pointer; font: 800 14px/1 var(--mono); text-transform: uppercase; letter-spacing: .12em; list-style: none;
+  display: flex; align-items: center; gap: 12px;
+}
+details.card summary::-webkit-details-marker { display: none; }
+details.card summary::before {
+  content: "+"; display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid var(--text);
+  font-size: 16px; background: var(--page); transition: transform .15s;
+}
+details.card[open] summary::before { content: "−"; background: var(--ink); color: var(--on-ink); }
+details.card summary::after { content: "· print to screen"; color: var(--muted); font-weight: 500; letter-spacing: .06em; }
+.table-wrap { overflow-x: auto; margin-top: 16px; max-height: 560px; overflow-y: auto; border-top: 2px solid var(--text); }
+table { border-collapse: collapse; width: 100%; font: 13.5px var(--mono); }
+th, td { text-align: left; padding: 6px 10px; white-space: nowrap; }
+tbody tr:nth-child(4n+1) td, tbody tr:nth-child(4n+2) td { background: rgba(29, 63, 154, .07); }
+th { position: sticky; top: 0; background: var(--surface); color: var(--text); font-weight: 800; text-transform: uppercase;
+  letter-spacing: .06em; font-size: 12px; border-bottom: 1.5px solid var(--text); }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+tr.hl td { background: var(--mark) !important; color: var(--on-mark); }
+/* The table view's key: what the red rows mean */
+.table-key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 10px; font: 13px/1.5 var(--mono); color: var(--text-2); }
+.table-key span { display: inline-flex; align-items: center; gap: 7px; }
+.table-key i { width: 22px; height: 12px; flex: none; border-radius: 2px; }
+.table-key .tk-sel { background: var(--mark); }
+tr.hl td button { color: var(--on-mark); }
+td button { font: inherit; font-weight: 700; color: var(--text); background: none; border: 0; padding: 0; cursor: pointer; text-align: left;
+  text-decoration: underline; text-decoration-color: var(--ink); text-underline-offset: 3px; }
+@media (hover: hover) { td button:hover { color: var(--ink); } }
+
+/* Tooltip: embossed label tape */
+.tip {
+  position: fixed; z-index: 20; pointer-events: none; opacity: 0; transition: opacity .1s;
+  background: #1d3f9a; color: #f4f6ff; border-radius: 3px; transform: rotate(-1.2deg);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 -1px 0 rgba(0, 0, 0, .6) inset, 4px 6px 0 rgba(0, 0, 0, .18);
+  padding: 9px 12px 9px 16px; font: 600 12.5px/1.55 var(--mono); text-transform: uppercase; letter-spacing: .04em; max-width: 280px;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .8), 0 -1px 0 rgba(255, 255, 255, .25);
+  background-image: radial-gradient(circle at 6px 50%, #14306f 0 2px, transparent 2.5px);
+}
+:root[data-theme="dark"] .tip { background-color: #0c1a3d; color: #d3ddff; box-shadow: 0 0 0 1px #6f9dff, 0 0 18px rgba(111, 157, 255, .3); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tip { background-color: #0c1a3d; color: #d3ddff; box-shadow: 0 0 0 1px #6f9dff, 0 0 18px rgba(111, 157, 255, .3); } }
+.tip.on { opacity: 1; }
+.tip .tv { font-size: 15px; font-weight: 800; display: block; letter-spacing: 0; }
+.tip .tn { display: block; color: #ffd84d; }
+/* Every fact in a tooltip is its own bullet point */
+.tip .tm { display: block; opacity: .82; text-transform: none; font-weight: 500; position: relative; padding-left: 1em; }
+.tip .tm::before { content: "•"; position: absolute; left: 0; }
+.tip .row { display: flex; align-items: center; gap: 8px; }
+.tip .row i { width: 12px; height: 3px; border-radius: 1px; flex: none; }
+.tip .row b { font-variant-numeric: tabular-nums; min-width: 2.6em; }
+
+/* Notes: a lined case-notes sheet with a margin rule */
+.notes {
+  margin: 40px auto 0; color: var(--text-2); max-width: 96ch; position: relative;
+  background: var(--surface); box-shadow: var(--paper-shadow); padding: 34px 34px 26px 92px;
+  font: 16px/28px var(--serif);
+  background-image: linear-gradient(90deg, transparent 70px, var(--mark-soft) 70px, var(--mark-soft) 72px, transparent 72px),
+    repeating-linear-gradient(transparent 0 27px, rgba(60, 110, 200, .16) 27px 28px);
+  background-position: 0 0, 0 33px;
+  transform: rotate(-.35deg);
+}
+.notes::before {
+  content: "case notes"; position: absolute; left: 14px; top: 32px; font: italic 22px/1 var(--hand); color: var(--ink);
+  writing-mode: vertical-rl; transform: rotate(180deg);
+}
+.notes h2 { font: 800 14px/28px var(--mono); text-transform: uppercase; letter-spacing: .2em; color: var(--ink); margin: 0; }
+.notes p { margin: 0 0 28px; }
+.notes .sources { font-size: 15px; line-height: 1.6; margin-bottom: 28px; }
+
+@media (max-width: 960px) {
+  .grid { grid-template-columns: 1fr; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  main { padding: 20px 16px 40px; }
+  .filters { --ctl-h: 28px; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 6px; margin: 18px -16px 16px; padding: 8px 0; border-width: 6px 0; }
+  .monitor-deco { display: none; }
+  .filters::before { display: none; }
+  .filter-row {
+    display: flex; gap: 8px; overflow-x: auto; padding: 0 10px 2px; scrollbar-width: none; overscroll-behavior-x: contain;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+            mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+  }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .filter { flex: none; }
+  .filter > .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .year { flex: none; min-width: 0; padding: 0 10px; }
+  .seg button { padding: 0 8px; font-size: 12px; }
+  select { max-width: 150px; font-size: 12px; }
+  /* Filters scroll away with the page on phones: pinned, two rows of 44px keys took a sixth of the
+     screen. Charts have their own full-screen view for a closer look. */
+  .filters { position: relative; }
+  /* The (i) and full-screen buttons sit in their own row above the title, which keeps the full width */
+  .card-head:has(> .card-tools) { flex-wrap: wrap; }
+  .card-tools { order: -1; margin-left: auto; }
+  /* Key figures: labels and sublines wrap instead of being cut off (up to 2 and 3 lines, reserved
+     before the script fills them, so nothing shifts) */
+  .tile { padding: 12px 12px 10px; }
+  .tile .k, .tile .s { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+  .tile .k { min-height: 3em; }
+  .tile .s { min-height: 4.5em; font-size: 12px; }
+  .tile .v { font-size: 24px; }
+  .card { padding: 18px 22px; }
+  .card::before, .card::after { width: 16px; background-size: 16px 22px;
+    background-image: radial-gradient(circle at 8px 11px, var(--hole) 0 3.5px, transparent 4px); }
+  .notes { padding: 26px 18px 18px 30px; transform: none;
+    background-image: linear-gradient(90deg, transparent 18px, var(--mark-soft) 18px, var(--mark-soft) 20px, transparent 20px),
+      repeating-linear-gradient(transparent 0 27px, rgba(60, 110, 200, .16) 27px 28px); }
+  .notes::before { display: none; }
+}
+/* Full screen: the chart's card covers the browser window (an overlay, not the browser's own full
+   screen). The button says what it does: "Full screen", then "Exit full screen". The page's filters
+   move into the card under the title (site.PAGE_JS) and --full-ctl holds their height. */
+.full-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px 0 9px; cursor: pointer;
+  border-radius: 999px; white-space: nowrap; font: 700 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em;
+  border: 1.5px solid var(--text); background: var(--surface); color: var(--ink); box-shadow: 0 2px 0 var(--text);
+}
+.full-btn svg { width: 13px; height: 13px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.full-btn .i-close, .full-btn .l-close, .full-btn.on .i-open, .full-btn.on .l-open { display: none; }
+.full-btn.on .i-close, .full-btn.on .l-close { display: inline; }
+.full-btn.on { background: var(--ink); color: var(--on-ink); }
+.card.is-full {
+  position: fixed; inset: 0; z-index: 50; margin: 0 !important; width: auto; max-width: none; overflow: auto;
+  transform: none; border-radius: 0; background-color: var(--surface); overscroll-behavior: contain;
+  padding: max(16px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+}
+.card.is-full::before, .card.is-full::after { display: none; }
+html.has-full { overflow: hidden; }
+/* The filters in the card: the screen across the card's width, pinned to its top while it scrolls (not on phones,
+   where they would take too much of the screen, as on the page) */
+.card.is-full > .filters { margin: 0 0 12px; padding: 10px 16px; border-width: 8px; border-radius: 14px; }
+@media (min-width: 601px) { .card.is-full > .filters { position: sticky; top: 0; } }
+/* Heights use the small viewport (svh): with dvh, charts resized whenever the browser's bars slid in or
+   out, which happens constantly around a turn of the phone. The filters' height comes off too. */
+.card.is-full #scatter { height: calc(100vh - 202px - var(--full-ctl, 0px)); min-height: 320px; }
+/* The map: its frame (with the zoom button and credit) is as wide as fits the screen's height at the
+   map's proportions, and the map fills it at full width (an <svg> sized by height alone with width:
+   auto falls back to 300px). Room is left for the title, filters, legend and outermost regions; at
+   least 320px wide when a phone is held sideways (the card then scrolls). */
+.card.is-full .map-wrap { width: min(100%, max(calc((100vh - 252px - var(--full-ctl, 0px)) * var(--map-ratio)), 320px)); margin: 0 auto; }
+@supports (height: 100svh) {
+  .card.is-full #scatter { height: calc(100svh - 202px - var(--full-ctl, 0px)); }
+  .card.is-full .map-wrap { width: min(100%, max(calc((100svh - 252px - var(--full-ctl, 0px)) * var(--map-ratio)), 320px)); }
+}
+.card.is-full .tip { z-index: 60; }
+
+/* Touch screens: 44px controls (see shell.css), and 16px text in form fields so iOS Safari doesn't
+   zoom the page when one is tapped. Comes after the phone rules so it wins on small screens too. */
+@media (pointer: coarse) {
+  .filters { --ctl-h: 44px; }
+  .seg { gap: 6px; }
+  .seg button { min-width: 44px; justify-content: center; padding: 0 12px; }
+  select { font-size: 16px; }
+  .year input { height: var(--ctl-h); }
+  .icon-btn svg { width: 14px; height: 14px; }
+  .find input { font-size: 16px; min-height: 44px; }
+  details.card summary { min-height: 44px; }
+  .info summary { width: 44px; height: 44px; }
+  .full-btn { height: 44px; padding: 0 14px 0 12px; }
+  details.card summary::before { width: 32px; height: 32px; }
+  td button { padding: 12px 0; margin: -12px 0; }
+  .seg button:active, .icon-btn:active { transform: translateY(2px); box-shadow: 0 0 0 var(--text); }
+}
+@media (prefers-reduced-motion: reduce) { .seg button, details.card summary::before { transition: none; } }
+
+/* Below the fold: the browser skips rendering these until they come near the viewport. */
+.notes { content-visibility: auto; contain-intrinsic-size: auto 480px; }
+
+
+/* Key figures: the EU-27 (blue) and the selected country (red), as on doctor visits */
+.tiles.pairs .tile.eu { --tc: var(--series-1); color: var(--tc); }
+.tiles.pairs .tile.sel { --tc: var(--mark); color: var(--tc); }
+.tiles.pairs .tile.sel:nth-child(3) { border-left: 2.5px solid var(--border); }
+.tiles.pairs .tile .s { white-space: normal; overflow: visible; min-height: 1.5em; }
+.tile .scope {
+  display: inline-block; max-width: 100%; margin: 0 0 8px; padding: 3px 7px; border-radius: 3px;
+  background: var(--tc); color: var(--surface); font: 800 10.5px/1.2 var(--mono); letter-spacing: .12em;
+  text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+@media (max-width: 960px) { .tiles.pairs .tile.sel:nth-child(3) { border-left: 0; } }
+@media (max-width: 600px) { .tiles.pairs .tile .s { min-height: 3em; } }
+.filters select#hh { max-width: 260px; }
+
+/* The machine: 100 people drop as marbles through pegs into three tubes */
+.how { margin: 0 0 14px; font: 17px/1.55 var(--serif); color: var(--text-2); }
+.how b { color: var(--text); }
+.drop { height: 36px; margin: 0 0 8px; font: 700 12.5px var(--mono); text-transform: uppercase; letter-spacing: .04em; padding: 0 14px; border-radius: 6px; border: 1.5px solid var(--text); background: var(--text); color: var(--surface); cursor: pointer; touch-action: manipulation; }
+@media (pointer: coarse) { .drop { height: 44px; } }
+#machine { display: block; width: 100%; max-width: 880px; margin: 0 auto; }
+@media (max-width: 600px) { #machine { height: 330px; } }
+.funnel { fill: var(--grid); }
+.peg { fill: var(--axis); }
+.tube { fill: rgba(160, 190, 240, .12); stroke: var(--text-2); stroke-width: 2; }
+.mb { stroke: none; }
+.mb.high { fill: var(--series-2); } .mb.some { fill: var(--seq-3); } .mb.none { fill: var(--seq-1); }
+.shine { fill: rgba(255, 255, 255, .45); pointer-events: none; }
+.cmp-line { stroke: var(--text); stroke-width: 2.5; stroke-dasharray: 6 4; }
+.cmp-tag { font: 700 13.5px var(--sans); fill: var(--text); }
+.cmp-bg { fill: var(--surface); }
+@media (max-width: 600px) { .cmp-tag { font-size: 12px; } }
+.bins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 880px; margin: 8px auto 0; text-align: center; }
+.bin p { margin: 0; }
+.bin .k { font: 700 14px/1.3 var(--sans); color: var(--text); }
+.bin .n { margin: 2px 0 0; font: 800 30px/1.15 var(--mono); color: var(--text); font-variant-numeric: tabular-nums; min-height: 1.15em; }
+.bin.high .n { color: var(--series-2); }
+@media (max-width: 600px) { .bin .k { font-size: 12.5px; } .bin .n { font-size: 24px; } }
+.answer { margin: 18px 0 4px; max-width: 62ch; font: 20px/1.45 var(--serif); color: var(--text); min-height: 4.4em; }
+.answer b { color: var(--series-2); }
+.answer mark { background: var(--mark-soft); color: var(--mark); padding: 0 .15em; border-radius: 3px; }
+.answer .eu { background: var(--wash); color: var(--series-1); }
+</style>
+</head>
+<body>
+<div class="drip" aria-hidden="true"></div><header class="site-header"><a class="brand" href="../">healthviz</a><nav aria-label="Site"><a href="../#assessments">Assessments</a><a href="../#about">About</a><button type="button" class="theme-switch" onclick="var r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=d?'light':'dark';try{localStorage.setItem('hv-theme',r.dataset.theme)}catch(e){}" aria-label="Switch between paper and monitor"><span class="t-light">◐<span class="tw"> Monitor</span></span><span class="t-dark">◑<span class="tw"> Paper</span></span></button></nav></header>
+<main>
+  <header class="chart-head">
+    <p class="eyebrow"><a href="../#assessments">← Assessments</a>Costs of care</p>
+    <h1>Where is paying for medical care a heavy burden<span class="qm">?</span></h1>
+    <p class="intro">How heavy the cost of seeing a doctor or being treated weighs on households that needed medical care in the last year, in each European country, by household and income.</p>
+    <aside class="snapshot" aria-label="Data snapshot"><p class="snapshot-k">Data snapshot</p><dl><div><dt>Source last updated</dt><dd><time datetime="2026-10-20">20 Oct 2026</time></dd></div><div><dt>Source</dt><dd>Eurostat</dd></div><div><dt>Covers</dt><dd>2025 · 31 countries</dd></div></dl><p class="snapshot-note"><a href="#sources">Sources and notes</a></p></aside>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filters">
+    <div class="filter-row">
+      <div class="filter">
+        <label class="label" for="country">Country</label>
+        <select id="country"></select>
+      </div>
+      <div class="filter">
+        <label class="label" for="hh">Household</label>
+        <select id="hh">
+          <option value="TOTAL">All households</option>
+          <option value="A1">Living alone</option>
+          <option value="A1_GE65">Alone, 65 or over</option>
+          <option value="A2">Two adults</option>
+          <option value="A2_GE1_GE65">Two adults, at least one 65+</option>
+          <option value="A1_DCH">Single parent</option>
+          <option value="A2_DCH">Two adults, children</option>
+          <option value="A_GE3">Three or more adults</option>
+        </select>
+      </div>
+      <div class="filter">
+        <span class="label" id="inc-label">Income</span>
+        <div class="seg" id="inc" role="group" aria-labelledby="inc-label">
+          <button type="button" data-v="TOTAL">Everyone</button>
+          <button type="button" data-v="B_60">At risk of poverty</button>
+          <button type="button" data-v="A_60">Not at risk</button>
+        </div>
+      </div>
+      <div class="filter">
+        <label class="label" for="cmp">Compare with</label>
+        <select id="cmp"></select>
+      </div>
+    </div>
+    <div class="monitor-deco" aria-hidden="true"><svg class="mon-trace beat" aria-hidden="true"><defs><clipPath id="clip-mon-trace"><rect width="0" height="0"/></clipPath></defs><path class="beat-line" clip-path="url(#clip-mon-trace)"/><circle class="beat-dot" r="4" cx="-10" cy="-10"/></svg></div>
+  </div>
+
+  <section class="tiles pairs" aria-label="Key figures: the EU-27 and the selected country">
+    <div class="tile eu"><p class="scope">EU-27</p><p class="k">Heavy burden</p><p class="v"><span id="t1v">13.5</span><small>in 100</small></p><p class="s" id="t1s"></p></div>
+    <div class="tile eu"><p class="scope">EU-27</p><p class="k">Some burden</p><p class="v"><span id="t2v">35.6</span><small>in 100</small></p><p class="s" id="t2s"></p></div>
+    <div class="tile sel"><p class="scope" id="t3sc">Germany</p><p class="k">Heavy burden</p><p class="v"><span id="t3v">7.5</span><small>in 100</small></p><p class="s" id="t3s"></p></div>
+    <div class="tile sel"><p class="scope" id="t4sc">Germany</p><p class="k">Some burden</p><p class="v"><span id="t4v">36.3</span><small>in 100</small></p><p class="s" id="t4s"></p></div>
+  </section>
+
+  <section class="card" aria-labelledby="m-title">
+    <div class="card-head">
+      <div><h2 id="m-title">Paying for medical care: a heavy burden, some burden or none, 2025</h2></div>
+      <div class="card-tools">
+        <details class="info">
+          <summary aria-label="About this chart"><span aria-hidden="true">i</span></summary>
+          <p class="info-pop" id="m-sub">100 people whose household needed medical care in the last year, as marbles in three tubes: paying for it was a heavy burden (orange), some burden or no burden. Whole people out of 100; the exact shares are in the sentence under the tubes. A second country's levels show as dashed lines.</p>
+        </details>
+        <button type="button" class="full-btn"><svg viewBox="0 0 14 14" aria-hidden="true"><path class="i-open" d="M1 5V1h4M9 1h4v4M13 9v4H9M5 13H1V9"/><path class="i-close" d="M5 1v4H1M9 1v4h4M13 9H9v4M1 9h4v4"/></svg><span class="l-open">Full screen</span><span class="l-close">Exit full screen</span></button>
+      </div>
+    </div>
+    <p class="how">100 people whose household needed medical care in the last year drop as marbles into three glass tubes: <b>paying for it was a heavy burden</b>, some burden, or no burden. Pick a country to drop its 100. Pick a second one to compare: its levels show as dashed lines.</p>
+    <button type="button" class="drop" id="drop">Drop the marbles</button>
+    <svg id="machine" height="390" aria-hidden="true"></svg>
+    <div class="bins" aria-hidden="true">
+      <div class="bin high"><p class="k">Heavy burden</p><p class="n" id="n0"></p></div>
+      <div class="bin"><p class="k">Some burden</p><p class="n" id="n1"></p></div>
+      <div class="bin"><p class="k">No burden</p><p class="n" id="n2"></p></div>
+    </div>
+    <p class="answer" id="answer" aria-live="polite">In <mark>Germany</mark>, for <b>7.5 in 100</b> people whose household needed medical care, paying for it was a heavy burden in 2025; 36.3 found it some burden, 56.1 none. <mark class="eu">EU-27</mark> (dashed): 13.5 in 100 heavy, 35.6 some, 50.9 none.</p>
+    <p class="chart-source">Source: <a href="#src-1"><span class="rx">Rx1</span> Eurostat · ilc_hch01</a></p>
+    <div class="insights" id="m-ins" aria-label="Insights from this chart"><ul class="ins-list"><li>Across the <mark class="hl eu">EU-27</mark>, paying for medical care weighed heaviest in <strong>Italy</strong>: a heavy burden for 36.3 in 100 people whose household needed medical care in 2025.</li><li>Across the <mark class="hl eu">EU-27</mark>, it weighed least in <strong>Estonia</strong>, 3.6 in 100.</li><li class="extra">Across the whole <mark class="hl eu">EU-27</mark>, <strong>13.5 in 100</strong> people whose household needed medical care found paying for it a heavy burden, 35.6 some burden and 50.9 none.</li><li class="extra">Across the <mark class="hl eu">EU-27</mark>, people at risk of poverty carried more: <strong>19.1 in 100</strong> found paying for medical care a heavy burden, 12.5 in 100 of those not at risk of poverty.</li></ul><ul class="ins-list"><li>In <mark class="hl sel">Germany</mark>, <strong>7.5 in 100</strong> people whose household needed medical care found paying for it a heavy burden, fewer than across the EU-27 (13.5).</li><li>In <mark class="hl sel">Germany</mark>, people at risk of poverty: <strong>15.3 in 100</strong> found it a heavy burden, 6.1 in 100 of those not at risk.</li></ul><button class="ins-more" type="button" aria-expanded="false"><span class="o">Show more insights</span><span class="c">Show fewer insights</span></button></div>
+  </section>
+
+  <details class="card" id="table-card" style="margin-top:16px">
+    <summary>Table view: all countries</summary>
+    <p class="table-key"><span><i class="tk-sel"></i>The selected country</span><span id="t-grp"></span></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="r">Rank</th><th>Country</th><th class="r">Heavy burden, in 100</th><th class="r">Some burden</th><th class="r">No burden</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <section class="notes" id="sources">
+    <h2>Sources</h2>
+    <ul class="sources"><li id="src-1"><a href="https://ec.europa.eu/eurostat/databrowser/view/ilc_hch01/default/table">Eurostat: Persons with financial burden of health care by level of difficulty, type of health care, household composition and risk of poverty threshold</a> (<code>ilc_hch01</code>). CC BY 4.0, © European Union. <span class="muted">Last updated <time datetime="2026-10-20">20 Oct 2026</time>.</span></li><li>The data on this page: <a href="data.csv" download>CSV</a>, same licence and credit.</li></ul>
+    <h2>Notes</h2>
+    <p>EU-SILC asks each household whether paying for medical care in the last 12 months (examinations and treatment by doctors or similar professionals; not dentists, not medicines) was a heavy burden, some burden or no burden. It asks only households where someone used or needed medical care, as the <a href="https://www.cso.ie/en/releasesandpublications/ep/p-hlsilc/healthandlifestylesurveyonincomeandlivingconditionssilc2025/backgroundnotes/">Irish statistics office's notes on the 2025 survey</a> describe it; the shares are of the people living in those households, so "100 people" are always people whose household needed medical care, not everyone. At risk of poverty means a household income below 60% of the national median.</p>
+    <p>The machine drops whole people: the shares are rounded so that the three tubes make 100, so a tube can show one marble more or fewer than the share rounded on its own; the counts match the shares rounded to whole people, and only the order in which the marbles fall is shuffled. Eurostat marks some values as low reliability (few households in the survey, mostly in small groups at risk of poverty, such as people aged 65 or over living alone) and some countries' figures as provisional (all of Lithuania's): the sentence under the tubes, the insights, the tiles and the table say so where they use them, and the most and the least in the insights leave low-reliability values out. Views Eurostat doesn't publish are left out, never filled.</p>
+  </section>
+</main>
+<footer class="site-footer"><p><span class="sig" aria-hidden="true">healthviz</span><a href="../">healthviz.eu</a><span>A personal playground for open European health data</span><a href="../feed.xml">RSS feed</a></p></footer><script>addEventListener("pointerdown",e=>{for(const d of document.querySelectorAll("details.info[open]"))if(!d.contains(e.target))d.open=false});let hvSpot=null;const hvCtl=()=>{const c=document.querySelector(".card.is-full"),f=c&&c.querySelector(".filters");if(c)c.style.setProperty("--full-ctl",f?f.offsetHeight+"px":"0px")};const hvFull=(card,on)=>{const b=card.querySelector(".full-btn"),tip=document.getElementById("tip"),f=document.querySelector(".filters");if(tip)tip.classList.remove("on");if(on){card.scrollTop=0;card.hvTurn=0}if(f&&on){hvSpot=document.createComment("filters");f.before(hvSpot);b.closest(".card-head").after(f)}else if(f&&hvSpot){hvSpot.replaceWith(f);hvSpot=null}card.classList.toggle("is-full",on);document.documentElement.classList.toggle("has-full",on);b.classList.toggle("on",on);if(tip)(on?card:document.body).append(tip);if(on)hvCtl();else{card.style.removeProperty("--full-ctl");if(card.hvTurn)card.scrollIntoView({block:"center"})}};addEventListener("resize",hvCtl);addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".full-btn");if(b){const c=b.closest(".card");hvFull(c,!c.classList.contains("is-full"))}});window.matchMedia?.("(orientation: portrait)").addEventListener?.("change",()=>{const t=document.getElementById("tip");if(t)t.classList.remove("on");for(const c of document.querySelectorAll(".card.is-full")){c.scrollTop=0;c.hvTurn=1}});addEventListener("keydown",e=>{if(e.key!=="Escape")return;for(const d of document.querySelectorAll("details.info[open]")){d.open=false;d.querySelector("summary").focus()}for(const c of document.querySelectorAll(".card.is-full")){hvFull(c,false);c.querySelector(".full-btn").focus()}});(()=>{const BEAT=100,SPEED=BEAT*70/60;
+// The monitor's trace only shares the controls' row: where the controls fill the row, it would wrap
+// into a row of its own, so it is left out (checked again whenever the bar changes width).
+const decos=[...document.querySelectorAll(".monitor-deco")];
+const placeDeco=()=>{for(const d of decos){d.hidden=false;const f=d.parentElement.querySelector(".filter");if(f&&d.getBoundingClientRect().top>=f.getBoundingClientRect().bottom-2)d.hidden=true}};
+placeDeco();if(window.ResizeObserver){const ro=new ResizeObserver(placeDeco);for(const d of decos)ro.observe(d.parentElement)}else addEventListener("resize",placeDeco);
+// One beat, 100px wide: P wave (small bump), Q (short dip), R (tall spike), S (dip below the line), T wave
+// (rounder bump). Negative is up, as in SVG; 1 is the spike's height.
+const SHAPE=[[0,0],[30,0],[33,-.12],[36,-.2],[39,-.2],[42,-.12],[45,0],[54,0],[56,.12],[60,-1],[64,.28],[67,0],[76,0],[80,-.18],[84,-.3],[88,-.3],[92,-.18],[96,0]];
+const still=!!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+const T=[...document.querySelectorAll("svg.beat")].map(svg=>({svg,line:svg.querySelector(".beat-line"),dot:svg.querySelector(".beat-dot"),clip:svg.querySelector("clipPath rect"),pts:[],W:0,H:0}));
+const fit=t=>{const W=t.svg.clientWidth,H=t.svg.clientHeight;if(!W||!H||(W===t.W&&H===t.H))return;t.W=W;t.H=H;
+t.svg.setAttribute("viewBox",`0 0 ${W} ${H}`);const base=H*.68,A=H*.6,p=[];
+for(let x0=0;x0<W+BEAT;x0+=BEAT)for(const[x,v]of SHAPE)p.push([x0+x,base+v*A]);
+t.pts=p;t.line.setAttribute("d","M"+p.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join("L"));t.clip.setAttribute("height",H)};
+const yAt=(p,x)=>{for(let i=1;i<p.length;i++)if(p[i][0]>=x){const[a,b]=p[i-1],[c,d]=p[i];return b+(d-b)*(x-a)/((c-a)||1)}return p[p.length-1][1]};
+const draw=now=>{for(const t of T){fit(t);if(!t.W)continue;
+if(still||now==null){t.clip.setAttribute("x",0);t.clip.setAttribute("width",t.W);t.dot.style.opacity=0;continue}
+const D=t.W/SPEED*1000,ph=(now%(2*D))/D;
+if(ph<1){const x=ph*t.W;t.clip.setAttribute("x",0);t.clip.setAttribute("width",x);t.dot.setAttribute("cx",x);t.dot.setAttribute("cy",yAt(t.pts,x));t.dot.style.opacity=1}
+else{const x=(ph-1)*t.W;t.clip.setAttribute("x",x);t.clip.setAttribute("width",t.W-x);t.dot.style.opacity=0}}};
+if(still||!window.IntersectionObserver){draw(null);addEventListener("resize",()=>draw(null));return}let on=0,raf=0;const loop=now=>{draw(now);raf=on?requestAnimationFrame(loop):0};const io=new IntersectionObserver(es=>{for(const e of es)e.target.hvOn=e.isIntersecting;on=T.filter(t=>t.svg.hvOn).length;if(on&&!raf)raf=requestAnimationFrame(loop)});for(const t of T)io.observe(t.svg)})();;const HV=(()=>{const SHOWN=2;
+const r1=v=>(Math.round(v*10)/10).toFixed(1),r0=v=>String(Math.round(v));
+const signed1=v=>`${v>0?"+":v<0?"−":"±"}${r1(Math.abs(v))}`;
+const byName=(a,b)=>a<b?-1:a>b?1:0;
+const joinNames=ns=>ns.length>3?`${ns.slice(0,2).join(", ")} and ${ns.length-2} others`:ns.length>1?`${ns.slice(0,-1).join(", ")} and ${ns[ns.length-1]}`:ns[0];
+const B=t=>({b:t}),EU=t=>({eu:t}),SEL=t=>({sel:t}),ins=(eu,...parts)=>({eu,parts});
+const area=scope=>scope==="eu"?["the ",EU("EU-27")]:[EU("Europe")];
+const el=(tag,cls,text,parent)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;parent.appendChild(n);return n};
+function render(id,list){const box=document.getElementById(id);box.replaceChildren();
+const groups=[list.filter(it=>it.eu),list.filter(it=>!it.eu)].filter(g=>g.length);
+for(const group of groups){const ul=el("ul","ins-list",null,box);
+group.forEach((it,i)=>{const li=el("li",i>=SHOWN?"extra":"",null,ul);
+for(const p of it.parts){if(typeof p==="string")li.append(p);else if(p.b!=null)el("strong","",p.b,li);else el("mark",`hl ${p.eu!=null?"eu":"sel"}`,p.eu??p.sel,li)}})}
+if(groups.some(g=>g.length>SHOWN)){const bt=el("button","ins-more",null,box);bt.type="button";
+bt.setAttribute("aria-expanded",box.classList.contains("open"));el("span","o","Show more insights",bt);el("span","c","Show fewer insights",bt)}}
+document.addEventListener("click",e=>{const m=e.target.closest&&e.target.closest(".ins-more");if(!m)return;
+const box=m.closest(".insights"),open=box.classList.toggle("open");m.setAttribute("aria-expanded",open)});
+return{SHOWN,r1,r0,signed1,byName,joinNames,B,EU,SEL,ins,area,render}})();</script>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+const D = {"year":2025,"areas":{"AL":{"name":"Albania","t":"Albania","eu":false,"s":{"TOTAL|TOTAL":{"v":[12.6,38.2,49.2]},"TOTAL|B_60":{"v":[36.2,53.9,9.9]},"TOTAL|A_60":{"v":[8.0,35.1,56.9]},"A1|TOTAL":{"v":[18.0,40.0,41.9]},"A1|B_60":{"v":[33.7,62.1,4.2]},"A1|A_60":{"v":[14.6,35.2,50.1]},"A1_GE65|TOTAL":{"v":[18.6,45.1,36.3]},"A1_GE65|B_60":{"v":[32.3,58.5,9.2],"u":1},"A1_GE65|A_60":{"v":[15.7,42.3,42.0]},"A2|TOTAL":{"v":[15.0,40.4,44.6]},"A2|B_60":{"v":[37.6,58.4,3.9]},"A2|A_60":{"v":[11.9,38.0,50.1]},"A2_GE1_GE65|TOTAL":{"v":[18.2,46.5,35.3]},"A2_GE1_GE65|B_60":{"v":[35.4,61.9,2.7]},"A2_GE1_GE65|A_60":{"v":[15.9,44.4,39.7]},"A1_DCH|TOTAL":{"v":[13.0,43.0,44.0]},"A1_DCH|B_60":{"v":[21.2,62.2,16.7],"u":1},"A1_DCH|A_60":{"v":[9.5,35.0,55.5]},"A2_DCH|TOTAL":{"v":[12.3,43.5,44.2]},"A2_DCH|B_60":{"v":[31.0,55.7,13.3]},"A2_DCH|A_60":{"v":[4.4,38.4,57.2]},"A_GE3|TOTAL":{"v":[9.0,27.9,63.1]},"A_GE3|B_60":{"v":[41.4,42.7,15.9]},"A_GE3|A_60":{"v":[6.4,26.8,66.8]}}},"AT":{"name":"Austria","t":"Austria","eu":true,"s":{"TOTAL|TOTAL":{"v":[9.4,35.3,55.3]},"TOTAL|B_60":{"v":[16.2,29.6,54.2]},"TOTAL|A_60":{"v":[8.3,36.2,55.5]},"A1|TOTAL":{"v":[9.6,27.8,62.6]},"A1|B_60":{"v":[15.6,26.3,58.1]},"A1|A_60":{"v":[7.8,28.3,64.0]},"A1_GE65|TOTAL":{"v":[11.8,26.7,61.5]},"A1_GE65|B_60":{"v":[16.8,29.0,54.2],"u":1},"A1_GE65|A_60":{"v":[10.7,26.2,63.2]},"A2|TOTAL":{"v":[6.8,33.3,59.8]},"A2|B_60":{"v":[6.3,32.8,60.9]},"A2|A_60":{"v":[6.9,33.4,59.7]},"A2_GE1_GE65|TOTAL":{"v":[6.9,30.9,62.3]},"A2_GE1_GE65|B_60":{"v":[7.6,25.3,67.1]},"A2_GE1_GE65|A_60":{"v":[6.8,31.6,61.7]},"A1_DCH|TOTAL":{"v":[14.5,31.1,54.4]},"A1_DCH|B_60":{"v":[17.3,29.8,52.9]},"A1_DCH|A_60":{"v":[12.7,32.0,55.3]},"A2_DCH|TOTAL":{"v":[8.6,38.6,52.8]},"A2_DCH|B_60":{"v":[18.5,26.3,55.2]},"A2_DCH|A_60":{"v":[6.9,40.7,52.4]},"A_GE3|TOTAL":{"v":[13.1,42.8,44.1]},"A_GE3|B_60":{"v":[31.3,44.4,24.2],"u":1},"A_GE3|A_60":{"v":[12.2,42.7,45.1]}}},"BE":{"name":"Belgium","t":"Belgium","eu":true,"s":{"TOTAL|TOTAL":{"v":[10.3,24.4,65.3]},"TOTAL|B_60":{"v":[13.1,35.7,51.2]},"TOTAL|A_60":{"v":[10.0,23.0,66.9]},"A1|TOTAL":{"v":[10.5,27.2,62.3]},"A1|B_60":{"v":[14.6,28.9,56.6]},"A1|A_60":{"v":[9.8,26.9,63.3]},"A1_GE65|TOTAL":{"v":[8.4,26.1,65.5]},"A1_GE65|B_60":{"v":[6.6,32.0,61.4],"u":1},"A1_GE65|A_60":{"v":[8.7,25.2,66.2]},"A2|TOTAL":{"v":[11.0,23.7,65.3]},"A2|B_60":{"v":[9.0,35.0,55.9]},"A2|A_60":{"v":[11.2,22.8,66.0]},"A2_GE1_GE65|TOTAL":{"v":[11.4,27.7,60.9]},"A2_GE1_GE65|B_60":{"v":[7.8,39.3,52.9]},"A2_GE1_GE65|A_60":{"v":[11.8,26.6,61.6]},"A1_DCH|TOTAL":{"v":[11.5,28.9,59.7]},"A1_DCH|B_60":{"v":[11.7,46.9,41.5]},"A1_DCH|A_60":{"v":[11.4,24.6,64.0]},"A2_DCH|TOTAL":{"v":[8.4,22.3,69.3]},"A2_DCH|B_60":{"v":[13.5,38.6,47.9]},"A2_DCH|A_60":{"v":[7.8,20.2,71.9]},"A_GE3|TOTAL":{"v":[15.1,23.3,61.6]},"A_GE3|B_60":{"v":[40.1,7.0,52.9],"u":1},"A_GE3|A_60":{"v":[14.1,23.9,62.0]}}},"BG":{"name":"Bulgaria","t":"Bulgaria","eu":true,"s":{"TOTAL|TOTAL":{"v":[23.8,55.8,20.4]},"TOTAL|B_60":{"v":[42.4,52.5,5.1]},"TOTAL|A_60":{"v":[19.3,56.6,24.1]},"A1|TOTAL":{"v":[34.1,53.0,12.9]},"A1|B_60":{"v":[46.9,48.6,4.4]},"A1|A_60":{"v":[27.6,55.2,17.2]},"A1_GE65|TOTAL":{"v":[32.7,55.9,11.3]},"A1_GE65|B_60":{"v":[46.8,51.8,1.4]},"A1_GE65|A_60":{"v":[21.6,59.2,19.1]},"A2|TOTAL":{"v":[25.3,57.7,17.0]},"A2|B_60":{"v":[39.4,54.2,6.5]},"A2|A_60":{"v":[23.1,58.3,18.7]},"A2_GE1_GE65|TOTAL":{"v":[26.3,59.8,13.9]},"A2_GE1_GE65|B_60":{"v":[36.9,59.0,4.1]},"A2_GE1_GE65|A_60":{"v":[24.6,59.9,15.6]},"A1_DCH|TOTAL":{"v":[37.8,47.3,14.9]},"A1_DCH|B_60":{"v":[63.5,35.2,1.3]},"A1_DCH|A_60":{"v":[19.0,56.1,24.9]},"A2_DCH|TOTAL":{"v":[17.1,55.6,27.3]},"A2_DCH|B_60":{"v":[25.6,68.9,5.5]},"A2_DCH|A_60":{"v":[15.0,52.4,32.6]},"A_GE3|TOTAL":{"v":[18.8,56.4,24.8]},"A_GE3|B_60":{"v":[46.0,49.8,4.2]},"A_GE3|A_60":{"v":[16.6,56.9,26.5]}}},"CY":{"name":"Cyprus","t":"Cyprus","eu":true,"s":{"TOTAL|TOTAL":{"v":[7.5,57.1,35.3]},"TOTAL|B_60":{"v":[11.6,61.1,27.3]},"TOTAL|A_60":{"v":[6.8,56.4,36.8]},"A1|TOTAL":{"v":[7.6,51.6,40.8]},"A1|B_60":{"v":[9.1,57.7,33.2]},"A1|A_60":{"v":[6.9,49.1,44.0]},"A1_GE65|TOTAL":{"v":[9.6,55.7,34.7]},"A1_GE65|B_60":{"v":[4.5,65.9,29.5],"u":1},"A1_GE65|A_60":{"v":[12.8,49.2,38.0]},"A2|TOTAL":{"v":[8.9,53.7,37.4]},"A2|B_60":{"v":[14.6,57.9,27.5]},"A2|A_60":{"v":[7.3,52.6,40.1]},"A2_GE1_GE65|TOTAL":{"v":[11.1,55.4,33.4]},"A2_GE1_GE65|B_60":{"v":[15.7,55.9,28.4]},"A2_GE1_GE65|A_60":{"v":[8.9,55.2,35.8]},"A1_DCH|TOTAL":{"v":[13.4,51.3,35.3]},"A1_DCH|B_60":{"v":[21.9,53.0,25.1]},"A1_DCH|A_60":{"v":[11.5,51.0,37.6]},"A2_DCH|TOTAL":{"v":[6.2,59.3,34.5]},"A2_DCH|B_60":{"v":[8.5,66.7,24.8]},"A2_DCH|A_60":{"v":[5.9,58.6,35.5]},"A_GE3|TOTAL":{"v":[7.3,59.5,33.1]},"A_GE3|B_60":{"v":[13.1,61.2,25.7]},"A_GE3|A_60":{"v":[6.7,59.4,33.9]}}},"CZ":{"name":"Czechia","t":"Czechia","eu":true,"s":{"TOTAL|TOTAL":{"v":[3.8,28.0,68.2]},"TOTAL|B_60":{"v":[8.3,33.0,58.8]},"TOTAL|A_60":{"v":[3.3,27.5,69.1]},"A1|TOTAL":{"v":[4.6,27.2,68.3]},"A1|B_60":{"v":[7.8,34.7,57.5]},"A1|A_60":{"v":[3.9,25.6,70.4]},"A1_GE65|TOTAL":{"v":[3.4,32.7,63.9]},"A1_GE65|B_60":{"v":[2.6,49.2,48.2]},"A1_GE65|A_60":{"v":[3.6,30.2,66.3]},"A2|TOTAL":{"v":[4.1,29.6,66.3]},"A2|B_60":{"v":[8.3,29.6,62.1]},"A2|A_60":{"v":[3.9,29.6,66.5]},"A2_GE1_GE65|TOTAL":{"v":[5.4,35.0,59.6]},"A2_GE1_GE65|B_60":{"v":[1.6,41.1,57.3]},"A2_GE1_GE65|A_60":{"v":[5.5,34.8,59.7]},"A1_DCH|TOTAL":{"v":[9.7,26.6,63.7]},"A1_DCH|B_60":{"v":[9.0,33.6,57.4]},"A1_DCH|A_60":{"v":[10.0,23.5,66.5]},"A2_DCH|TOTAL":{"v":[2.8,22.1,75.1]},"A2_DCH|B_60":{"v":[9.6,31.8,58.6]},"A2_DCH|A_60":{"v":[2.1,21.1,76.8]},"A_GE3|TOTAL":{"v":[3.6,32.2,64.2]},"A_GE3|A_60":{"v":[3.7,32.1,64.2]}}},"DE":{"name":"Germany","t":"Germany","eu":true,"s":{"TOTAL|TOTAL":{"v":[7.5,36.3,56.1]},"TOTAL|B_60":{"v":[15.3,39.7,45.0]},"TOTAL|A_60":{"v":[6.1,35.7,58.2]},"A1|TOTAL":{"v":[9.6,35.1,55.3]},"A1|B_60":{"v":[16.8,37.4,45.8]},"A1|A_60":{"v":[6.5,34.1,59.4]},"A1_GE65|TOTAL":{"v":[11.2,37.9,50.9]},"A1_GE65|B_60":{"v":[21.2,41.7,37.1]},"A1_GE65|A_60":{"v":[7.1,36.3,56.6]},"A2|TOTAL":{"v":[6.9,37.2,55.9]},"A2|B_60":{"v":[14.2,45.1,40.7]},"A2|A_60":{"v":[6.0,36.3,57.7]},"A2_GE1_GE65|TOTAL":{"v":[7.9,40.0,52.1]},"A2_GE1_GE65|B_60":{"v":[14.4,46.7,38.9]},"A2_GE1_GE65|A_60":{"v":[6.9,39.0,54.1]},"A1_DCH|TOTAL":{"v":[9.4,37.8,52.8]},"A1_DCH|B_60":{"v":[14.8,38.4,46.8]},"A1_DCH|A_60":{"v":[7.2,37.6,55.2]},"A2_DCH|TOTAL":{"v":[6.8,34.0,59.2]},"A2_DCH|B_60":{"v":[15.1,36.3,48.6]},"A2_DCH|A_60":{"v":[5.7,33.8,60.5]},"A_GE3|TOTAL":{"v":[7.0,39.9,53.1]},"A_GE3|B_60":{"v":[12.3,39.8,48.0]},"A_GE3|A_60":{"v":[6.7,39.9,53.4]}}},"DK":{"name":"Denmark","t":"Denmark","eu":true,"s":{"TOTAL|TOTAL":{"v":[6.3,16.8,76.8]},"TOTAL|B_60":{"v":[13.8,28.3,57.9]},"TOTAL|A_60":{"v":[5.5,15.5,79.0]},"A1|TOTAL":{"v":[9.1,20.0,70.9]},"A1|B_60":{"v":[15.3,24.5,60.2]},"A1|A_60":{"v":[7.3,18.6,74.1]},"A1_GE65|TOTAL":{"v":[5.4,11.4,83.2]},"A1_GE65|B_60":{"v":[5.7,14.8,79.5]},"A1_GE65|A_60":{"v":[5.3,10.6,84.1]},"A2|TOTAL":{"v":[3.8,15.2,81.0]},"A2|B_60":{"v":[13.1,27.4,59.4]},"A2|A_60":{"v":[3.2,14.4,82.4]},"A2_GE1_GE65|TOTAL":{"v":[1.9,12.7,85.4]},"A2_GE1_GE65|B_60":{"v":[6.6,11.1,82.3]},"A2_GE1_GE65|A_60":{"v":[1.6,12.8,85.6]},"A1_DCH|TOTAL":{"v":[13.1,37.1,49.8]},"A1_DCH|B_60":{"v":[12.5,56.2,31.3],"u":1},"A1_DCH|A_60":{"v":[13.2,33.5,53.3]},"A2_DCH|TOTAL":{"v":[5.7,12.5,81.8]},"A2_DCH|B_60":{"v":[13.2,27.0,59.8]},"A2_DCH|A_60":{"v":[5.4,12.1,82.5]},"A_GE3|TOTAL":{"v":[9.7,10.9,79.4]},"A_GE3|B_60":{"v":[6.1,33.0,61.0],"u":1},"A_GE3|A_60":{"v":[10.1,8.9,81.1]}}},"EE":{"name":"Estonia","t":"Estonia","eu":true,"s":{"TOTAL|TOTAL":{"v":[3.6,11.5,84.9]},"TOTAL|B_60":{"v":[6.9,14.0,79.1]},"TOTAL|A_60":{"v":[2.8,11.0,86.2]},"A1|TOTAL":{"v":[4.8,13.2,82.0]},"A1|B_60":{"v":[7.3,15.5,77.2]},"A1|A_60":{"v":[3.0,11.4,85.7]},"A1_GE65|TOTAL":{"v":[3.2,14.5,82.3]},"A1_GE65|B_60":{"v":[4.8,13.1,82.2]},"A1_GE65|A_60":{"v":[0.9,16.6,82.5]},"A2|TOTAL":{"v":[2.9,10.5,86.6]},"A2|B_60":{"v":[5.5,14.3,80.1]},"A2|A_60":{"v":[2.6,10.1,87.3]},"A2_GE1_GE65|TOTAL":{"v":[3.2,12.5,84.3]},"A2_GE1_GE65|B_60":{"v":[9.4,7.7,82.9]},"A2_GE1_GE65|A_60":{"v":[2.4,13.1,84.5]},"A1_DCH|TOTAL":{"v":[4.5,16.0,79.6]},"A1_DCH|B_60":{"v":[8.9,22.2,69.0]},"A1_DCH|A_60":{"v":[1.7,12.0,86.3]},"A2_DCH|TOTAL":{"v":[3.6,10.4,86.0]},"A2_DCH|B_60":{"v":[8.2,7.5,84.3]},"A2_DCH|A_60":{"v":[3.0,10.8,86.2]},"A_GE3|TOTAL":{"v":[2.7,15.2,82.1]},"A_GE3|A_60":{"v":[2.8,15.1,82.1]}}},"EL":{"name":"Greece","t":"Greece","eu":true,"s":{"TOTAL|TOTAL":{"v":[13.1,44.2,42.7]},"TOTAL|B_60":{"v":[17.5,45.8,36.7]},"TOTAL|A_60":{"v":[12.0,43.7,44.3]},"A1|TOTAL":{"v":[13.5,44.5,42.0]},"A1|B_60":{"v":[19.1,47.3,33.6]},"A1|A_60":{"v":[11.1,43.2,45.6]},"A1_GE65|TOTAL":{"v":[11.2,52.3,36.5]},"A1_GE65|B_60":{"v":[13.9,60.6,25.5]},"A1_GE65|A_60":{"v":[10.4,49.7,39.9]},"A2|TOTAL":{"v":[14.6,47.0,38.4]},"A2|B_60":{"v":[21.4,48.0,30.5]},"A2|A_60":{"v":[13.2,46.8,40.1]},"A2_GE1_GE65|TOTAL":{"v":[16.1,52.3,31.7]},"A2_GE1_GE65|B_60":{"v":[23.1,51.1,25.7]},"A2_GE1_GE65|A_60":{"v":[14.5,52.5,32.9]},"A1_DCH|TOTAL":{"v":[14.7,35.9,49.4]},"A1_DCH|B_60":{"v":[21.7,39.2,39.1],"u":1},"A1_DCH|A_60":{"v":[12.4,34.8,52.7]},"A2_DCH|TOTAL":{"v":[11.0,39.8,49.2]},"A2_DCH|B_60":{"v":[15.1,35.0,49.9]},"A2_DCH|A_60":{"v":[9.7,41.3,49.0]},"A_GE3|TOTAL":{"v":[13.0,41.8,45.1]},"A_GE3|B_60":{"v":[11.5,47.3,41.2]},"A_GE3|A_60":{"v":[13.3,40.8,45.9]}}},"ES":{"name":"Spain","t":"Spain","eu":true,"s":{"TOTAL|TOTAL":{"v":[9.1,32.3,58.6]},"TOTAL|B_60":{"v":[9.1,24.3,66.6]},"TOTAL|A_60":{"v":[9.1,34.0,56.8]},"A1|TOTAL":{"v":[7.9,27.1,65.1]},"A1|B_60":{"v":[8.2,22.2,69.6]},"A1|A_60":{"v":[7.7,28.7,63.6]},"A1_GE65|TOTAL":{"v":[4.9,26.6,68.5]},"A1_GE65|B_60":{"v":[5.2,23.3,71.5]},"A1_GE65|A_60":{"v":[4.8,27.5,67.7]},"A2|TOTAL":{"v":[8.5,31.3,60.2]},"A2|B_60":{"v":[10.4,22.1,67.6]},"A2|A_60":{"v":[8.2,32.8,59.1]},"A2_GE1_GE65|TOTAL":{"v":[8.1,32.3,59.7]},"A2_GE1_GE65|B_60":{"v":[9.0,24.8,66.2]},"A2_GE1_GE65|A_60":{"v":[7.9,33.5,58.6]},"A1_DCH|TOTAL":{"v":[9.4,28.7,61.9]},"A1_DCH|B_60":{"v":[8.9,21.1,70.1]},"A1_DCH|A_60":{"v":[9.8,33.7,56.5]},"A2_DCH|TOTAL":{"v":[9.5,35.8,54.7]},"A2_DCH|B_60":{"v":[8.8,27.0,64.2]},"A2_DCH|A_60":{"v":[9.7,38.2,52.1]},"A_GE3|TOTAL":{"v":[9.1,32.2,58.6]},"A_GE3|B_60":{"v":[8.9,21.9,69.2]},"A_GE3|A_60":{"v":[9.2,33.3,57.5]}}},"FI":{"name":"Finland","t":"Finland","eu":true,"s":{"TOTAL|TOTAL":{"v":[4.8,29.1,66.1]},"TOTAL|B_60":{"v":[9.9,36.0,54.2]},"TOTAL|A_60":{"v":[4.0,28.1,67.9]},"A1|TOTAL":{"v":[7.3,35.8,57.0]},"A1|B_60":{"v":[10.6,37.9,51.5]},"A1|A_60":{"v":[6.0,34.9,59.1]},"A1_GE65|TOTAL":{"v":[7.3,35.7,57.0]},"A1_GE65|B_60":{"v":[19.7,45.4,34.9],"u":1},"A1_GE65|A_60":{"v":[4.9,33.8,61.3]},"A2|TOTAL":{"v":[4.6,28.2,67.2]},"A2|B_60":{"v":[7.1,43.0,49.9]},"A2|A_60":{"v":[4.5,27.5,68.0]},"A2_GE1_GE65|TOTAL":{"v":[4.8,35.4,59.8]},"A2_GE1_GE65|B_60":{"v":[9.9,30.0,60.1]},"A2_GE1_GE65|A_60":{"v":[4.7,35.5,59.8]},"A1_DCH|TOTAL":{"v":[6.4,24.7,69.0]},"A1_DCH|B_60":{"v":[22.0,18.7,59.3]},"A1_DCH|A_60":{"v":[2.9,26.0,71.2]},"A2_DCH|TOTAL":{"v":[2.0,23.8,74.2]},"A2_DCH|B_60":{"v":[3.5,31.4,65.2]},"A2_DCH|A_60":{"v":[1.9,23.2,74.9]},"A_GE3|TOTAL":{"v":[2.8,28.4,68.7]},"A_GE3|A_60":{"v":[2.9,28.1,69.0]}}},"FR":{"name":"France","t":"France","eu":true,"s":{"TOTAL|TOTAL":{"v":[11.0,24.3,64.7]},"TOTAL|B_60":{"v":[13.0,21.3,65.7]},"TOTAL|A_60":{"v":[10.7,24.8,64.5]},"A1|TOTAL":{"v":[9.8,19.7,70.4]},"A1|B_60":{"v":[10.1,16.1,73.8]},"A1|A_60":{"v":[9.8,20.7,69.5]},"A1_GE65|TOTAL":{"v":[10.1,19.3,70.6]},"A1_GE65|B_60":{"v":[6.8,20.8,72.5]},"A1_GE65|A_60":{"v":[10.7,19.0,70.2]},"A2|TOTAL":{"v":[11.2,24.4,64.4]},"A2|B_60":{"v":[13.2,19.6,67.1]},"A2|A_60":{"v":[11.0,24.8,64.2]},"A2_GE1_GE65|TOTAL":{"v":[14.0,27.4,58.6]},"A2_GE1_GE65|B_60":{"v":[14.5,21.2,64.3]},"A2_GE1_GE65|A_60":{"v":[14.0,27.9,58.1]},"A1_DCH|TOTAL":{"v":[15.0,21.5,63.5]},"A1_DCH|B_60":{"v":[14.8,21.4,63.8]},"A1_DCH|A_60":{"v":[15.2,21.5,63.3]},"A2_DCH|TOTAL":{"v":[10.3,27.8,61.9]},"A2_DCH|B_60":{"v":[14.7,27.8,57.5]},"A2_DCH|A_60":{"v":[9.6,27.7,62.6]},"A_GE3|TOTAL":{"v":[9.5,26.6,63.9]},"A_GE3|B_60":{"v":[3.8,18.0,78.2]},"A_GE3|A_60":{"v":[9.9,27.2,63.0]}}},"HR":{"name":"Croatia","t":"Croatia","eu":true,"s":{"TOTAL|TOTAL":{"v":[5.2,26.5,68.3]},"TOTAL|B_60":{"v":[10.3,31.7,58.1]},"TOTAL|A_60":{"v":[3.9,25.1,70.9]},"A1|TOTAL":{"v":[9.0,30.4,60.6]},"A1|B_60":{"v":[11.3,31.8,56.9]},"A1|A_60":{"v":[6.5,28.7,64.8]},"A1_GE65|TOTAL":{"v":[10.3,29.7,60.0]},"A1_GE65|B_60":{"v":[11.0,27.1,61.9]},"A1_GE65|A_60":{"v":[9.4,33.2,57.4]},"A2|TOTAL":{"v":[7.8,32.3,59.9]},"A2|B_60":{"v":[10.8,37.3,51.8]},"A2|A_60":{"v":[6.4,30.1,63.5]},"A2_GE1_GE65|TOTAL":{"v":[9.2,37.0,53.8]},"A2_GE1_GE65|B_60":{"v":[10.5,38.6,50.9]},"A2_GE1_GE65|A_60":{"v":[8.3,36.0,55.7]},"A1_DCH|TOTAL":{"v":[4.4,20.0,75.6]},"A1_DCH|B_60":{"v":[7.3,16.3,76.4]},"A1_DCH|A_60":{"v":[3.4,21.3,75.3]},"A2_DCH|TOTAL":{"v":[2.5,18.7,78.7]},"A2_DCH|B_60":{"v":[4.2,25.5,70.3]},"A2_DCH|A_60":{"v":[2.3,17.6,80.1]},"A_GE3|TOTAL":{"v":[4.9,27.2,67.9]},"A_GE3|B_60":{"v":[11.8,28.0,60.1]},"A_GE3|A_60":{"v":[4.2,27.1,68.7]}}},"HU":{"name":"Hungary","t":"Hungary","eu":true,"s":{"TOTAL|TOTAL":{"v":[13.7,31.7,54.6]},"TOTAL|B_60":{"v":[20.7,27.4,51.9]},"TOTAL|A_60":{"v":[12.7,32.3,55.0]},"A1|TOTAL":{"v":[15.8,29.4,54.8]},"A1|B_60":{"v":[24.8,27.8,47.4]},"A1|A_60":{"v":[12.4,30.1,57.6]},"A1_GE65|TOTAL":{"v":[14.5,31.2,54.3]},"A1_GE65|B_60":{"v":[17.3,30.5,52.1]},"A1_GE65|A_60":{"v":[13.4,31.5,55.2]},"A2|TOTAL":{"v":[14.9,30.3,54.8]},"A2|B_60":{"v":[23.0,26.3,50.7]},"A2|A_60":{"v":[14.4,30.6,55.1]},"A2_GE1_GE65|TOTAL":{"v":[17.2,32.1,50.6]},"A2_GE1_GE65|B_60":{"v":[38.1,13.7,48.2]},"A2_GE1_GE65|A_60":{"v":[16.5,32.8,50.7]},"A1_DCH|TOTAL":{"v":[19.7,29.3,51.0]},"A1_DCH|B_60":{"v":[25.7,28.9,45.4]},"A1_DCH|A_60":{"v":[17.6,29.4,53.1]},"A2_DCH|TOTAL":{"v":[9.5,32.2,58.3]},"A2_DCH|B_60":{"v":[18.0,29.7,52.3]},"A2_DCH|A_60":{"v":[8.3,32.5,59.2]},"A_GE3|TOTAL":{"v":[13.8,32.9,53.3]},"A_GE3|B_60":{"v":[28.1,6.4,65.6]},"A_GE3|A_60":{"v":[13.0,34.3,52.7]}}},"IE":{"name":"Ireland","t":"Ireland","eu":true,"s":{"TOTAL|TOTAL":{"v":[9.4,27.3,63.2]},"TOTAL|B_60":{"v":[12.6,29.2,58.2]},"TOTAL|A_60":{"v":[9.0,27.1,64.0]},"A1|TOTAL":{"v":[5.6,25.4,69.0]},"A1|B_60":{"v":[4.2,25.7,70.1]},"A1|A_60":{"v":[6.4,25.2,68.4]},"A1_GE65|TOTAL":{"v":[4.9,16.6,78.5]},"A1_GE65|B_60":{"v":[3.3,15.9,80.8]},"A1_GE65|A_60":{"v":[6.2,17.0,76.8]},"A2|TOTAL":{"v":[7.9,25.4,66.7]},"A2|B_60":{"v":[8.7,15.3,75.9]},"A2|A_60":{"v":[7.8,26.4,65.8]},"A2_GE1_GE65|TOTAL":{"v":[5.7,23.7,70.6]},"A2_GE1_GE65|B_60":{"v":[5.4,17.4,77.2]},"A2_GE1_GE65|A_60":{"v":[5.8,24.7,69.6]},"A1_DCH|TOTAL":{"v":[17.5,22.9,59.5]},"A1_DCH|B_60":{"v":[15.5,21.9,62.5]},"A1_DCH|A_60":{"v":[18.3,23.3,58.4]},"A2_DCH|TOTAL":{"v":[12.6,28.4,59.0]},"A2_DCH|B_60":{"v":[18.9,36.9,44.2]},"A2_DCH|A_60":{"v":[11.6,27.1,61.3]},"A_GE3|TOTAL":{"v":[4.4,26.8,68.8]},"A_GE3|A_60":{"v":[4.5,27.1,68.4]}}},"IT":{"name":"Italy","t":"Italy","eu":true,"s":{"TOTAL|TOTAL":{"v":[36.3,59.4,4.3]},"TOTAL|B_60":{"v":[47.6,49.1,3.3]},"TOTAL|A_60":{"v":[34.3,61.1,4.5]},"A1|TOTAL":{"v":[40.1,54.3,5.6]},"A1|B_60":{"v":[53.3,43.0,3.8]},"A1|A_60":{"v":[36.6,57.2,6.1]},"A1_GE65|TOTAL":{"v":[35.1,59.8,5.1]},"A1_GE65|B_60":{"v":[48.4,46.1,5.5]},"A1_GE65|A_60":{"v":[32.0,63.0,5.0]},"A2|TOTAL":{"v":[35.8,60.4,3.8]},"A2|B_60":{"v":[49.9,48.2,1.9]},"A2|A_60":{"v":[34.2,61.8,4.0]},"A2_GE1_GE65|TOTAL":{"v":[38.4,58.8,2.8]},"A2_GE1_GE65|B_60":{"v":[52.0,46.6,1.4]},"A2_GE1_GE65|A_60":{"v":[36.8,60.3,2.9]},"A1_DCH|TOTAL":{"v":[40.2,57.6,2.2]},"A1_DCH|B_60":{"v":[55.6,44.3,0.1]},"A1_DCH|A_60":{"v":[31.5,65.1,3.5]},"A2_DCH|TOTAL":{"v":[31.4,64.3,4.4]},"A2_DCH|B_60":{"v":[43.5,55.9,0.6]},"A2_DCH|A_60":{"v":[29.0,65.9,5.1]},"A_GE3|TOTAL":{"v":[43.0,53.7,3.3]},"A_GE3|B_60":{"v":[56.0,41.4,2.6]},"A_GE3|A_60":{"v":[41.9,54.7,3.4]}}},"LT":{"name":"Lithuania","t":"Lithuania","eu":true,"s":{"TOTAL|TOTAL":{"v":[5.8,22.7,71.5],"p":1},"TOTAL|B_60":{"v":[9.5,27.9,62.6],"p":1},"TOTAL|A_60":{"v":[4.7,21.1,74.2],"p":1},"A1|TOTAL":{"v":[6.2,24.4,69.4],"p":1},"A1|B_60":{"v":[8.6,30.2,61.3],"p":1},"A1|A_60":{"v":[4.7,20.5,74.9],"p":1},"A1_GE65|TOTAL":{"v":[4.9,26.2,68.9],"p":1},"A1_GE65|B_60":{"v":[7.0,24.0,69.0],"p":1},"A1_GE65|A_60":{"v":[3.4,27.8,68.8],"p":1},"A2|TOTAL":{"v":[5.2,21.6,73.2],"p":1},"A2|B_60":{"v":[7.5,25.0,67.5],"p":1},"A2|A_60":{"v":[4.8,20.9,74.3],"p":1},"A2_GE1_GE65|TOTAL":{"v":[5.3,29.7,65.0],"p":1},"A2_GE1_GE65|B_60":{"v":[5.3,36.2,58.5],"p":1},"A2_GE1_GE65|A_60":{"v":[5.2,28.5,66.3],"p":1},"A1_DCH|TOTAL":{"v":[8.4,24.4,67.1],"p":1},"A1_DCH|B_60":{"v":[10.0,18.6,71.4],"p":1},"A1_DCH|A_60":{"v":[7.8,26.8,65.4],"p":1},"A2_DCH|TOTAL":{"v":[5.3,24.3,70.4],"p":1},"A2_DCH|B_60":{"v":[19.6,26.2,54.2],"p":1},"A2_DCH|A_60":{"v":[3.9,24.1,71.9],"p":1},"A_GE3|TOTAL":{"v":[6.7,12.9,80.3],"p":1},"A_GE3|B_60":{"v":[0.0,33.4,66.6],"u":1,"p":1},"A_GE3|A_60":{"v":[7.1,11.9,81.1],"p":1}}},"LU":{"name":"Luxembourg","t":"Luxembourg","eu":true,"s":{"TOTAL|TOTAL":{"v":[13.4,31.6,55.0]},"TOTAL|B_60":{"v":[22.6,47.7,29.8]},"TOTAL|A_60":{"v":[12.0,29.1,58.9]},"A1|TOTAL":{"v":[12.7,28.3,59.0]},"A1|B_60":{"v":[26.8,34.4,38.8]},"A1|A_60":{"v":[10.3,27.3,62.4]},"A1_GE65|TOTAL":{"v":[8.1,22.7,69.1]},"A1_GE65|B_60":{"v":[9.7,28.0,62.2],"u":1},"A1_GE65|A_60":{"v":[7.9,22.0,70.1]},"A2|TOTAL":{"v":[12.6,28.3,59.1]},"A2|B_60":{"v":[24.4,38.5,37.0]},"A2|A_60":{"v":[11.7,27.6,60.7]},"A2_GE1_GE65|TOTAL":{"v":[9.9,31.5,58.6]},"A2_GE1_GE65|B_60":{"v":[14.8,30.1,55.0]},"A2_GE1_GE65|A_60":{"v":[9.6,31.6,58.8]},"A1_DCH|TOTAL":{"v":[19.5,28.7,51.8]},"A1_DCH|B_60":{"v":[27.8,30.0,42.2]},"A1_DCH|A_60":{"v":[15.2,28.1,56.7]},"A2_DCH|TOTAL":{"v":[13.5,35.9,50.6]},"A2_DCH|B_60":{"v":[18.2,60.0,21.8]},"A2_DCH|A_60":{"v":[12.2,29.3,58.6]},"A_GE3|TOTAL":{"v":[15.3,36.2,48.6]},"A_GE3|B_60":{"v":[16.1,49.9,34.1]},"A_GE3|A_60":{"v":[15.3,35.5,49.2]}}},"LV":{"name":"Latvia","t":"Latvia","eu":true,"s":{"TOTAL|TOTAL":{"v":[18.9,31.2,49.9]},"TOTAL|B_60":{"v":[32.9,31.9,35.2]},"TOTAL|A_60":{"v":[14.9,31.0,54.1]},"A1|TOTAL":{"v":[24.2,28.7,47.2]},"A1|B_60":{"v":[35.1,29.0,35.9]},"A1|A_60":{"v":[14.4,28.4,57.3]},"A1_GE65|TOTAL":{"v":[25.5,29.0,45.5]},"A1_GE65|B_60":{"v":[34.2,26.3,39.5]},"A1_GE65|A_60":{"v":[15.2,32.2,52.6]},"A2|TOTAL":{"v":[19.0,33.2,47.8]},"A2|B_60":{"v":[31.4,36.3,32.3]},"A2|A_60":{"v":[15.6,32.4,52.1]},"A2_GE1_GE65|TOTAL":{"v":[23.0,35.5,41.5]},"A2_GE1_GE65|B_60":{"v":[30.9,37.9,31.2]},"A2_GE1_GE65|A_60":{"v":[19.7,34.5,45.8]},"A1_DCH|TOTAL":{"v":[18.4,29.3,52.3]},"A1_DCH|B_60":{"v":[27.9,36.4,35.7]},"A1_DCH|A_60":{"v":[15.0,26.7,58.3]},"A2_DCH|TOTAL":{"v":[13.2,30.1,56.7]},"A2_DCH|B_60":{"v":[20.0,35.6,44.4]},"A2_DCH|A_60":{"v":[12.4,29.5,58.1]},"A_GE3|TOTAL":{"v":[19.8,35.5,44.7]},"A_GE3|B_60":{"v":[39.3,32.2,28.6]},"A_GE3|A_60":{"v":[17.2,36.0,46.8]}}},"MT":{"name":"Malta","t":"Malta","eu":true,"s":{"TOTAL|TOTAL":{"v":[14.2,46.1,39.7]},"TOTAL|B_60":{"v":[19.0,40.5,40.5]},"TOTAL|A_60":{"v":[13.3,47.2,39.5]},"A1|TOTAL":{"v":[12.8,39.0,48.2]},"A1|B_60":{"v":[16.2,39.5,44.3]},"A1|A_60":{"v":[11.1,38.8,50.1]},"A1_GE65|TOTAL":{"v":[8.0,38.4,53.5]},"A1_GE65|B_60":{"v":[6.6,45.9,47.5]},"A1_GE65|A_60":{"v":[8.7,34.9,56.4]},"A2|TOTAL":{"v":[13.4,41.1,45.5]},"A2|B_60":{"v":[14.4,37.6,48.0]},"A2|A_60":{"v":[13.2,41.8,45.0]},"A2_GE1_GE65|TOTAL":{"v":[16.0,43.0,41.0]},"A2_GE1_GE65|B_60":{"v":[14.1,39.0,46.9]},"A2_GE1_GE65|A_60":{"v":[16.9,44.8,38.3]},"A1_DCH|TOTAL":{"v":[33.7,39.0,27.3]},"A1_DCH|B_60":{"v":[29.3,41.7,29.0]},"A1_DCH|A_60":{"v":[37.0,36.9,26.1]},"A2_DCH|TOTAL":{"v":[13.5,43.4,43.1]},"A2_DCH|B_60":{"v":[28.9,40.2,30.8]},"A2_DCH|A_60":{"v":[11.7,43.8,44.5]},"A_GE3|TOTAL":{"v":[11.6,52.8,35.6]},"A_GE3|B_60":{"v":[15.8,56.5,27.7]},"A_GE3|A_60":{"v":[11.3,52.5,36.3]}}},"NL":{"name":"Netherlands","t":"the Netherlands","eu":true,"s":{"TOTAL|TOTAL":{"v":[4.1,17.7,78.2]},"TOTAL|B_60":{"v":[9.9,24.8,65.2]},"TOTAL|A_60":{"v":[3.3,16.7,80.0]},"A1|TOTAL":{"v":[6.0,20.0,73.9]},"A1|B_60":{"v":[7.7,25.6,66.8]},"A1|A_60":{"v":[5.5,18.2,76.3]},"A1_GE65|TOTAL":{"v":[5.0,10.9,84.1]},"A1_GE65|B_60":{"v":[9.6,16.1,74.2]},"A1_GE65|A_60":{"v":[3.9,9.7,86.4]},"A2|TOTAL":{"v":[2.4,16.8,80.8]},"A2|B_60":{"v":[4.0,25.7,70.4]},"A2|A_60":{"v":[2.3,15.8,81.9]},"A2_GE1_GE65|TOTAL":{"v":[1.8,16.9,81.3]},"A2_GE1_GE65|B_60":{"v":[2.5,28.7,68.7]},"A2_GE1_GE65|A_60":{"v":[1.6,15.1,83.2]},"A1_DCH|TOTAL":{"v":[6.4,33.9,59.7]},"A1_DCH|B_60":{"v":[3.1,18.2,78.6]},"A1_DCH|A_60":{"v":[7.5,39.0,53.5]},"A2_DCH|TOTAL":{"v":[3.8,16.4,79.8]},"A2_DCH|B_60":{"v":[13.4,25.2,61.4]},"A2_DCH|A_60":{"v":[3.1,15.7,81.2]},"A_GE3|TOTAL":{"v":[7.2,16.7,76.1]},"A_GE3|B_60":{"v":[45.1,26.7,28.2]},"A_GE3|A_60":{"v":[3.1,15.6,81.3]}}},"NO":{"name":"Norway","t":"Norway","eu":false,"s":{"TOTAL|TOTAL":{"v":[3.1,17.0,79.9]},"TOTAL|B_60":{"v":[9.6,32.2,58.2]},"TOTAL|A_60":{"v":[2.4,15.4,82.2]},"A1|TOTAL":{"v":[4.2,19.7,76.1]},"A1|B_60":{"v":[10.8,34.5,54.7]},"A1|A_60":{"v":[2.3,15.5,82.3]},"A1_GE65|TOTAL":{"v":[2.3,17.4,80.4]},"A1_GE65|A_60":{"v":[1.0,16.9,82.1]},"A2|TOTAL":{"v":[1.8,14.4,83.8]},"A2|B_60":{"v":[9.8,21.1,69.1]},"A2|A_60":{"v":[1.4,14.1,84.5]},"A2_GE1_GE65|TOTAL":{"v":[0.5,11.9,87.5]},"A2_GE1_GE65|B_60":{"v":[0.0,4.3,95.7],"u":1},"A2_GE1_GE65|A_60":{"v":[0.6,12.1,87.3]},"A1_DCH|TOTAL":{"v":[3.5,25.0,71.5]},"A1_DCH|B_60":{"v":[6.9,38.4,54.7],"u":1},"A1_DCH|A_60":{"v":[2.8,22.0,75.3]},"A2_DCH|TOTAL":{"v":[3.3,15.9,80.8]},"A2_DCH|B_60":{"v":[5.0,27.2,67.9]},"A2_DCH|A_60":{"v":[3.2,15.4,81.4]},"A_GE3|TOTAL":{"v":[1.7,17.7,80.6]},"A_GE3|A_60":{"v":[1.7,16.6,81.7]}}},"PL":{"name":"Poland","t":"Poland","eu":true,"s":{"TOTAL|TOTAL":{"v":[27.2,53.8,19.0]},"TOTAL|B_60":{"v":[34.1,43.8,22.2]},"TOTAL|A_60":{"v":[26.1,55.3,18.6]},"A1|TOTAL":{"v":[28.0,45.7,26.3]},"A1|B_60":{"v":[36.1,35.4,28.5]},"A1|A_60":{"v":[24.5,50.1,25.4]},"A1_GE65|TOTAL":{"v":[24.2,51.0,24.8]},"A1_GE65|B_60":{"v":[27.5,46.1,26.4]},"A1_GE65|A_60":{"v":[23.0,52.8,24.2]},"A2|TOTAL":{"v":[27.7,51.4,20.9]},"A2|B_60":{"v":[40.1,37.4,22.5]},"A2|A_60":{"v":[26.4,52.8,20.7]},"A2_GE1_GE65|TOTAL":{"v":[35.0,45.5,19.5]},"A2_GE1_GE65|B_60":{"v":[44.7,34.1,21.2]},"A2_GE1_GE65|A_60":{"v":[33.9,46.7,19.3]},"A1_DCH|TOTAL":{"v":[30.9,47.9,21.3]},"A1_DCH|B_60":{"v":[34.8,35.5,29.7]},"A1_DCH|A_60":{"v":[29.1,53.4,17.5]},"A2_DCH|TOTAL":{"v":[22.8,59.0,18.2]},"A2_DCH|B_60":{"v":[29.2,50.9,19.8]},"A2_DCH|A_60":{"v":[21.8,60.2,18.0]},"A_GE3|TOTAL":{"v":[29.1,51.4,19.5]},"A_GE3|B_60":{"v":[37.0,42.8,20.1]},"A_GE3|A_60":{"v":[28.4,52.2,19.4]}}},"PT":{"name":"Portugal","t":"Portugal","eu":true,"s":{"TOTAL|TOTAL":{"v":[10.9,28.6,60.4]},"TOTAL|B_60":{"v":[12.5,24.6,62.9]},"TOTAL|A_60":{"v":[10.6,29.4,60.0]},"A1|TOTAL":{"v":[12.7,24.0,63.3]},"A1|B_60":{"v":[13.9,17.8,68.3]},"A1|A_60":{"v":[12.3,26.0,61.7]},"A1_GE65|TOTAL":{"v":[11.7,24.7,63.6]},"A1_GE65|B_60":{"v":[9.9,20.3,69.8]},"A1_GE65|A_60":{"v":[12.2,26.1,61.7]},"A2|TOTAL":{"v":[12.7,30.9,56.4]},"A2|B_60":{"v":[15.0,29.0,55.9]},"A2|A_60":{"v":[12.3,31.3,56.5]},"A2_GE1_GE65|TOTAL":{"v":[16.4,32.6,51.0]},"A2_GE1_GE65|B_60":{"v":[17.2,30.2,52.6]},"A2_GE1_GE65|A_60":{"v":[16.2,33.1,50.7]},"A1_DCH|TOTAL":{"v":[10.5,27.1,62.4]},"A1_DCH|B_60":{"v":[12.8,23.5,63.8]},"A1_DCH|A_60":{"v":[9.3,29.0,61.7]},"A2_DCH|TOTAL":{"v":[7.7,26.9,65.3]},"A2_DCH|B_60":{"v":[7.6,27.6,64.8]},"A2_DCH|A_60":{"v":[7.7,26.8,65.4]},"A_GE3|TOTAL":{"v":[10.4,30.1,59.5]},"A_GE3|B_60":{"v":[12.0,17.0,71.0]},"A_GE3|A_60":{"v":[10.2,31.1,58.7]}}},"RO":{"name":"Romania","t":"Romania","eu":true,"s":{"TOTAL|TOTAL":{"v":[8.6,39.1,52.3]},"TOTAL|B_60":{"v":[22.5,51.9,25.6]},"TOTAL|A_60":{"v":[5.7,36.4,58.0]},"A1|TOTAL":{"v":[12.6,45.9,41.5]},"A1|B_60":{"v":[28.7,55.1,16.2]},"A1|A_60":{"v":[8.3,43.4,48.3]},"A1_GE65|TOTAL":{"v":[10.0,51.5,38.5]},"A1_GE65|B_60":{"v":[28.1,62.9,9.0]},"A1_GE65|A_60":{"v":[7.6,50.0,42.5]},"A2|TOTAL":{"v":[6.1,42.4,51.6]},"A2|B_60":{"v":[18.9,53.2,28.0]},"A2|A_60":{"v":[4.5,41.0,54.5]},"A2_GE1_GE65|TOTAL":{"v":[6.4,51.8,41.9]},"A2_GE1_GE65|B_60":{"v":[22.5,53.3,24.3]},"A2_GE1_GE65|A_60":{"v":[4.6,51.6,43.8]},"A1_DCH|TOTAL":{"v":[17.7,43.0,39.3]},"A1_DCH|B_60":{"v":[34.4,51.2,14.4]},"A1_DCH|A_60":{"v":[9.9,39.2,51.0]},"A2_DCH|TOTAL":{"v":[5.7,30.9,63.5]},"A2_DCH|B_60":{"v":[18.3,52.5,29.1]},"A2_DCH|A_60":{"v":[3.1,26.5,70.4]},"A_GE3|TOTAL":{"v":[6.5,40.2,53.3]},"A_GE3|B_60":{"v":[21.2,53.6,25.2]},"A_GE3|A_60":{"v":[4.6,38.6,56.8]}}},"RS":{"name":"Serbia","t":"Serbia","eu":false,"s":{"TOTAL|TOTAL":{"v":[6.9,18.3,74.7]},"TOTAL|B_60":{"v":[14.3,31.1,54.6]},"TOTAL|A_60":{"v":[5.1,15.2,79.7]},"A1|TOTAL":{"v":[8.5,24.8,66.7]},"A1|B_60":{"v":[13.6,35.2,51.3]},"A1|A_60":{"v":[5.8,19.3,74.9]},"A1_GE65|TOTAL":{"v":[4.6,27.2,68.2]},"A1_GE65|B_60":{"v":[3.9,46.1,50.0]},"A1_GE65|A_60":{"v":[5.0,14.6,80.4]},"A2|TOTAL":{"v":[7.9,18.9,73.2]},"A2|B_60":{"v":[14.7,31.6,53.7]},"A2|A_60":{"v":[6.2,15.8,78.0]},"A2_GE1_GE65|TOTAL":{"v":[6.8,22.0,71.2]},"A2_GE1_GE65|B_60":{"v":[10.4,35.2,54.4]},"A2_GE1_GE65|A_60":{"v":[5.7,18.2,76.1]},"A1_DCH|TOTAL":{"v":[7.1,19.8,73.1]},"A1_DCH|B_60":{"v":[10.2,17.8,72.0]},"A1_DCH|A_60":{"v":[4.9,21.2,73.9]},"A2_DCH|TOTAL":{"v":[4.3,12.7,83.0]},"A2_DCH|B_60":{"v":[14.1,25.0,60.9]},"A2_DCH|A_60":{"v":[2.3,10.3,87.4]},"A_GE3|TOTAL":{"v":[6.8,19.5,73.7]},"A_GE3|B_60":{"v":[16.7,33.3,50.0]},"A_GE3|A_60":{"v":[5.6,17.7,76.7]}}},"SE":{"name":"Sweden","t":"Sweden","eu":true,"s":{"TOTAL|TOTAL":{"v":[6.4,18.3,75.3]},"TOTAL|B_60":{"v":[15.2,27.0,57.9]},"TOTAL|A_60":{"v":[5.0,16.9,78.2]},"A1|TOTAL":{"v":[8.7,19.5,71.8]},"A1|B_60":{"v":[14.9,22.1,62.9]},"A1|A_60":{"v":[6.7,18.7,74.7]},"A1_GE65|TOTAL":{"v":[9.1,15.9,75.0]},"A1_GE65|B_60":{"v":[10.6,17.4,72.0],"u":1},"A1_GE65|A_60":{"v":[8.8,15.6,75.6]},"A2|TOTAL":{"v":[4.7,16.3,79.0]},"A2|B_60":{"v":[14.1,30.0,55.9]},"A2|A_60":{"v":[3.9,15.1,80.9]},"A2_GE1_GE65|TOTAL":{"v":[4.8,14.7,80.5]},"A2_GE1_GE65|B_60":{"v":[22.7,20.0,57.3]},"A2_GE1_GE65|A_60":{"v":[3.5,14.3,82.2]},"A1_DCH|TOTAL":{"v":[14.0,24.0,62.0]},"A1_DCH|B_60":{"v":[21.1,26.9,52.0]},"A1_DCH|A_60":{"v":[10.6,22.6,66.9]},"A2_DCH|TOTAL":{"v":[4.8,17.1,78.1]},"A2_DCH|B_60":{"v":[17.2,31.1,51.7]},"A2_DCH|A_60":{"v":[3.3,15.3,81.4]},"A_GE3|TOTAL":{"v":[5.1,20.6,74.3]},"A_GE3|B_60":{"v":[0.5,54.6,45.0],"u":1},"A_GE3|A_60":{"v":[5.6,17.2,77.2]}}},"SI":{"name":"Slovenia","t":"Slovenia","eu":true,"s":{"TOTAL|TOTAL":{"v":[5.6,8.6,85.7]},"TOTAL|B_60":{"v":[5.6,6.0,88.4]},"TOTAL|A_60":{"v":[5.6,9.1,85.3]},"A1|TOTAL":{"v":[6.1,6.9,87.0]},"A1|B_60":{"v":[6.5,4.6,88.9]},"A1|A_60":{"v":[5.7,8.9,85.5]},"A1_GE65|TOTAL":{"v":[3.5,7.9,88.6]},"A1_GE65|B_60":{"v":[6.1,6.2,87.8]},"A1_GE65|A_60":{"v":[0.7,9.8,89.5]},"A2|TOTAL":{"v":[6.8,9.2,84.1]},"A2|B_60":{"v":[5.7,7.0,87.4]},"A2|A_60":{"v":[6.9,9.5,83.6]},"A2_GE1_GE65|TOTAL":{"v":[7.5,9.5,83.1]},"A2_GE1_GE65|B_60":{"v":[5.5,6.8,87.7]},"A2_GE1_GE65|A_60":{"v":[7.8,10.0,82.2]},"A1_DCH|TOTAL":{"v":[6.1,6.7,87.2]},"A1_DCH|B_60":{"v":[5.2,1.3,93.6]},"A1_DCH|A_60":{"v":[6.5,8.7,84.8]},"A2_DCH|TOTAL":{"v":[4.5,8.3,87.2]},"A2_DCH|B_60":{"v":[2.8,9.2,88.0]},"A2_DCH|A_60":{"v":[4.6,8.3,87.1]},"A_GE3|TOTAL":{"v":[5.8,10.2,84.0]},"A_GE3|B_60":{"v":[7.5,10.9,81.6]},"A_GE3|A_60":{"v":[5.7,10.1,84.1]}}},"SK":{"name":"Slovakia","t":"Slovakia","eu":true,"s":{"TOTAL|TOTAL":{"v":[14.5,48.1,37.5]},"TOTAL|B_60":{"v":[24.8,39.9,35.3]},"TOTAL|A_60":{"v":[13.3,49.0,37.7]},"A1|TOTAL":{"v":[17.5,43.5,39.0]},"A1|B_60":{"v":[31.5,34.1,34.4]},"A1|A_60":{"v":[14.3,45.7,40.1]},"A1_GE65|TOTAL":{"v":[20.0,54.7,25.3]},"A1_GE65|B_60":{"v":[27.0,41.1,31.9],"u":1},"A1_GE65|A_60":{"v":[18.9,56.9,24.2]},"A2|TOTAL":{"v":[17.9,50.6,31.4]},"A2|B_60":{"v":[23.2,57.8,19.0]},"A2|A_60":{"v":[17.7,50.3,32.0]},"A2_GE1_GE65|TOTAL":{"v":[21.3,53.0,25.7]},"A2_GE1_GE65|B_60":{"v":[28.0,65.1,6.9]},"A2_GE1_GE65|A_60":{"v":[21.1,52.5,26.4]},"A1_DCH|TOTAL":{"v":[17.4,40.3,42.2]},"A1_DCH|B_60":{"v":[13.6,39.0,47.4]},"A1_DCH|A_60":{"v":[20.1,41.2,38.7]},"A2_DCH|TOTAL":{"v":[8.1,48.1,43.8]},"A2_DCH|B_60":{"v":[17.7,44.4,38.0]},"A2_DCH|A_60":{"v":[6.2,48.9,45.0]},"A_GE3|TOTAL":{"v":[16.9,46.7,36.4]},"A_GE3|B_60":{"v":[45.6,36.3,18.1]},"A_GE3|A_60":{"v":[15.8,47.1,37.1]}}},"TR":{"name":"Türkiye","t":"Türkiye","eu":false,"s":{"TOTAL|TOTAL":{"v":[6.3,51.6,42.2]},"TOTAL|B_60":{"v":[7.7,63.0,29.3]},"TOTAL|A_60":{"v":[5.9,48.5,45.6]},"A1|TOTAL":{"v":[5.3,46.1,48.6]},"A1|B_60":{"v":[6.8,55.0,38.2]},"A1|A_60":{"v":[5.0,43.8,51.3]},"A1_GE65|TOTAL":{"v":[3.1,49.0,47.9]},"A1_GE65|B_60":{"v":[0.0,63.1,36.9]},"A1_GE65|A_60":{"v":[3.6,46.5,49.8]},"A2|TOTAL":{"v":[6.4,49.4,44.3]},"A2|B_60":{"v":[6.4,58.2,35.4]},"A2|A_60":{"v":[6.3,47.1,46.6]},"A2_GE1_GE65|TOTAL":{"v":[6.2,51.0,42.8]},"A2_GE1_GE65|B_60":{"v":[6.1,59.6,34.3]},"A2_GE1_GE65|A_60":{"v":[6.2,47.1,46.6]},"A1_DCH|TOTAL":{"v":[10.1,52.7,37.2]},"A1_DCH|B_60":{"v":[13.3,56.8,29.9]},"A1_DCH|A_60":{"v":[8.2,50.4,41.5]},"A2_DCH|TOTAL":{"v":[7.0,51.5,41.5]},"A2_DCH|B_60":{"v":[8.1,64.5,27.3]},"A2_DCH|A_60":{"v":[6.6,47.1,46.3]},"A_GE3|TOTAL":{"v":[6.1,50.0,43.9]},"A_GE3|B_60":{"v":[9.9,64.0,26.1]},"A_GE3|A_60":{"v":[5.7,48.2,46.1]}}}},"eu27":{"name":"EU-27","t":"the EU-27","s":{"TOTAL|TOTAL":{"v":[13.5,35.6,50.9]},"TOTAL|B_60":{"v":[19.1,34.1,46.8]},"TOTAL|A_60":{"v":[12.5,35.9,51.6]},"A1|TOTAL":{"v":[13.4,31.6,54.9]},"A1|B_60":{"v":[18.5,30.8,50.6]},"A1|A_60":{"v":[11.7,31.9,56.4]},"A1_GE65|TOTAL":{"v":[13.1,33.2,53.7]},"A1_GE65|B_60":{"v":[18.5,34.4,47.1]},"A1_GE65|A_60":{"v":[11.6,32.8,55.6]},"A2|TOTAL":{"v":[12.4,34.8,52.7]},"A2|B_60":{"v":[18.4,34.9,46.6]},"A2|A_60":{"v":[11.7,34.8,53.4]},"A2_GE1_GE65|TOTAL":{"v":[14.9,37.3,47.8]},"A2_GE1_GE65|B_60":{"v":[19.8,36.5,43.7]},"A2_GE1_GE65|A_60":{"v":[14.3,37.4,48.4]},"A1_DCH|TOTAL":{"v":[15.2,31.7,53.1]},"A1_DCH|B_60":{"v":[19.4,29.6,51.0]},"A1_DCH|A_60":{"v":[13.2,32.7,54.1]},"A2_DCH|TOTAL":{"v":[11.3,35.2,53.5]},"A2_DCH|B_60":{"v":[17.9,36.3,45.8]},"A2_DCH|A_60":{"v":[10.2,35.1,54.7]},"A_GE3|TOTAL":{"v":[17.4,39.4,43.2]},"A_GE3|B_60":{"v":[24.6,33.8,41.6]},"A_GE3|A_60":{"v":[16.8,39.9,43.3]}}},"groups":{"TOTAL":"people","A1":"people living alone","A1_GE65":"people aged 65 or over living alone","A2":"people in households of two adults","A2_GE1_GE65":"people in households of two adults, at least one of them 65 or over","A1_DCH":"people in single-parent households","A2_DCH":"people in households of two adults with children","A_GE3":"people in households of three or more adults"},"incomes":{"TOTAL":"","B_60":" at risk of poverty","A_60":" not at risk of poverty"}};
+const NS = "http://www.w3.org/2000/svg";
+const PHONE = "(max-width: 600px)";
+const KINDS = ["high", "some", "none"];
+// Group wording shared with the build (GROUPS, INCOME_TEXT in the module)
+const who = k => { const [hh, inc] = k.split("|"); return `${D.groups[hh]}${D.incomes[inc]} whose household needed medical care`; };
+const flags = s => (s.u ? " (low reliability)" : "") + (s.p ? " (provisional)" : "");
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+const state = { country: "DE", hh: "TOTAL", inc: "TOTAL", cmp: "EU" };
+const $ = id => document.getElementById(id);
+const el = (tag, attrs = {}, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+const A = g => g === "EU" ? D.eu27 : D.areas[g];
+const name = g => A(g).name;
+const txt = g => A(g).t;  // in running text: "the Netherlands"
+const key = () => `${state.hh}|${state.inc}`;
+const at = (g, k = key()) => A(g).s[k] || null;
+const n1 = v => (Math.round(v * 10) / 10).toFixed(1);
+const reduce = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+// Whole people out of 100 by largest remainder: heavy, some, none (people() in the module must agree)
+function people(v) {
+  const t = v[0] + v[1] + v[2], exact = v.map(x => x / t * 100), out = exact.map(Math.floor);
+  const order = [0, 1, 2].sort((a, b) => (exact[b] - out[b]) - (exact[a] - out[a]));
+  for (const i of order.slice(0, 100 - out.reduce((a, b) => a + b, 0))) out[i]++;
+  return out;
+}
+// The order the 100 fall in: shuffled the same way every time
+function order(c) {
+  const list = [];
+  c.forEach((n, i) => { for (let k = 0; k < n; k++) list.push(i); });
+  let seed = 11;
+  for (let i = list.length - 1; i > 0; i--) { seed = (seed * 9301 + 49297) % 233280; const j = Math.floor(seed / 233280 * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+  return list;
+}
+
+/* ---------- The machine ---------- */
+let raf = 0;
+function geometry() {
+  const svg = $("machine"), narrow = window.matchMedia?.(PHONE).matches;
+  const w = Math.min(880, svg.clientWidth || 880), h = narrow ? 330 : 390, third = w / 3;
+  const TW = Math.min(118, third - (narrow ? 14 : 36)), R = (TW - 10) / 20, rowH = 2 * R + .8;
+  const tubeBot = h - 6, tubeTop = tubeBot - 10 * rowH - 18, pegRows = narrow ? 5 : 7, pegTop = 58;
+  return { svg, narrow, w, h, third, TW, R, rowH, tubeBot, tubeTop, pegRows, pegTop, pegGap: (tubeTop - pegTop - 24) / (pegRows - 1),
+    cols: [third / 2, w / 2, w - third / 2] };
+}
+// Where marble n of a tube rests: ten to a row from the bottom
+const rest = (G, tube, n) => [G.cols[tube] - G.TW / 2 + 5 + G.R + (n % 10) * 2 * G.R, G.tubeBot - 5 - G.R - Math.floor(n / 10) * G.rowH];
+function drawMachine(animate) {
+  cancelAnimationFrame(raf);
+  const G = geometry(), svg = G.svg, v = at(state.country);
+  svg.replaceChildren();
+  svg.setAttribute("viewBox", `0 0 ${G.w} ${G.h}`);
+  svg.setAttribute("height", G.h);
+  el("path", { class: "funnel", d: `M${G.w / 2 - 70} 4H${G.w / 2 + 70}L${G.w / 2 + 12} 36H${G.w / 2 - 12}Z` }, svg);
+  const pw = G.narrow ? 18 : 24;
+  for (let r = 0; r < G.pegRows; r++) for (let k = -r - 1; k <= r + 1; k++) el("circle", { class: "peg", cx: G.w / 2 + k * pw + (r % 2) * pw / 2, cy: G.pegTop + r * G.pegGap, r: 2.4 }, svg);
+  for (const cx of G.cols) el("path", { class: "tube", d: `M${cx - G.TW / 2} ${G.tubeTop}V${G.tubeBot - 12}q0 12 12 12H${cx + G.TW / 2 - 12}q12 0 12 -12V${G.tubeTop}` }, svg);
+  const marbles = [];
+  if (v) {
+    const c = people(v.v), list = order(c), slot = [0, 0, 0];
+    let s = 9; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (const tube of list) {
+      const n = slot[tube]++, [ex, ey] = rest(G, tube, n);
+      const g = el("g", { class: "m" }, svg);
+      el("circle", { class: `mb ${KINDS[tube]}`, r: G.R }, g);
+      el("circle", { class: "shine", cx: -G.R * .35, cy: -G.R * .35, r: G.R * .35 }, g);
+      marbles.push({ g, tube, ex, ey, jit: Array.from({ length: G.pegRows }, () => (rnd() < .5 ? -1 : 1)) });
+    }
+  }
+  drawCompare(G);
+  const STEP = 70, FALL = 1300, t0 = performance.now(), landed = [0, 0, 0];
+  const place = t => {
+    landed.fill(0);
+    marbles.forEach((m, i) => {
+      const a = (t - i * STEP) / FALL;
+      if (a < 0) { m.g.setAttribute("visibility", "hidden"); return; }
+      m.g.removeAttribute("visibility");
+      let x = m.ex, y = m.ey;
+      if (a < 1) {
+        y = 22 + (m.ey - 22) * a * a;
+        const along = Math.max(0, Math.min(1, (y - G.pegTop) / (G.tubeTop - 12 - G.pegTop)));
+        const step = Math.max(0, Math.min(G.pegRows - 1, Math.floor(along * G.pegRows)));
+        x = G.w / 2 + (m.ex - G.w / 2) * along + m.jit.slice(0, step + 1).reduce((s2, d) => s2 + d, 0) * 5 * (1 - along);
+      } else landed[m.tube]++;
+      m.g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+    });
+    landed.forEach((n, i) => { $("n" + i).textContent = v ? n : "–"; });
+  };
+  const end = (marbles.length - 1) * STEP + FALL;
+  answer();
+  if (!animate || reduce() || !v) { place(end + 1); return; }
+  const frame = now => { const t = now - t0; place(t); if (t < end) raf = requestAnimationFrame(frame); };
+  raf = requestAnimationFrame(frame);
+}
+// The country to compare with: a dashed line at its level in each tube (fractional rows, so 51 and 56 differ),
+// its name and count beside the tube, or above the tube where there is no room beside it
+function drawCompare(G = geometry()) {
+  for (const n of G.svg.querySelectorAll(".cmp")) n.remove();
+  const c = state.cmp && state.cmp !== state.country && at(state.cmp);
+  if (!c) return;
+  const ppl = people(c.v), label = state.cmp === "EU" ? "EU-27" : name(state.cmp);
+  ppl.forEach((n, i) => {
+    const y = G.tubeBot - 5 - n / 10 * G.rowH, cx = G.cols[i], g = el("g", { class: "cmp" }, G.svg);
+    el("line", { class: "cmp-line", x1: cx - G.TW / 2 - 8, x2: cx + G.TW / 2 + 8, y1: y, y2: y }, g);
+    const tag = `${label} ${n}`, tw = tag.length * (G.narrow ? 6.6 : 7.6), room = G.third / 2 - G.TW / 2 - 14;
+    if (tw <= room) el("text", { class: "cmp-tag", x: cx + G.TW / 2 + 12, y: y + 5 }, g).textContent = tag;
+    else el("text", { class: "cmp-tag", x: cx, y: G.tubeTop - 6, "text-anchor": "middle" }, g).textContent = tag;
+  });
+}
+// The sentence under the tubes (answer_html in the module writes the default view's)
+function answer() {
+  const p = $("answer"), k = key(), v = at(state.country);
+  const add = (tag, t, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = t; p.append(e); };
+  p.replaceChildren();
+  if (!v) { p.append("Eurostat publishes no figure for this group in "); add("mark", txt(state.country)); p.append("."); return; }
+  p.append("In "); add("mark", txt(state.country)); p.append(", for "); add("b", `${n1(v.v[0])} in 100`);
+  p.append(` ${who(k)}, paying for it was a heavy burden in ${D.year}; ${n1(v.v[1])} found it some burden, ${n1(v.v[2])} none.`
+    + (v.u ? " Eurostat marks these figures as low reliability." : "") + (v.p ? " These figures are provisional." : ""));
+  if (state.cmp && state.cmp !== state.country) {
+    const c = at(state.cmp), label = state.cmp === "EU" ? "EU-27" : cap(txt(state.cmp)), cls = state.cmp === "EU" ? "eu" : "";
+    if (!c) { p.append(" No figure for "); add("mark", label, cls); p.append(" in this group."); }
+    else { p.append(" "); add("mark", label, cls); p.append(` (dashed): ${n1(c.v[0])} in 100 heavy, ${n1(c.v[1])} some, ${n1(c.v[2])} none${flags(c)}.`); }
+  }
+}
+
+/* ---------- Tiles ---------- */
+function renderTiles() {
+  const e = at("EU"), x = at(state.country);
+  $("t1v").textContent = e ? n1(e.v[0]) : "–"; $("t2v").textContent = e ? n1(e.v[1]) : "–";
+  $("t3v").textContent = x ? n1(x.v[0]) : "–"; $("t4v").textContent = x ? n1(x.v[1]) : "–";
+  $("t3sc").textContent = $("t4sc").textContent = name(state.country);
+  const sub = [state.hh === "TOTAL" ? "" : D.groups[state.hh].replace(/^people (in )?/, ""), D.incomes[state.inc].trim()].filter(Boolean).join(" · ");
+  const fl = s => [s?.u ? "low reliability" : "", s?.p ? "provisional" : ""].filter(Boolean);
+  $("t1s").textContent = $("t2s").textContent = [sub, ...fl(e)].filter(Boolean).join(" · ");
+  $("t3s").textContent = $("t4s").textContent = [sub, ...fl(x)].filter(Boolean).join(" · ");
+}
+
+/* ---------- Insights (the build writes the default view's: burden_insights) ---------- */
+function burdenInsights() {
+  const { B, EU, SEL, ins, joinNames, byName } = HV, k = key(), [hh, inc] = k.split("|"), out = [], area = ["the ", EU("EU-27")];
+  const n10 = x => Math.round(x * 10);
+  const cmpd = (x, e) => n10(x) > n10(e) ? "more than" : n10(x) < n10(e) ? "fewer than" : "as many as";
+  const rows = Object.keys(D.areas).filter(c => D.areas[c].eu && at(c) && !at(c).u);
+  if (rows.length) {
+    const hv = c => at(c).v[0], hi = Math.max(...rows.map(hv)), lo = Math.min(...rows.map(hv));
+    const top = rows.filter(c => hv(c) === hi).map(txt).sort(byName), low = rows.filter(c => hv(c) === lo).map(txt).sort(byName);
+    out.push(ins(true, "Across ", ...area, ", paying for medical care weighed heaviest in ", B(joinNames(top)), `: a heavy burden for ${n1(hi)} in 100 ${who(k)} in ${D.year}.`));
+    out.push(ins(true, "Across ", ...area, ", it weighed least in ", B(joinNames(low)), `, ${n1(lo)} in 100.`));
+  }
+  const ev = at("EU");
+  if (ev) out.push(ins(true, "Across the whole ", EU("EU-27"), ", ", B(`${n1(ev.v[0])} in 100`), ` ${who(k)} found paying for it a heavy burden${flags(ev)}, ${n1(ev.v[1])} some burden and ${n1(ev.v[2])} none.`));
+  let poor = at("EU", `${hh}|B_60`), rich = at("EU", `${hh}|A_60`);
+  if (inc === "TOTAL" && poor && rich) {
+    const more = poor.v[0] > rich.v[0] ? "carried more" : poor.v[0] < rich.v[0] ? "carried less" : "carried as much";
+    out.push(ins(true, "Across the ", EU("EU-27"), `, ${D.groups[hh]} at risk of poverty ${more}: `, B(`${n1(poor.v[0])} in 100`), ` found paying for medical care a heavy burden${flags(poor)}, ${n1(rich.v[0])} in 100 of those not at risk of poverty${flags(rich)}.`));
+  }
+  const g = state.country, x = at(g);
+  if (!x) { out.push(ins(false, "Eurostat publishes no figure for this group in ", SEL(txt(g)), ".")); return out; }
+  const tail = ev ? `, ${cmpd(x.v[0], ev.v[0])} across the EU-27 (${n1(ev.v[0])}).` : ".";
+  out.push(ins(false, "In ", SEL(txt(g)), ", ", B(`${n1(x.v[0])} in 100`), ` ${who(k)} found paying for it a heavy burden${flags(x)}${tail}`));
+  poor = at(g, `${hh}|B_60`); rich = at(g, `${hh}|A_60`);
+  if (inc === "TOTAL" && poor && rich) out.push(ins(false, "In ", SEL(txt(g)), `, ${D.groups[hh]} at risk of poverty: `, B(`${n1(poor.v[0])} in 100`), ` found it a heavy burden${flags(poor)}, ${n1(rich.v[0])} in 100 of those not at risk${flags(rich)}.`));
+  return out;
+}
+
+/* ---------- Table view ---------- */
+function renderTable() {
+  if (!$("table-card").open) return;
+  const tb = $("tbody"); tb.replaceChildren();
+  $("t-grp").textContent = `Heavy, some and no burden in 100 ${who(key())}`;
+  const rows = Object.keys(D.areas).filter(c => at(c)).sort((a, b) => at(b).v[0] - at(a).v[0] || name(a).localeCompare(name(b)));
+  const td = (tr, cls, t) => { const c = document.createElement("td"); if (cls) c.className = cls; c.textContent = t; tr.append(c); return c; };
+  for (const g of [...rows, "EU"]) {
+    const tr = document.createElement("tr"), v = at(g); if (g === state.country) tr.className = "hl";
+    td(tr, "r", g === "EU" ? "" : `#${1 + rows.filter(o => at(o).v[0] > v.v[0]).length}`);
+    const c = td(tr, "", "");
+    if (g === "EU") { const s = document.createElement("strong"); s.textContent = "EU-27"; c.append(s); }
+    else { const b = document.createElement("button"); b.type = "button"; b.textContent = name(g) + flags(v); b.addEventListener("click", () => setCountry(g)); c.append(b); }
+    v.v.forEach(x => td(tr, "r", n1(x)));
+    tb.append(tr);
+  }
+}
+$("table-card").addEventListener("toggle", renderTable);
+
+/* ---------- Controls ---------- */
+function render(animate) {
+  for (const b of $("inc").children) b.setAttribute("aria-pressed", b.dataset.v === state.inc);
+  drawMachine(animate); renderTiles(); renderTable(); HV.render("m-ins", burdenInsights());
+}
+function setCountry(g) { state.country = g; $("country").value = g; render(true); }
+const byNameKey = (a, b) => name(a).localeCompare(name(b));
+const fill = (sel, list, val, extra) => {
+  sel.replaceChildren();
+  for (const [v, t] of extra) { const o = document.createElement("option"); o.value = v; o.textContent = t; sel.append(o); }
+  for (const g of list) { const o = document.createElement("option"); o.value = g; o.textContent = name(g); sel.append(o); }
+  sel.value = val;
+};
+const countries = Object.keys(D.areas).sort(byNameKey);
+fill($("country"), countries, state.country, []);
+fill($("cmp"), countries, state.cmp, [["EU", "EU-27"], ["", "Nobody"]]);
+$("country").addEventListener("change", e => setCountry(e.target.value));
+$("cmp").addEventListener("change", e => { state.cmp = e.target.value; drawCompare(); answer(); });
+$("hh").addEventListener("change", e => { state.hh = e.target.value; render(true); });
+$("inc").addEventListener("click", e => { const v = e.target.dataset?.v; if (v) { state.inc = v; render(true); } });
+$("drop").addEventListener("click", () => drawMachine(true));
+
+let lastW = 0;
+new ResizeObserver(() => { const w = $("machine").clientWidth; if (Math.abs(w - lastW) < 2) return; lastW = w; drawMachine(false); }).observe(document.querySelector("main"));
+render(false);
+</script>
+</body>
+</html>
